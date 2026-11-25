@@ -171,7 +171,9 @@ follow them, except where this file says otherwise.
    failing lines (max 3 attempts per line; the third needs new words).
    When Bram reads a line RUSHED, cutting words usually makes him faster still (episodes 6 and 7: 2.92
    -> 2.97 and 2.91 -> 3.01 words/s). Break the line up instead: a second sentence or a comma pair
-   ("Because its old spot, right below, is already full.") slowed both to 2.5-2.8.
+   ("Because its old spot, right below, is already full.") slowed both to 2.5-2.8. A full stop alone
+   may not help: in episode 9 he read "...under it. So the top..." at the same 3.19 as the run-on
+   version; the comma pair ("But the top, up high, has...") brought it to 2.48.
 4. **Assets.** `generate_image_batch`, `seedream_v5_pro`, `1k`, style key `313e8a54-...` as
    `image_references`. Locations 9:16, empty sets, dark clay asphalt where there is a road. Props 1:1
    on a plain pale sky-blue background. Look at every image before using it and regenerate any set
@@ -236,6 +238,8 @@ follow them, except where this file says otherwise.
    "NO STRINGS ATTACHED" ran off both edges (episode 6). Then draw it on two lines yourself: ImageMagick
    with `/usr/share/fonts/truetype/higgsfield/Montserrat-ExtraBold.ttf`, white fill over a dark-brown
    stroke pass, about 118 pt on 1080 px wide.
+   For the text-free cover, ask for "plenty of plain open sky in the upper half", not "an empty band of
+   sky": the model drew that literally as a lighter strip with hard edges (episode 9).
 7b. **The Mac's check, before anything is pushed.** Write the episode's `channel/episodes.json` entry
    (step 8), then run `python3 scripts/qc_episode.py N --file <final video>`. It must end with "would be
    approved and posted automatically" (exit code 0). Anything else means the Mac would hold the episode

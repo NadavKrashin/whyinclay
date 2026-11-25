@@ -1,0 +1,26 @@
+{
+ "loc_beach": {
+  "id": "faefe1d2-e5a6-4661-89e1-f7fd46c670eb",
+  "desc": "LOCATION (glossy sky-blue clay sea on the LEFT meeting a smooth warm-sand clay beach on the RIGHT, cream foam at the edge, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "loc_tank": {
+  "id": "4512e43b-857e-4e76-bb26-a8842e5b62c7",
+  "desc": "LOCATION (a side-view clear tank of glossy sky-blue clay water whose warm-sand floor slopes UP from deep on the LEFT to shallow on the RIGHT, on a cream table, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "prop_ball": {
+  "id": "35bc9017-b2bb-4288-82b9-dc58c86970db",
+  "desc": "PROP (a chunky round signal-red clay beach ball with a small cream cap)"
+ },
+ "prop_wave": {
+  "id": "b09ecdc8-f313-4ad8-92c6-7082c9723b42",
+  "desc": "PROP (one glossy sky-blue clay ocean wave with a cream foam crest, moving to the RIGHT)"
+ },
+ "prop_arrows": {
+  "id": "d0d98f59-17d1-4f5d-bbd9-2e02b909fd5f",
+  "desc": "PROP (two cream clay arrows pointing RIGHT, a long one on top and a short one below)"
+ },
+ "prop_sandcastle": {
+  "id": "4fb96c16-18ec-4c0e-8aae-2121f2938ebb",
+  "desc": "PROP (a small warm-sand clay sandcastle with two towers and a tiny cream flag)"
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "topic": "Why waves break when they reach the beach",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "the red beach ball",
+  "asset": "prop_ball",
+  "progression": "the red beach ball bobs on a wave rolling toward the beach, rides a wave across the cutaway as it slows, sits on the leaning crest as the top pulls ahead, then tumbles down with the breaking wave onto the sand",
+  "resolution": "the red beach ball tumbles off the breaking wave and rolls to a stop on the wet sand"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [
+   2
+  ],
+  "turn": 3,
+  "payoff": 4
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "Every beach wave trips over the sand. Stay to the end and watch one tumble right over.",
+   "promise": "Stay to the end and watch one tumble right over.",
+   "location": "loc_beach",
+   "through_line_state": "the red beach ball bobs on top of a wave rolling in toward the beach",
+   "shots": [
+    "CU frontal: a glossy sky-blue clay wave already rolling from the LEFT toward the sandy beach on the RIGHT, a signal-red clay beach ball bobbing on its top",
+    "ECU macro: the red beach ball bobbing on the glossy clay water, little cream foam beads around it",
+    "MEDIUM low angle: the clay wave rolls on toward the warm-sand clay beach, getting a little taller",
+    "WIDE high angle: the whole clay beach, the sea on the LEFT and the sand on the RIGHT, rows of waves rolling in toward the sand",
+    "MEDIUM lateral: the wave rolls closer to the sand with the red ball riding it, then everything settles"
+   ],
+   "assets_used": [
+    "loc_beach",
+    "prop_wave",
+    "prop_ball"
+   ],
+   "audio": "a soft rolling swoosh of clay water, a gentle splash, a light breeze",
+   "direction_note": "Waves only travel from LEFT (sea) to RIGHT (beach). The wave does not break in this scene.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Beach waves\nfall *forward*",
+     "at": "every beach wave",
+     "until": "stay to the end"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "build",
+   "vo_line": "Out at sea, a wave rolls along fine. Near the beach, the water gets shallow and the wave slows.",
+   "location": "loc_tank",
+   "through_line_state": "the red beach ball rides the wave across the cutaway tank as it slows over the rising sand",
+   "shots": [
+    "WIDE frontal: a side-view clay cutaway tank of glossy sky-blue clay water over a warm-sand clay floor that slopes UP from deep on the LEFT to shallow on the RIGHT, a smooth wave rolling to the RIGHT with the red ball on top",
+    "CU lateral: the wave glides quickly over the deep part on the LEFT",
+    "ECU macro: the sandy floor rising up close under the water as the wave reaches the shallow part",
+    "MEDIUM overhead: the wave crawling slowly over the shallow sand on the RIGHT, the waves behind it bunching up closer together",
+    "CU low angle: the slowed wave sits over the shallow sand with the red ball on top, then everything settles"
+   ],
+   "assets_used": [
+    "loc_tank",
+    "prop_wave",
+    "prop_ball"
+   ],
+   "audio": "a smooth watery whoosh that slows down, a soft sandy hiss, a gentle lap",
+   "direction_note": "Waves only travel to the RIGHT. Deep water is always on the LEFT, shallow sand on the RIGHT.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Shallow water\n*slows* waves",
+     "at": "near the beach",
+     "dur": "rest"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "arc_role": "turn",
+   "vo_line": "But the top, up high, has more water under it. So the top keeps on going, faster.",
+   "location": "loc_tank",
+   "through_line_state": "the red beach ball sits on the crest as the top of the wave pulls ahead of its base",
+   "shots": [
+    "MEDIUM frontal: in the cutaway over the shallow sand, the wave's top pulls ahead to the RIGHT of its own base, the red ball on the crest",
+    "ECU macro: the bottom of the wave dragging slowly just above the sandy floor",
+    "CU lateral: the crest of the wave sliding forward to the RIGHT faster than the bottom",
+    "WIDE high angle: cream clay arrows pressed into the cutaway, a long arrow at the top of the wave and a short arrow at the bottom, both pointing RIGHT, no letters",
+    "MEDIUM low angle: the wave's front grows steep and leans to the RIGHT, then everything settles"
+   ],
+   "assets_used": [
+    "loc_tank",
+    "prop_arrows",
+    "prop_wave",
+    "prop_ball"
+   ],
+   "audio": "a rising watery rush at the top, a slow sandy drag at the bottom, a soft gurgle",
+   "direction_note": "Everything moves to the RIGHT. The top always moves faster than the bottom. The long arrow is at the TOP.",
+   "overlays": [
+    {
+     "type": "chain",
+     "steps": [
+      "Bottom *slows*",
+      "Top keeps on",
+      "Top *leads*"
+     ],
+     "at": "but the top",
+     "dur": "rest",
+     "gap": 1.0
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "arc_role": "payoff",
+   "vo_line": "The wave grows taller and leans, until the top runs ahead and tumbles over. The shallow sand tripped it.",
+   "delivers_promise": "near the shore the clay wave grows tall, leans forward, its top curls over and crashes down in cream foam, and the red beach ball tumbles off and rolls onto the sand",
+   "comment_question": "Do you dive under waves or jump over them?",
+   "location": "loc_beach",
+   "through_line_state": "the red beach ball tumbles down with the breaking wave and rolls onto the sand",
+   "shots": [
+    "CU frontal: the clay wave grows taller as it reaches the shallow sand, the red ball high on its top",
+    "MEDIUM lateral: the wave leans forward to the RIGHT and its top curls over",
+    "ECU macro: the curling top crashes down into a burst of cream clay foam",
+    "WIDE high angle: the broken wave spills forward over the sand beside a little sandcastle, the red ball tumbling with it",
+    "MEDIUM low angle: the red beach ball rolls to a stop on the wet sand as the foam slides back, then everything settles"
+   ],
+   "assets_used": [
+    "loc_beach",
+    "prop_sandcastle",
+    "prop_wave",
+    "prop_ball"
+   ],
+   "audio": "a growing whoosh, a soft clay crash, a fizzing foam hiss",
+   "direction_note": "The wave only moves RIGHT toward the beach and breaks forward, never backward.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Top runs ahead,\nwave *tips over*",
+     "at": "the wave grows",
+     "until": "until the top"
+    },
+    {
+     "type": "card",
+     "text": "Do you dive under waves\nor *jump* over them?",
+     "at": "until the top",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://oceanexplorer.noaa.gov/edu/learning/9_ocean_waves/activities/breaking_waves.html",
+  "https://geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_6e_(Segar)/09%3A_Waves/9.08%3A_Waves_in_Shallow_Water",
+  "https://geo.libretexts.org/Bookshelves/Oceanography/Coastal_Dynamics_(Bosboom_and_Stive)/05%3A_Coastal_hydrodynamics/5.02%3A_Wave_transformation/5.2.5%3A_Wave_breaking",
+  "https://home.nps.gov/articles/coastal-processes-waves.htm"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, glossy sky-blue clay water with cream foam, warm sand, cream; signal red ONLY on the beach ball"
+}

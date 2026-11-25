@@ -1,13 +1,30 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-11-20.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-11-25.
 
 ## State right now
 
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.
-- **STILL PAUSED (runs of 11-09 through 11-20): 29.25 credits, unchanged on 11-20.** No episode made. Since Wednesday a further 13
+- **Production resumed (Wed 2026-11-25): episode 9 made.** The subscription refilled the balance to
+  1000 on 2026-11-21 11:00 UTC (the 29.25 left was reset, then 1000 granted). The Monday 11-23 trigger
+  only reached the production session on 11-25, so it and the Wednesday trigger were handled as one run.
+  Paused runs before that: 11-04, 11-06 (no report sent), 11-09, 11-11, 11-13, 11-16, 11-18, 11-20.
+  Outside spend during the pause: 400 on Seedance 2.5 (11-02) and 13 on GPT Image 2.6 (11-06), neither
+  from the production session; still unexplained.
+- **Episode 9 is finished (2026-11-25):** "Why Waves Fall Over Near the Beach" (slug
+  `why-waves-break-at-the-beach`, `produced_not_published`, no `publish_at`). 101.6 credits, 31.4 s.
+  `scripts/qc_episode.py 9` on the hosted file: "would be approved and posted automatically (95.5)".
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/7acd3a07-af4f-46cd-8e3f-02a44a043a09.mp4
+  - Thumbnail ("TRIPPED BY SAND"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261125_070800_9ecad429-a210-47dc-a181-ed12d075e7e2.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/c33f1102-94d2-4974-8359-741075fe850c.jpg
+  - Line 3 read RUSHED twice (3.19 both times, run-on and with a
+  full stop); a comma pair fixed it (2.48), now in the recipe. The first 9:16 cover had a seam across the
+  sky (the prompt asked for "an empty band of sky", which the model drew literally); re-rendered for 4
+  credits. A fresh container needs `pip install -e .` before `scripts/qc_episode.py` runs.
+  - Files: `channel/episodes/009-breaking-waves/`. Sandbox working files: `~/ep9/`.
+- **Was paused (runs of 11-09 through 11-20): 29.25 credits, unchanged on 11-20.** No episode made. Since Wednesday a further 13
   credits went on 52 GPT Image 2.6 images (0.25 each) on Fri 2026-11-06, 06:15-06:24 UTC, again not from
   the production session. The Friday 2026-11-06 scheduled run produced nothing and sent no report (it
   would have paused anyway at about 29 credits). Production restarts by itself once the balance is 200+.
@@ -145,10 +162,9 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     repo with `create_session` (permission_mode auto), confirm Higgsfield `balance` and a sandbox
     command run there without a prompt, then point a new task at it with `create_trigger` and
     `persistent_session_id`, reusing the prompt (`list_triggers`), and disable the old task.
-- **Credits: 29.25** on the Higgsfield Plus plan (2026-11-09). Outside spend since 2026-11-02: 400 on
-  Seedance 2.5 (11-02 evening) and 13 on GPT Image 2.6 (11-06 morning), none from the production session.
-  An episode needs about 100 and the recipe pauses below 200. Earlier note: on Mon 2026-10-19 168 credits
-  also went on models this recipe does not use (FLUX 3 Video, Gemini Omni Flash, GPT Image 2.5 Flare).
+- **Credits: 898.4** on the Higgsfield Plus plan after episode 9 (2026-11-25; the plan refilled to 1000 on
+  2026-11-21). About 100 an episode, so this covers about seven runs before the 200 floor. Outside spend
+  seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06.
 - **App: running on the owner's Mac mini** (reported by the owner 2026-10-16; this cloud session can't
   reach the Mac, so those details are as reported, not checked from here).
   - Dashboard: https://atlass-mac-mini-2.tailf9f0e7.ts.net. Reachable only on the owner's tailnet

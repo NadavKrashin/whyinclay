@@ -416,6 +416,53 @@
    },
    "topic_source": "seeds/topics.json refresh of 2026-11-02 (inspired by Steve Mould, 'This camera can SEE sound!', about 12.8x its channel's median)",
    "publish_at": "2026-11-14T19:00:00+02:00"
+  },
+  {
+   "number": 9,
+   "slug": "why-waves-break-at-the-beach",
+   "title": "Why Waves Fall Over Near the Beach",
+   "thumbnail_hook": "TRIPPED BY SAND",
+   "produced_on": "2026-11-25",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/7acd3a07-af4f-46cd-8e3f-02a44a043a09.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261125_070800_9ecad429-a210-47dc-a181-ed12d075e7e2.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/c33f1102-94d2-4974-8359-741075fe850c.jpg",
+   "credits_spent": 101.6,
+   "sources": [
+    "https://oceanexplorer.noaa.gov/edu/learning/9_ocean_waves/activities/breaking_waves.html",
+    "https://geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_6e_(Segar)/09%3A_Waves/9.08%3A_Waves_in_Shallow_Water",
+    "https://geo.libretexts.org/Bookshelves/Oceanography/Coastal_Dynamics_(Bosboom_and_Stive)/05%3A_Coastal_hydrodynamics/5.02%3A_Wave_transformation/5.2.5%3A_Wave_breaking",
+    "https://home.nps.gov/articles/coastal-processes-waves.htm"
+   ],
+   "known_issues": [
+    "Simplified on purpose: the script says the top has more water under it so it runs ahead; the fuller picture is that in shallow water a wave's speed depends on depth, the wave bunches up and steepens, and it breaks roughly when its height reaches about 0.8 of the water depth",
+    "Scene 1's clay waves already have a curled crest (the wave prop's shape) before anything breaks; the break itself is held to scene 4",
+    "The first 9:16 cover had a lighter strip with hard edges across the sky; it was re-rendered (4 credits)"
+   ],
+   "credits_note": "Balance 1000 before the run (plan refill on 2026-11-21) -> 898.4 after (2026-11-25): 6 narration takes (line 3 needed three: 3.19 twice, then a comma pair passed at 2.48), 6 set/prop images, 4 scenes, thumbnail, cover and one cover re-render. No scene regenerations.",
+   "category": "science_physics",
+   "description": "Do you dive under waves or jump over them? Out at sea a wave rolls along fine, but near the beach the water gets shallow and the wave slows down. The top of the wave has more water under it, so it keeps going faster than the bottom. The wave grows taller, leans forward, and the top tumbles over. The shallow sand tripped it.",
+   "caption": "Do you dive under waves or jump over them? Every beach wave trips over the sand. Here's how, in clay.",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#ocean",
+    "#waves",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "5 cards and diagrams drawn by channel/tools/overlays.py: hook card from the first word, a shallow-water-slows-waves card, a bottom slows / top keeps on / top leads chain, and the two payoff cards ending on the comment question",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json refresh of 2026-11-02 (inspired by Veritasium, 'Why Waves Travel Faster At The Top', about 3.1x its channel's median)",
+   "publish_at": null
   }
  ]
 }
