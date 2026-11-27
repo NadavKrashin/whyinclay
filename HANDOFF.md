@@ -1,12 +1,27 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-11-25.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-11-27.
 
 ## State right now
 
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.
+- **Episode 10 is finished (Fri 2026-11-27):** "Why Your Flight Curves North" (slug
+  `why-airplanes-fly-curved-routes`, `produced_not_published`, no `publish_at`). 102.4 credits, 32.0 s,
+  75 words. `scripts/qc_episode.py 10` on the hosted file: "would be approved and posted automatically
+  (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-9 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/02894f6f-5f9c-4362-a630-195940813fc3.mp4
+  - Thumbnail ("THE BEND IS SHORTER"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261127_071454_0ed4d824-f85e-4f4a-ba14-3ddf37759f75.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/188df274-ba53-4304-b20e-a4f2f86db70a.jpg
+  - Line 1 read RUSHED twice (3.19, then 3.14 with a comma pair); the third take added "They bend," and
+    passed at 2.78. That put the episode at 77 words, so line 2 was re-recorded two words shorter. The
+    validator's two-sentence and 8-word cold-open rules decided where the full stop goes (now in the recipe).
+  - Scene 4's first shot was cut out and its last frame held about 0.1 s, so no shot shows as a
+    2-3 frame flash (method in recipe step 6a). Scene 3 keeps a 0.4 s end sliver (noted in known_issues).
+  - Credits: 796 left, about six runs before the 200 floor. The `transactions` tool returned a schema
+    error this run, so outside spend could not be listed; the balance change matches this run's work.
+  - Files: `channel/episodes/010-curved-flights/`. Sandbox working files: `~/ep10/`.
 - **Production resumed (Wed 2026-11-25): episode 9 made.** The subscription refilled the balance to
   1000 on 2026-11-21 11:00 UTC (the 29.25 left was reset, then 1000 granted). The Monday 11-23 trigger
   only reached the production session on 11-25, so it and the Wednesday trigger were handled as one run.
@@ -162,8 +177,8 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     repo with `create_session` (permission_mode auto), confirm Higgsfield `balance` and a sandbox
     command run there without a prompt, then point a new task at it with `create_trigger` and
     `persistent_session_id`, reusing the prompt (`list_triggers`), and disable the old task.
-- **Credits: 898.4** on the Higgsfield Plus plan after episode 9 (2026-11-25; the plan refilled to 1000 on
-  2026-11-21). About 100 an episode, so this covers about seven runs before the 200 floor. Outside spend
+- **Credits: 796** on the Higgsfield Plus plan after episode 10 (2026-11-27; the plan refilled to 1000 on
+  2026-11-21). About 100 an episode, so this covers about six runs before the 200 floor. Outside spend
   seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06.
 - **App: running on the owner's Mac mini** (reported by the owner 2026-10-16; this cloud session can't
   reach the Mac, so those details are as reported, not checked from here).

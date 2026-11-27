@@ -174,6 +174,11 @@ follow them, except where this file says otherwise.
    ("Because its old spot, right below, is already full.") slowed both to 2.5-2.8. A full stop alone
    may not help: in episode 9 he read "...under it. So the top..." at the same 3.19 as the run-on
    version; the comma pair ("But the top, up high, has...") brought it to 2.48.
+   Short scene-1 lines rush most (episode 10: 3.19, then 3.14 with a comma pair). Adding a short clause
+   ("...across the map. They bend, stay to the end, and...") brought it to 2.78. The validator allows
+   only two sentences a block and a cold open of at most 8 words, so attach the clause to the second
+   sentence, not as a third; words added anywhere must still keep the episode at 75 (episode 10 re-recorded
+   line 2 two words shorter to make room).
 4. **Assets.** `generate_image_batch`, `seedream_v5_pro`, `1k`, style key `313e8a54-...` as
    `image_references`. Locations 9:16, empty sets, dark clay asphalt where there is a road. Props 1:1
    on a plain pale sky-blue background. Look at every image before using it and regenerate any set
@@ -217,6 +222,11 @@ follow them, except where this file says otherwise.
    (`ffmpeg -i blockNN.mp4 -vf "select='gt(scene,0.25)',showinfo" -f null -`) and set `trim_start_s`
    in each `per_block` entry to start on a cut (often 0, dropping the closing "settle" shot), so every
    shot left is at least about 1 s and the moment the line is about stays in. Caption the trimmed
+   When the line needs more of the clip than a cut-aligned start leaves (the tool clamps `trim_start_s`
+   to clip length minus line length, which can leave a 2-3 frame flash of the skipped shot), cut that
+   shot out first and hold the last frame for the shortfall: `ffmpeg -ss <cut> -i blockNN.mp4 -vf
+   "tpad=stop_mode=clone:stop_duration=0.35" -af "apad=pad_dur=0.35" ...`, then `trim_start_s` 0
+   (episode 10, scene 4). Never `pkill -f` in the sandbox: it matches and kills its own shell.
    `final_clean.mp4` with `audio_to_captions.py ... --per-block <new sidecar> --voice-dir vdir`, and pass
    `--assembly <new sidecar>` to `overlays.py` in 6b so the scraps follow the shorter scenes. Episodes
    come out about 30 s long (25-35 s).

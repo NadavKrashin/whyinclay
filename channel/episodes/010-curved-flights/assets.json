@@ -1,0 +1,38 @@
+{
+ "loc_map": {
+  "id": "72d78e97-ce72-4c80-b718-5f862b2757cc",
+  "desc": "LOCATION (a big flat clay world map lying on a cream clay table: sky-blue clay seas, grass-green clay continents, a cream ice strip along the top edge, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "loc_desk": {
+  "id": "adc6b938-0ae6-451d-9a7b-7f496ae8f529",
+  "desc": "LOCATION (a smooth cream clay table top with open space, small clay potted plants at the far edge, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "prop_plane": {
+  "id": "dd971c32-8a10-4bdf-a56c-f3852e88f230",
+  "desc": "PROP (a small chunky signal-red clay passenger airliner with a row of cream windows, flying nose first to the RIGHT)"
+ },
+ "prop_route": {
+  "id": "d778a64d-c1e2-4a05-9aa2-25933356f5e4",
+  "desc": "PROP (a dotted line of small cream clay beads laid in one smooth arch that bulges UP toward the top of the map)"
+ },
+ "prop_ruler": {
+  "id": "f03b10f7-937b-4e6f-bc17-58b0aba81e0f",
+  "desc": "PROP (a long perfectly straight warm-sand clay ruler with pressed notches and no numbers)"
+ },
+ "prop_globe": {
+  "id": "23ac726d-9105-40eb-9f57-a8b6f4b7bccc",
+  "desc": "PROP (a round clay globe on a small wooden stand: sky-blue clay oceans, grass-green clay continents, a small cream ice cap on top)"
+ },
+ "prop_mapsheet": {
+  "id": "6d84c5aa-25c7-4055-88ea-8b9c3a8f54f6",
+  "desc": "PROP (a flat rectangular clay world map sheet with a very wide stretched cream ice strip along its top edge)"
+ },
+ "prop_arrows": {
+  "id": "a42a6c05-6f90-4f20-8910-d4ab28161d48",
+  "desc": "PROP (two chunky cream clay arrows back to back, one pointing LEFT and one pointing RIGHT, away from each other)"
+ },
+ "prop_string": {
+  "id": "fa6928d3-f7e0-4978-8296-a91be824d9ec",
+  "desc": "PROP (a thick cream yarn string pulled tight between two small warm-sand clay push pins)"
+ }
+}

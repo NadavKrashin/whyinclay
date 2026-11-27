@@ -463,6 +463,55 @@
    },
    "topic_source": "seeds/topics.json refresh of 2026-11-02 (inspired by Veritasium, 'Why Waves Travel Faster At The Top', about 3.1x its channel's median)",
    "publish_at": null
+  },
+  {
+   "number": 10,
+   "slug": "why-airplanes-fly-curved-routes",
+   "title": "Why Your Flight Curves North",
+   "thumbnail_hook": "THE BEND IS SHORTER",
+   "produced_on": "2026-11-27",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/02894f6f-5f9c-4362-a630-195940813fc3.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261127_071454_0ed4d824-f85e-4f4a-ba14-3ddf37759f75.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/188df274-ba53-4304-b20e-a4f2f86db70a.jpg",
+   "credits_spent": 102.4,
+   "sources": [
+    "https://www.britannica.com/technology/great-circle-route",
+    "https://aerosavvy.com/great-circle-routes/",
+    "https://www.flightradar24.com/blog/aviation-explainer-series/flight-paths-and-great-circles-why-are-great-circles-the-shortest-flight-path/",
+    "https://timeandnavigation.si.edu/node/525",
+    "https://courseware.e-education.psu.edu/projection/chapter9.html"
+   ],
+   "known_issues": [
+    "Simplified on purpose: 'swings north' holds for long east-west flights in the northern hemisphere, where the shortest path (a great circle) bulges toward the pole; in the southern hemisphere it bulges south",
+    "Real routes are not exact great circles: airlines also bend them for winds such as the jet stream, air-traffic rules and closed airspace",
+    "Scene 3 ends on a 0.4 s sliver of its last shot (the airplane gliding past the globe): the line needs 8.4 s of the 10 s clip, and starting later would have left a sliver at the start instead",
+    "Scene 4 starts on its second shot (the first shot, with the string around the globe's middle, was cut out) and holds its last frame for about 0.1 s at the very end of the episode to cover the line"
+   ],
+   "credits_note": "Balance 898.4 before the run -> 796 after (2026-11-27): 7 narration takes (line 1 needed three: 3.19, then 3.14 with a comma pair, then 2.78 with a short extra clause; line 3 needed two: 3.10, then 2.46 with a comma pair; line 2 was re-recorded once two words shorter to keep the episode at 75 words), 7 set/prop images, 4 scenes, thumbnail and cover. No scene regenerations.",
+   "category": "engineering_infrastructure",
+   "description": "Ever watched your flight curve on the seat screen? On a flat map a straight line looks shortest, but long flights swing north in a big curve. The Earth is a ball, and flat maps stretch the top part way out of shape. Pull a string tight between two cities on a globe and it swings north too: that bend is the shortest path, called a great circle. The plane flies straight, just not on the map.",
+   "caption": "Ever watched your flight curve on the seat screen? Planes don't fly straight across the map, and the bend is shorter. Here's why, in clay.",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#maps",
+    "#planes",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "5 cards and diagrams drawn by channel/tools/overlays.py: hook card from the first words, a why-take-the-long-way card, a round Earth / flat map / route bends chain, and the two payoff cards ending on the comment question",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json (original seed list)",
+   "publish_at": null
   }
  ]
 }

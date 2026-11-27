@@ -1,0 +1,165 @@
+{
+ "topic": "Why airplanes fly curved routes",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "the red clay airplane",
+  "asset": "prop_plane",
+  "progression": "the red clay airplane flies an arch over the flat map, swings north along the curved dotted route past the straight ruler, circles the globe beside a stretched flat map sheet, then flies along the tight string on the globe",
+  "resolution": "the red clay airplane flies along the tight string on the globe, the same bend it took on the map, and lands at the far pin"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [
+   2
+  ],
+  "turn": 3,
+  "payoff": 4
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "Planes don't fly straight across the map. They bend, stay to the end, and see why the bend is shorter.",
+   "promise": "stay to the end, and see why the bend is shorter.",
+   "location": "loc_map",
+   "through_line_state": "the red clay airplane is already flying an arch up and over the flat map, away from a straight path",
+   "shots": [
+    "CU frontal: the signal-red clay airplane already flying over the flat clay world map, heading to the RIGHT and curving up toward the top of the map",
+    "ECU macro: the red airplane's cream windows and wings as it banks upward over grass-green clay land",
+    "MEDIUM low angle: the airplane follows a dotted cream clay line that arches up across the sky-blue clay sea",
+    "WIDE high angle: the whole flat clay map on the cream table, the dotted line making a big arch from LEFT to RIGHT, the red airplane halfway along it",
+    "MEDIUM lateral: the red airplane keeps flying along the arch to the RIGHT, then everything settles"
+   ],
+   "assets_used": [
+    "loc_map",
+    "prop_route",
+    "prop_plane"
+   ],
+   "audio": "a soft clay propeller hum, a gentle whoosh as it banks, a light breeze",
+   "direction_note": "The airplane only flies from LEFT to RIGHT, nose first. The dotted line arches UP toward the top of the map, never down.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Flights *bend*\non the map",
+     "at": "planes don't fly",
+     "until": "stay to the end"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "build",
+   "vo_line": "On a flat map, a straight line looks shortest. But the plane swings north, in a curve.",
+   "location": "loc_map",
+   "through_line_state": "the red clay airplane leaves the straight ruler behind and swings north along the curved dotted route",
+   "shots": [
+    "CU lateral: the red airplane at the LEFT end of a straight warm-sand clay ruler lying flat across the clay map, the dotted cream line arching up above it",
+    "ECU macro: the notched edge of the straight clay ruler resting on the sky-blue clay sea",
+    "WIDE high angle: the red airplane lifts off and turns up, away from the straight ruler, along the dotted arch toward the top of the map",
+    "MEDIUM overhead: the red airplane at the top of the arch, high above the straight ruler, near the cream top of the map",
+    "CU low angle: the red airplane comes back down the arch toward the RIGHT end of the ruler, then everything settles"
+   ],
+   "assets_used": [
+    "loc_map",
+    "prop_ruler",
+    "prop_route",
+    "prop_plane"
+   ],
+   "audio": "a clay ruler tapping down, a rising propeller hum, a soft whoosh over the top",
+   "direction_note": "The airplane only flies LEFT to RIGHT along the arch, which bulges UP toward the top of the map. The ruler stays still and straight.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Why take the\n*long* way?",
+     "at": "but the plane",
+     "dur": "rest"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "arc_role": "turn",
+   "vo_line": "But the Earth is round, like a ball. And flat maps, near the top, stretch way out of shape.",
+   "location": "loc_desk",
+   "through_line_state": "the red clay airplane circles the clay globe on the table, then glides over the stretched top of a flat clay map sheet beside it",
+   "shots": [
+    "MEDIUM frontal: a round clay globe on a little wooden stand on the cream table, a flat clay map sheet lying beside it, the red airplane circling the globe",
+    "ECU macro: the small cream ice cap on top of the round globe",
+    "CU lateral: the cream strip along the top of the flat map sheet, wide and stretched out compared with the globe's small cap",
+    "WIDE high angle: cream clay arrows pressed into the top of the flat map sheet, pointing outward LEFT and RIGHT as if pulling it apart, no letters",
+    "MEDIUM low angle: the red airplane glides over the stretched top of the map sheet beside the globe, then everything settles"
+   ],
+   "assets_used": [
+    "loc_desk",
+    "prop_globe",
+    "prop_mapsheet",
+    "prop_arrows",
+    "prop_plane"
+   ],
+   "audio": "a slow clay stretching creak, a soft propeller hum, a gentle tap",
+   "direction_note": "The arrows only point outward, away from each other. The globe stays round and never changes shape.",
+   "overlays": [
+    {
+     "type": "chain",
+     "steps": [
+      "Round *Earth*",
+      "Flat map",
+      "Route *bends*"
+     ],
+     "at": "but the earth",
+     "dur": "rest",
+     "gap": 1.0
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "arc_role": "payoff",
+   "vo_line": "A tight string on a globe swings north too. So the plane flies straight, just not on the map.",
+   "delivers_promise": "a cream string is pulled tight between two pins on the clay globe and its shortest path swings up north, the same bend as the map's arch, and the red airplane flies along it",
+   "comment_question": "Ever watched your flight curve on the seat screen?",
+   "location": "loc_desk",
+   "through_line_state": "the red clay airplane flies along the tight string on the globe and lands at the far pin",
+   "shots": [
+    "CU frontal: a cream string with a warm-sand pin at each end is stretched tight across the round clay globe on the cream table",
+    "ECU macro: the string pulling taut, pressing into the grass-green clay land",
+    "MEDIUM lateral: the tight string curves up toward the globe's cream ice cap, the red airplane flying along it from LEFT to RIGHT",
+    "WIDE high angle: the whole globe on its stand, the tight string making one smooth path over the top between the two pins",
+    "MEDIUM low angle: the red airplane reaches the far pin at the end of the string, then everything settles"
+   ],
+   "assets_used": [
+    "loc_desk",
+    "prop_globe",
+    "prop_string",
+    "prop_plane"
+   ],
+   "audio": "a twangy string pulled tight, a soft propeller hum, a gentle clay tap as it lands",
+   "direction_note": "The airplane only flies LEFT to RIGHT along the string, nose first. The string stays tight and never sags.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Tight string =\n*shortest* path",
+     "at": "a tight string",
+     "until": "so the plane"
+    },
+    {
+     "type": "card",
+     "text": "Ever watched your flight\n*curve* on the seat screen?",
+     "at": "so the plane",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.britannica.com/technology/great-circle-route",
+  "https://aerosavvy.com/great-circle-routes/",
+  "https://www.flightradar24.com/blog/aviation-explainer-series/flight-paths-and-great-circles-why-are-great-circles-the-shortest-flight-path/",
+  "https://timeandnavigation.si.edu/node/525",
+  "https://courseware.e-education.psu.edu/projection/chapter9.html"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, sky-blue clay seas, grass-green clay land, warm sand, cream; signal red ONLY on the airplane"
+}
