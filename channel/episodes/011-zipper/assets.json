@@ -1,0 +1,30 @@
+{
+ "loc_jacket": {
+  "id": "9e6557c2-93b8-450b-ac4c-147e457c1860",
+  "desc": "LOCATION (a chunky grass-green clay jacket hanging from a wooden clay peg, two rows of cream clay zipper teeth down its front, warm-sand clay ground, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "loc_bench": {
+  "id": "b561c23c-100a-48f1-a6a2-45355daa730d",
+  "desc": "LOCATION (a smooth cream clay workbench top with open space, small warm-sand clay tools and a little potted plant at the far edge, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "prop_slider": {
+  "id": "d1cdd461-670d-49d6-9513-cf0f7f0d26e1",
+  "desc": "PROP (a chunky signal-red clay zipper slider with its pull tab hanging down)"
+ },
+ "prop_teeth": {
+  "id": "24d898ab-46f2-4749-8e28-7876c4600272",
+  "desc": "PROP (two long rows of chunky cream clay zipper teeth, each on a grass-green clay tape strip)"
+ },
+ "prop_tooth": {
+  "id": "e38200ef-2830-41fe-8d19-e24e6bfb40d9",
+  "desc": "PROP (one giant cream clay zipper tooth model: a rounded block with a round bump on top and a round hollow dent below)"
+ },
+ "prop_arrows": {
+  "id": "fda327d2-a136-4c63-a7b4-78dba983cd26",
+  "desc": "PROP (two chunky cream clay arrows in a V, both pointing inward toward one point)"
+ },
+ "prop_cutaway": {
+  "id": "5b72abe2-9708-488d-b131-8220adef5d19",
+  "desc": "PROP (a big signal-red clay zipper slider cut open like a diagram, a Y-shaped channel inside, cream teeth entering the two top arms and leaving the bottom locked in one straight row)"
+ }
+}

@@ -1,12 +1,29 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-11-27.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-11-30.
 
 ## State right now
 
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.
+- **Episode 11 is finished (Mon 2026-11-30):** "How a Zipper Really Works" (slug
+  `how-a-zipper-really-works`, `produced_not_published`, no `publish_at`). 98.1 credits, 31.4 s, 71 words.
+  `scripts/qc_episode.py 11` on the hosted file: "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-10 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/4a7d7308-647b-4597-8581-e6d1c8edf968.mp4
+  - Thumbnail ("TINY HOOKS INSIDE"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261130_070811_9347d3bf-c959-4c3f-a21f-c899e14abcbd.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/32abbbb7-e680-4094-b6fd-32401f9562ad.jpg
+  - Monday topic refresh: yt-dlp pulled 164 Shorts from the same 6 channels; `swipe.py --min 2.0` found
+    the same strong outliers as 11-02 (most already covered). Six new topics added (zipper, metal
+    dislocations, scale-and-dipped-weight, unplug spark, dry water, flexible stone); 44 unused unflagged.
+    The new zipper topic scored highest (86.0) and was made.
+  - Everything passed first time: script validator, hook check, all four narration takes (2.18-2.81 w/s),
+    check_takes, all four scenes. No regenerations.
+  - **Unexplained spend:** the balance was 796 after episode 10 on Friday and 764 at the start of this
+    run, so 32 credits went between runs, not from the production session. The `transactions` tool still
+    returns a schema error, so the owner should check the Higgsfield account history directly.
+  - Credits: 665.9 left, about four to five runs before the 200 floor.
+  - Files: `channel/episodes/011-zipper/`. Sandbox working files: `~/ep11/`.
 - **Episode 10 is finished (Fri 2026-11-27):** "Why Your Flight Curves North" (slug
   `why-airplanes-fly-curved-routes`, `produced_not_published`, no `publish_at`). 102.4 credits, 32.0 s,
   75 words. `scripts/qc_episode.py 10` on the hosted file: "would be approved and posted automatically
@@ -177,9 +194,9 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     repo with `create_session` (permission_mode auto), confirm Higgsfield `balance` and a sandbox
     command run there without a prompt, then point a new task at it with `create_trigger` and
     `persistent_session_id`, reusing the prompt (`list_triggers`), and disable the old task.
-- **Credits: 796** on the Higgsfield Plus plan after episode 10 (2026-11-27; the plan refilled to 1000 on
-  2026-11-21). About 100 an episode, so this covers about six runs before the 200 floor. Outside spend
-  seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06.
+- **Credits: 665.9** on the Higgsfield Plus plan after episode 11 (2026-11-30; the plan refilled to 1000 on
+  2026-11-21). About 100 an episode, so this covers about four to five runs before the 200 floor. Outside
+  spend seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06, 32 between 11-27 and 11-30.
 - **App: running on the owner's Mac mini** (reported by the owner 2026-10-16; this cloud session can't
   reach the Mac, so those details are as reported, not checked from here).
   - Dashboard: https://atlass-mac-mini-2.tailf9f0e7.ts.net. Reachable only on the owner's tailnet

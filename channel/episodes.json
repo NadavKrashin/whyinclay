@@ -512,6 +512,53 @@
    },
    "topic_source": "seeds/topics.json (original seed list)",
    "publish_at": null
+  },
+  {
+   "number": 11,
+   "slug": "how-a-zipper-really-works",
+   "title": "How a Zipper Really Works",
+   "thumbnail_hook": "TINY HOOKS INSIDE",
+   "produced_on": "2026-11-30",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/4a7d7308-647b-4597-8581-e6d1c8edf968.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261130_070811_9347d3bf-c959-4c3f-a21f-c899e14abcbd.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/32abbbb7-e680-4094-b6fd-32401f9562ad.jpg",
+   "credits_spent": 98.1,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zipper",
+    "https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm",
+    "https://demonstrations.wolfram.com/HowZippersWork/",
+    "https://engineerfix.com/why-does-a-zipper-split-and-how-do-you-fix-it/",
+    "https://www.sailrite.com/anatomy-zipper-parts"
+   ],
+   "known_issues": [
+    "Simplified on purpose: real teeth (metal or moulded plastic) have a scoop-and-hook shape rather than a neat round bump and hollow, and coil zippers work with loops instead of separate teeth; the clay model shows the idea",
+    "Scenes 1, 2 and 4 end on a 0.6-0.8 s piece of their last shot (each line needs 6.7-8.9 s of the 10 s clip; starting on the first cut keeps each scene's opening action)"
+   ],
+   "credits_note": "Balance 764 at the start of the run (796 after episode 10; 32 spent between runs, not by the production session) -> 665.9 after (2026-11-30): 4 narration takes (all passed first time), 7 set/prop images, 4 scenes, thumbnail and cover. No regenerations.",
+   "category": "engineering_infrastructure",
+   "description": "Which zipper jams on you most: coat, bag or jeans? Every zipper tooth is a tiny hook: a bump on top and a hollow underneath, and each bump fits the hollow of the next tooth. The slider's inside is shaped like a Y, and its walls squeeze the two rows together at an angle. Each bump tips into the next hollow and locks, one tooth at a time.",
+   "caption": "Which zipper jams on you most: coat, bag or jeans? Every zipper tooth is a tiny hook. Here's how the slider locks them, in clay.",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#engineering",
+    "#howitworks",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "5 cards and diagrams drawn by channel/tools/overlays.py: hook card from the first words, a bump-fits-the-hollow card, a rows apart / squeeze in / at an angle chain, and the two payoff cards ending on the comment question",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json refresh of 2026-11-30 (inspired by Steve Mould, 'This zipper is really weird...', about 6.5x its channel's median)",
+   "publish_at": null
   }
  ]
 }

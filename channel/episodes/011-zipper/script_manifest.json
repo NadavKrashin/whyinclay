@@ -1,0 +1,164 @@
+{
+ "topic": "How a zipper really works",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "the red zipper slider",
+  "asset": "prop_slider",
+  "progression": "the red slider zips a clay jacket shut, waits at the end of two loose rows of teeth beside a giant model tooth, slides up and squeezes the two rows together at an angle, then is shown cut open with the teeth locking inside it",
+  "resolution": "the red slider, cut open, shows each tooth's bump tipping into the next tooth's hollow, and the closed zipper runs up the jacket behind it"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [
+   2
+  ],
+  "turn": 3,
+  "payoff": 4
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "Every zipper tooth is a tiny hook. Stay to the end, and watch the slider lock them.",
+   "promise": "Stay to the end, and watch the slider lock them.",
+   "location": "loc_jacket",
+   "through_line_state": "the red slider is already zipping the clay jacket shut, moving UP",
+   "shots": [
+    "CU frontal: the signal-red clay zipper slider already moving UP the front of a grass-green clay jacket, the cream clay teeth closing together below it",
+    "ECU macro: chunky cream clay zipper teeth sliding together just under the red slider",
+    "MEDIUM low angle: the red slider climbs UP the jacket, the open teeth above it in a V, the closed teeth below it in a straight line",
+    "WIDE high angle: the whole clay jacket hanging on a wooden peg against the sky-blue backdrop, the zipper half closed with the red slider in the middle",
+    "MEDIUM lateral: the red slider reaches the top of the jacket and the zipper is closed, then everything settles"
+   ],
+   "assets_used": [
+    "loc_jacket",
+    "prop_teeth",
+    "prop_slider"
+   ],
+   "audio": "a soft clicking zip, a gentle fabric rustle, a light tap",
+   "direction_note": "The slider only moves UP. The teeth are open (a V) above the slider and closed below it, never the other way round.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Every tooth\nis a *hook*",
+     "at": "every zipper tooth",
+     "until": "stay to the end"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "build",
+   "vo_line": "Each tooth has a bump on top, and a hollow underneath. The bump fits the hollow, of the next tooth.",
+   "location": "loc_bench",
+   "through_line_state": "the red slider waits at the end of two loose rows of teeth beside a giant model tooth",
+   "shots": [
+    "MEDIUM frontal: a giant cream clay model of one zipper tooth turning slowly on the cream workbench, a round bump on its top, two loose rows of teeth and the red slider lying beside it",
+    "ECU macro: the round bump on top of the giant tooth",
+    "CU low angle: the giant tooth tips over to show the round hollow underneath it",
+    "WIDE high angle: two giant model teeth stacked, the bump of the lower tooth pressed into the hollow of the tooth above, a clay cutaway like a diagram, no letters",
+    "CU lateral: the red slider resting at the end of the two loose rows of teeth, then everything settles"
+   ],
+   "assets_used": [
+    "loc_bench",
+    "prop_tooth",
+    "prop_teeth",
+    "prop_slider"
+   ],
+   "audio": "a soft clay turning creak, a gentle click as the bump fits, a light tap",
+   "direction_note": "The bump is always on TOP of each tooth and the hollow UNDERNEATH. Teeth never melt or bend.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Bump fits\nthe *hollow*",
+     "at": "the bump fits",
+     "dur": "rest"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "arc_role": "turn",
+   "vo_line": "So what does the red slider do? Its walls squeeze the two rows together, at an angle.",
+   "location": "loc_bench",
+   "through_line_state": "the red slider slides up between the two rows and squeezes them together at an angle",
+   "shots": [
+    "CU frontal: the red slider sliding UP between two loose rows of cream clay teeth on the workbench, the rows spread apart in a V in front of it",
+    "ECU macro: the two rows of teeth entering the top of the red slider from the LEFT and the RIGHT at a slant",
+    "MEDIUM overhead: two cream clay arrows pressed into the bench in a V, pointing in toward the slider from the LEFT and the RIGHT, no letters",
+    "WIDE low angle: the whole bench, the red slider halfway along, open teeth in a V ahead of it and closed teeth in a straight line behind it",
+    "MEDIUM lateral: the red slider keeps sliding UP, closing the teeth behind it, then everything settles"
+   ],
+   "assets_used": [
+    "loc_bench",
+    "prop_arrows",
+    "prop_teeth",
+    "prop_slider"
+   ],
+   "audio": "a slow zipping rasp, a row of soft clicks, a gentle slide",
+   "direction_note": "The slider only moves UP (forward). Open teeth are always AHEAD of it, closed teeth BEHIND it.",
+   "overlays": [
+    {
+     "type": "chain",
+     "steps": [
+      "Rows *apart*",
+      "Squeeze in",
+      "At an *angle*"
+     ],
+     "at": "its walls squeeze",
+     "dur": "rest",
+     "gap": 0.8
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "arc_role": "payoff",
+   "vo_line": "Each bump tips into the next hollow, and locks. One by one, every tiny tooth hooks shut.",
+   "delivers_promise": "the red slider is shown cut open like a cutaway: inside its Y-shaped channel the two rows meet at an angle and each tooth's bump tips into the next tooth's hollow and locks, then the closed zipper runs up the jacket",
+   "comment_question": "Which zipper jams on you most: coat, bag or jeans?",
+   "location": "loc_jacket",
+   "through_line_state": "the red slider, cut open, shows the teeth locking inside it, the closed zipper running up the jacket behind it",
+   "shots": [
+    "CU frontal: the red clay slider cut open like a cutaway, a Y-shaped channel inside, two rows of cream teeth entering from the top LEFT and top RIGHT",
+    "ECU macro: inside the channel, one tooth's round bump tipping into the hollow of the next tooth and clicking in",
+    "MEDIUM lateral: tooth after tooth locking together as they come out of the bottom of the open slider in one straight closed row",
+    "WIDE high angle: the clay jacket on its peg, the zipper closed all the way with the red slider at the top",
+    "CU low angle: the closed cream teeth in a neat straight line up the jacket, then everything settles"
+   ],
+   "assets_used": [
+    "loc_jacket",
+    "prop_cutaway",
+    "prop_teeth",
+    "prop_slider"
+   ],
+   "audio": "a crisp click, a quick run of soft clicks, a satisfied fabric thump",
+   "direction_note": "Teeth only enter the open slider from the TOP and leave closed at the BOTTOM. Closed teeth never come apart.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Bump *locks*\ninto hollow",
+     "at": "each bump tips",
+     "until": "one by one"
+    },
+    {
+     "type": "card",
+     "text": "Which zipper jams on you\nmost: coat, bag or *jeans*?",
+     "at": "one by one",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Zipper",
+  "https://science.howstuffworks.com/innovation/everyday-innovations/zipper2.htm",
+  "https://demonstrations.wolfram.com/HowZippersWork/",
+  "https://engineerfix.com/why-does-a-zipper-split-and-how-do-you-fix-it/",
+  "https://www.sailrite.com/anatomy-zipper-parts"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, grass-green clay jacket, cream clay teeth, warm sand wood, cream; signal red ONLY on the zipper slider"
+}

@@ -1436,6 +1436,168 @@
    "reasoning": "Editorial heuristic score 83.7, judged by hand, not a virality prediction. Added from the 2026-11-02 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
    "added_on": "2026-11-02",
    "inspired_by": "The Action Lab, 'The Fastest Heat Conductor' https://www.youtube.com/shorts/ZEGazGMEhtw (about 20.6x its channel's median, scan 2026-11-02); a follow-up to episode 3's metal-and-wood idea"
+  },
+  {
+   "slug": "how-a-zipper-really-works",
+   "title": "How a Zipper Really Works",
+   "category": "engineering_infrastructure",
+   "angle": "The slider is a wedge: it pushes the teeth together at an angle so each hook drops into the gap behind the next, and pulls them apart the same way",
+   "summary": "You use it every day and never see it work. Explained in 30 seconds.",
+   "keywords": [
+    "zipper",
+    "teeth",
+    "slider",
+    "wedge",
+    "everyday"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 84,
+    "visual_potential": 90,
+    "audience_curiosity": 85,
+    "scientific_clarity": 85,
+    "evergreen": 95,
+    "originality": 78,
+    "feasibility": 85
+   },
+   "reasoning": "Editorial heuristic score 86.0, judged by hand, not a virality prediction. Added from the 2026-11-30 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
+   "added_on": "2026-11-30",
+   "inspired_by": "Steve Mould, 'This zipper is really weird...' https://www.youtube.com/shorts/2yiRyAipXe8 (about 6.5x its channel's median, scan 2026-11-30)"
+  },
+  {
+   "slug": "why-metal-bends-instead-of-snapping",
+   "title": "Why Metal Bends Instead of Snapping",
+   "category": "science_physics",
+   "angle": "Atoms don't all slide at once: a single out-of-place row (a dislocation) ripples through like a ruck moving along a rug, so metal bends easily",
+   "summary": "You can't slide a heavy rug, but you can push a ruck along it. Explained in 30 seconds.",
+   "keywords": [
+    "metal",
+    "bending",
+    "atoms",
+    "dislocation",
+    "rug"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 82,
+    "visual_potential": 88,
+    "audience_curiosity": 82,
+    "scientific_clarity": 78,
+    "evergreen": 95,
+    "originality": 85,
+    "feasibility": 80
+   },
+   "reasoning": "Editorial heuristic score 84.1, judged by hand, not a virality prediction. Added from the 2026-11-30 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
+   "added_on": "2026-11-30",
+   "inspired_by": "Veritasium, 'What is edge dislocation?' https://www.youtube.com/shorts/j9p3Sn8ROL4 (about 2.9x its channel's median, scan 2026-11-30)"
+  },
+  {
+   "slug": "why-a-scale-goes-up-when-you-dip-a-weight",
+   "title": "Why the Scale Goes Up When You Dip a Hanging Weight",
+   "category": "science_physics",
+   "angle": "Water pushes up on the dipped weight, and the weight pushes back down on the water just as hard, so the cup on the scale gets heavier though nothing touches it",
+   "summary": "Nothing touches the cup, but the scale reading rises. Explained in 30 seconds.",
+   "keywords": [
+    "buoyancy",
+    "scale",
+    "newton",
+    "water",
+    "weight"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 85,
+    "visual_potential": 82,
+    "audience_curiosity": 84,
+    "scientific_clarity": 82,
+    "evergreen": 95,
+    "originality": 80,
+    "feasibility": 82
+   },
+   "reasoning": "Editorial heuristic score 84.2, judged by hand, not a virality prediction. Added from the 2026-11-30 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
+   "added_on": "2026-11-30",
+   "inspired_by": "Veritasium, 'What happens if I lower this weight into the water?' https://www.youtube.com/shorts/zEmabFZvdqA (about 2.0x its channel's median, scan 2026-11-30)"
+  },
+  {
+   "slug": "why-plugs-spark-when-you-pull-them",
+   "title": "Why Plugs Spark When You Pull Them Out",
+   "category": "engineering_infrastructure",
+   "angle": "A running motor's current doesn't want to stop: when the gap opens, it jumps the air for an instant as a tiny spark",
+   "summary": "That little flash when you unplug is current refusing to stop. Explained in 30 seconds.",
+   "keywords": [
+    "spark",
+    "plug",
+    "current",
+    "electricity",
+    "motor"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 83,
+    "visual_potential": 80,
+    "audience_curiosity": 85,
+    "scientific_clarity": 78,
+    "evergreen": 95,
+    "originality": 80,
+    "feasibility": 80
+   },
+   "reasoning": "Editorial heuristic score 82.7, judged by hand, not a virality prediction. Added from the 2026-11-30 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
+   "added_on": "2026-11-30",
+   "inspired_by": "Veritasium, 'Why do I get this spark when I unplug my hair dryer?' https://www.youtube.com/shorts/dquI8khH1Zk (about 2.2x its channel's median, scan 2026-11-30)"
+  },
+  {
+   "slug": "how-water-can-be-a-dry-powder",
+   "title": "How Water Can Be a Dry Powder",
+   "category": "everyday_mysteries",
+   "angle": "Shake water with a water-hating powder and every tiny droplet gets coated, so the water pours and feels like dry sand until you crush it",
+   "summary": "This white powder is almost all water. Explained in 30 seconds.",
+   "keywords": [
+    "dry water",
+    "powder",
+    "droplets",
+    "coating",
+    "silica"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 86,
+    "visual_potential": 85,
+    "audience_curiosity": 86,
+    "scientific_clarity": 76,
+    "evergreen": 90,
+    "originality": 82,
+    "feasibility": 78
+   },
+   "reasoning": "Editorial heuristic score 83.9, judged by hand, not a virality prediction. Added from the 2026-11-30 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
+   "added_on": "2026-11-30",
+   "inspired_by": "The Action Lab, 'I Made Dry Water' https://www.youtube.com/shorts/dfEqoWYLjBk (about 17x its channel's median, scan 2026-11-30)"
+  },
+  {
+   "slug": "why-some-stone-can-bend",
+   "title": "Why Some Stone Can Bend",
+   "category": "science_physics",
+   "angle": "In flexible sandstone the grains lock together like loose puzzle pieces with tiny gaps, so the slab can sag without breaking",
+   "summary": "A slab of stone that wobbles like a ruler. Explained in 30 seconds.",
+   "keywords": [
+    "stone",
+    "flexible",
+    "sandstone",
+    "grains",
+    "itacolumite"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 84,
+    "visual_potential": 84,
+    "audience_curiosity": 83,
+    "scientific_clarity": 74,
+    "evergreen": 92,
+    "originality": 85,
+    "feasibility": 76
+   },
+   "reasoning": "Editorial heuristic score 82.8, judged by hand, not a virality prediction. Added from the 2026-11-30 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
+   "added_on": "2026-11-30",
+   "inspired_by": "Steve Mould, 'This Stone is Flexible?' https://www.youtube.com/shorts/XCh5XhfEg0U (about 2.2x its channel's median, scan 2026-11-30)"
   }
  ]
 }
