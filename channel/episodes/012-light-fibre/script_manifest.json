@@ -1,0 +1,164 @@
+{
+ "topic": "How light gets trapped inside a glass fibre",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "the red light pulse",
+  "asset": "prop_pulse",
+  "progression": "the glowing red light pulse races along a coiled glass thread, keeps hitting the wall as the thread curls, bounces back in off the edge in a cutaway, then zigzags all the way to the far end and glows out of it",
+  "resolution": "the red light pulse zigzags the whole length of the thread and glows out of the far end"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [
+   2
+  ],
+  "turn": 3,
+  "payoff": 4
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "Light can't escape this glass thread. Stay to the end, and watch the light bounce along inside.",
+   "promise": "Stay to the end, and watch the light bounce along inside.",
+   "location": "loc_table",
+   "through_line_state": "the red light pulse is already racing into one end of the coiled glass thread",
+   "shots": [
+    "CU frontal: a small bright red glow of light already racing INSIDE a thick clear glass thread lying in loops on the cream table, lighting the glass red from within, moving to the RIGHT",
+    "ECU macro: the small red glow sliding along inside the clear glass, the glass around it lit red",
+    "MEDIUM low angle: the glass thread curls in a big loop and the red glow follows the curve inside the glass, never leaving it",
+    "WIDE high angle: the whole coiled glass thread on the cream table against the sky-blue backdrop, a red glow travelling inside its loops",
+    "MEDIUM lateral: the red glow keeps travelling inside the thread to the RIGHT, then everything settles"
+   ],
+   "assets_used": [
+    "loc_table",
+    "prop_fibre",
+    "prop_pulse"
+   ],
+   "audio": "a soft glassy hum, a gentle whoosh, a light tinkle",
+   "direction_note": "The red light is a small glow INSIDE the clear glass, smaller than the thread is wide. It never rolls on the table or travels outside the glass. It only moves forward along the thread.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Light *trapped*\nin glass",
+     "at": "light can't escape",
+     "until": "stay to the end"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "build",
+   "vo_line": "The thread bends and curls, so the light keeps hitting the glass wall. Why doesn't it leak out?",
+   "location": "loc_table",
+   "through_line_state": "the red light pulse keeps hitting the inside wall of the thread as it curls",
+   "shots": [
+    "CU lateral: the clear glass thread bending in an S-curve on the cream table, a small red glow inside the glass heading for the outer wall of the bend",
+    "ECU macro: the red glow inside the glass touching the inner wall at a slant and turning back in, the glass lit red",
+    "MEDIUM overhead: the thread curling into a tight loop, the red glow following the curve inside the glass",
+    "WIDE low angle: a small cream clay torch pressed against one end of the long curled thread, the red glow going straight into the glass, nothing in the air",
+    "CU high angle: the red glow inside the glass at a bend, lighting the wall red from inside, then everything settles"
+   ],
+   "assets_used": [
+    "loc_table",
+    "prop_torch",
+    "prop_fibre",
+    "prop_pulse"
+   ],
+   "audio": "a soft glassy ping, a low hum, a gentle tap",
+   "direction_note": "The red light is a small glow INSIDE the clear glass at all times, smaller than the thread is wide. Nothing red ever appears outside the glass.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Why doesn't it\n*leak* out?",
+     "at": "why doesn't it",
+     "dur": "rest"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "arc_role": "turn",
+   "vo_line": "The thread has a core, wrapped in a different glass. Light hitting that edge at a slant bounces back.",
+   "location": "loc_stand",
+   "through_line_state": "the red light pulse bounces back off the edge between the core and the outer glass in a cutaway",
+   "shots": [
+    "MEDIUM frontal: a giant cutaway model of the thread on a cream stand, a clear sky-blue clay core wrapped in a cream glass layer, the red glow entering the core on the LEFT",
+    "ECU macro: the red glow reaching the edge between the sky-blue core and the cream outer layer at a slant",
+    "CU lateral: the red glow bouncing back off that edge into the core, heading to the RIGHT",
+    "WIDE high angle: cream clay arrows pressed into the cutaway in a zigzag, each one bouncing off the edge and back into the core, no letters",
+    "MEDIUM low angle: the red glow bouncing off the far edge back into the core, then everything settles"
+   ],
+   "assets_used": [
+    "loc_stand",
+    "prop_cutaway",
+    "prop_arrows",
+    "prop_pulse"
+   ],
+   "audio": "a soft clay ping at each bounce, a low hum, a gentle tap",
+   "direction_note": "The red glow only moves LEFT to RIGHT along the core and bounces off the edge back inward, never through it.",
+   "overlays": [
+    {
+     "type": "chain",
+     "steps": [
+      "Hits edge",
+      "At a *slant*",
+      "Bounces back"
+     ],
+     "at": "light hitting that",
+     "dur": "rest",
+     "gap": 0.8
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "arc_role": "payoff",
+   "vo_line": "So it zigzags along, the whole way through the thread. The light can't escape the glass thread.",
+   "delivers_promise": "the red light pulse zigzags from wall to wall inside the glass thread the whole length of the table and glows out of the far end",
+   "comment_question": "Ever seen a glowing fibre lamp up close?",
+   "location": "loc_table",
+   "through_line_state": "the red light pulse zigzags the whole length of the thread and glows out of the far end",
+   "shots": [
+    "CU frontal: a small red glow zigzagging from wall to wall INSIDE a straight stretch of the clear glass thread, moving to the RIGHT",
+    "ECU macro: bounce after bounce off the inner wall, a red zigzag of light lit up inside the clear thread",
+    "MEDIUM lateral: the red glow zigzagging inside a loop of the thread on the cream table",
+    "WIDE high angle: the whole long thread across the cream table, the red glow inside it nearly at the far end",
+    "CU low angle: the far open end of the thread glowing bright red as the light comes out of it, then everything settles"
+   ],
+   "assets_used": [
+    "loc_table",
+    "prop_fibre",
+    "prop_torch",
+    "prop_pulse"
+   ],
+   "audio": "a run of soft glassy pings, a rising hum, a bright chime",
+   "direction_note": "The red light stays a small glow INSIDE the clear glass and only moves forward to the RIGHT. It only comes out at the far open end.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Bounce after\nbounce, *all* the way",
+     "at": "so it zigzags",
+     "until": "the light can't"
+    },
+    {
+     "type": "card",
+     "text": "Ever seen a glowing\nfibre lamp *up close*?",
+     "at": "the light can't",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://science.howstuffworks.com/fiber-optic.htm",
+  "https://computer.howstuffworks.com/fiber-optic6.htm",
+  "https://www.thefoa.org/tech/ref/basic/total_internal_reflection.html",
+  "https://en.wikipedia.org/wiki/Optical_fiber",
+  "https://www.open.edu/openlearn/digital-computing/digital-communications/content-section-2.2"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, glossy see-through glass, sky-blue clay core, cream clay, warm sand; signal red ONLY on the light pulse"
+}

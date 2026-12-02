@@ -559,6 +559,57 @@
    },
    "topic_source": "seeds/topics.json refresh of 2026-11-30 (inspired by Steve Mould, 'This zipper is really weird...', about 6.5x its channel's median)",
    "publish_at": null
+  },
+  {
+   "number": 12,
+   "slug": "how-light-gets-trapped-in-a-fibre",
+   "title": "How Light Gets Trapped Inside Glass",
+   "thumbnail_hook": "IT CAN'T ESCAPE",
+   "produced_on": "2026-12-02",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/db61d723-a760-4d20-91c4-34b090d3238c.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261202_070907_b004bcec-af5b-479a-9fd5-95cc72d826e9.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/421d9265-4a79-4fd3-a5be-3bc06c4989dc.jpg",
+   "credits_spent": 160.7,
+   "sources": [
+    "https://science.howstuffworks.com/fiber-optic.htm",
+    "https://computer.howstuffworks.com/fiber-optic6.htm",
+    "https://www.thefoa.org/tech/ref/basic/total_internal_reflection.html",
+    "https://en.wikipedia.org/wiki/Optical_fiber",
+    "https://www.open.edu/openlearn/digital-computing/digital-communications/content-section-2.2"
+   ],
+   "known_issues": [
+    "Simplified on purpose: 'can't escape' means light that hits the core's edge at a shallow enough slant (inside the fibre's acceptance angle) is totally reflected; light entering at too steep an angle, sharp bends and impurities do lose some light",
+    "Line 2 keeps a 0.81 s pause at its sentence break before the question (the recipe's speech_metrics gate wants no pause); three takes were tried: two had the pause (0.81 s, 0.95 s), the reworded third had none but read too fast (2.98 words/s), so the first take was used",
+    "Scenes 1, 2 and 4 were regenerated once: the first takes showed the red light as a ball rolling OUTSIDE the glass thread, the opposite of the line; a new reference image (a red glow inside a clear tube) fixed scenes 1 and 2",
+    "Scene 4 is spliced from two takes (the first take's 1.9 s loop shot, then the retake's last three shots), because the retake's first two shots still floated the red dot outside the tube",
+    "Scene 3 (the cutaway) kept its first take, where the light is drawn as a red ball moving inside the blue core; it reads as light in the core but looks larger than the glow in the other scenes",
+    "Scene 2 ends on its fourth shot with its last frame held about 0.2 s, so the fifth shot does not flash for 0.1 s"
+   ],
+   "credits_note": "Balance 665.9 before the run (no spend between runs) -> 505.2 after (2026-12-02): 6 narration takes (line 2 three times), 8 set/prop images (one replacement light-pulse reference), 7 scene generations (scenes 1, 2 and 4 regenerated once), thumbnail and cover.",
+   "category": "technology_computing",
+   "description": "Ever seen a glowing fibre lamp up close? Light can't escape a glass fibre, even when it bends and curls. The thread has a core wrapped in a different glass, and light that hits that edge at a slant bounces back in. So it zigzags along, bounce after bounce, the whole way through the thread.",
+   "caption": "Ever seen a glowing fibre lamp up close? Light can't escape this glass thread. Here's why, in clay.",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#light",
+    "#physics",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "5 cards and diagrams drawn by channel/tools/overlays.py: hook card from the first words, a why-doesn't-it-leak card, a hits edge / at a slant / bounces back chain, and the two payoff cards ending on the comment question",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json refresh of 2026-11-02 (inspired by Steve Mould, 'Optic Fibres Are Weird...', about 2.6x its channel's median)",
+   "publish_at": null
   }
  ]
 }

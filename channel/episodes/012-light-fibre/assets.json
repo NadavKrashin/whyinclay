@@ -1,0 +1,30 @@
+{
+ "loc_table": {
+  "id": "cdb8ace1-55b0-4457-be0d-c3099d5a90bd",
+  "desc": "LOCATION (a long smooth cream clay table top with open space, small clay potted plants at the far edge, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "loc_stand": {
+  "id": "f4b78293-139a-4693-ae7e-fca56ac1a86a",
+  "desc": "LOCATION (a low warm-sand clay display stand on a cream clay floor, its flat top empty, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "prop_pulse": {
+  "id": "557c6995-eda2-48ed-8d85-edf0ccaf1d92",
+  "desc": "PROP (a small bright red glow of light INSIDE a clear glass tube, smaller than the tube is wide, lighting the glass red from within; never a ball outside the glass)"
+ },
+ "prop_fibre": {
+  "id": "52e7cd67-5f47-4317-a587-e6808916a36f",
+  "desc": "PROP (a long thick glossy see-through glass thread with a faint pale-blue tint, lying in loose loops)"
+ },
+ "prop_torch": {
+  "id": "951f8bee-1ccc-41bb-b10e-7b494e3a5ca3",
+  "desc": "PROP (a small chunky cream clay torch lying on its side, its round lens facing RIGHT into the end of the glass thread)"
+ },
+ "prop_cutaway": {
+  "id": "3cba0d1b-86e2-413e-88bc-98a7c7cc3e28",
+  "desc": "PROP (a long cutaway model of a glass fibre sliced lengthwise: a glossy sky-blue clay core down the middle wrapped in a thick cream clay outer layer)"
+ },
+ "prop_arrows": {
+  "id": "bd9b68c2-a4d7-4a8a-976f-b3e6eace0ff8",
+  "desc": "PROP (chunky cream clay arrows laid end to end in a zigzag, all heading to the RIGHT)"
+ }
+}

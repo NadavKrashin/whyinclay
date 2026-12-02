@@ -191,6 +191,13 @@ follow them, except where this file says otherwise.
    stray objects only show up as motion.
    Regenerate a scene only for a named failure (wrong style, missing audio, person or text on
    screen), at most twice.
+   A through-line that should sit INSIDE something (light in a fibre, a bubble in a pipe) needs a
+   reference image that shows it inside that thing, not a loose prop: episode 12's first pulse image
+   was a red ball on a plain background, and the video model rolled that ball along OUTSIDE the glass
+   in three of four scenes (contradicting "light can't escape"). A second reference (a small red glow
+   inside a short clear tube) plus "a red ball, anything red outside the glass" in the negatives fixed
+   scenes 1 and 2; scene 4's retake still floated the dot outside the tube in its first two shots, so the
+   final scene 4 is spliced from the good shots of both takes (ffmpeg trim + concat, no credits).
 6. **Assemble + captions + upload** in background `sandbox_exec` calls: `media_upload` first, then
    the assembly in 6a (NOT `finish_video.sh`: its gate rejects any take under 7.2 s of speech, and
    30-second lines are 6-7.5 s), the caption fragment, the overlays (6b), then the PUT. Gotchas:

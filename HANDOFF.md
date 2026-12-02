@@ -1,12 +1,26 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-11-30.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-02.
 
 ## State right now
 
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.
+- **Episode 12 is finished (Wed 2026-12-02):** "How Light Gets Trapped Inside Glass" (slug
+  `how-light-gets-trapped-in-a-fibre`, `produced_not_published`, no `publish_at`). 160.7 credits, 29.9 s,
+  71 words. `scripts/qc_episode.py 12` on the hosted file: "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-11 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/db61d723-a760-4d20-91c4-34b090d3238c.mp4
+  - Thumbnail ("IT CAN'T ESCAPE"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261202_070907_b004bcec-af5b-479a-9fd5-95cc72d826e9.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/421d9265-4a79-4fd3-a5be-3bc06c4989dc.jpg
+  - Costlier than usual: the first light-pulse reference was a red ball, and the video model rolled it
+    OUTSIDE the glass in scenes 1, 2 and 4. A new reference (red glow inside a clear tube) and new negatives
+    fixed 1 and 2; scene 4 is spliced from the good shots of both takes. Lesson in the recipe (step 5).
+  - Line 2 keeps a 0.81 s pause at its sentence break: three takes, none passed every gate (two paused,
+    the reworded one read at 2.98 w/s), so the most natural take was used. Logged in known_issues.
+  - No spend between runs this time (665.9 at the end of 11-30 and at the start of 12-02).
+  - Credits: 505.2 left, about three runs before the 200 floor.
+  - Files: `channel/episodes/012-light-fibre/`. Sandbox working files: `~/ep12/`.
 - **Episode 11 is finished (Mon 2026-11-30):** "How a Zipper Really Works" (slug
   `how-a-zipper-really-works`, `produced_not_published`, no `publish_at`). 98.1 credits, 31.4 s, 71 words.
   `scripts/qc_episode.py 11` on the hosted file: "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-10 pass).
@@ -194,8 +208,8 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     repo with `create_session` (permission_mode auto), confirm Higgsfield `balance` and a sandbox
     command run there without a prompt, then point a new task at it with `create_trigger` and
     `persistent_session_id`, reusing the prompt (`list_triggers`), and disable the old task.
-- **Credits: 665.9** on the Higgsfield Plus plan after episode 11 (2026-11-30; the plan refilled to 1000 on
-  2026-11-21). About 100 an episode, so this covers about four to five runs before the 200 floor. Outside
+- **Credits: 505.2** on the Higgsfield Plus plan after episode 12 (2026-12-02; the plan refilled to 1000 on
+  2026-11-21). About 100 an episode, so this covers about three runs before the 200 floor. Outside
   spend seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06, 32 between 11-27 and 11-30.
 - **App: running on the owner's Mac mini** (reported by the owner 2026-10-16; this cloud session can't
   reach the Mac, so those details are as reported, not checked from here).
