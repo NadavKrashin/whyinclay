@@ -179,6 +179,12 @@ follow them, except where this file says otherwise.
    only two sentences a block and a cold open of at most 8 words, so attach the clause to the second
    sentence, not as a third; words added anywhere must still keep the episode at 75 (episode 10 re-recorded
    line 2 two words shorter to make room).
+   Line 1 is the one Bram rushes most: episodes 10 and 13 both needed all three takes for it (episode 13
+   never got under 2.9: 3.38, 3.10, 3.02). Write the hook line with its pause built in from the first take
+   (an 8-word punch, then a clause like "It can't, so..." before the promise) rather than a bare promise.
+   Count words with `check_hook.py` before generating a retake: its count is the one that gates (it
+   counted 20 where a hand count said 19), and a retake that pushes the episode past 75 forces a second
+   retake elsewhere.
 4. **Assets.** `generate_image_batch`, `seedream_v5_pro`, `1k`, style key `313e8a54-...` as
    `image_references`. Locations 9:16, empty sets, dark clay asphalt where there is a road. Props 1:1
    on a plain pale sky-blue background. Look at every image before using it and regenerate any set

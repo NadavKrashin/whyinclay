@@ -1,0 +1,162 @@
+{
+ "topic": "Why your house cat can't roar",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "the cat's red collar",
+  "asset": "prop_cat",
+  "progression": "the cat with the red collar opens its mouth to roar on the rug and only meows, sits beside a roaring lion on the savanna, its red collar sits round the cutaway throat model, then the cat purrs on the stand beside the two throat models",
+  "resolution": "the cat with the red collar curls up purring beside the two throat models, the lion's square flaps and its own pointed ones"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [
+   2
+  ],
+  "turn": 3,
+  "payoff": 4
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "Your cat will never roar like a lion. It can't, so stay to the end and see its throat.",
+   "promise": "stay to the end and see its throat.",
+   "location": "loc_rug",
+   "through_line_state": "the cat with the red collar already opens its mouth wide to roar and only lets out a tiny meow",
+   "shots": [
+    "CU frontal: a chunky cream-and-sand clay house cat with a signal-red collar already opening its mouth wide as if to roar, on a cream rug",
+    "ECU macro: the cat's little open mouth and the red collar as only a tiny meow comes out",
+    "MEDIUM low angle: the cat sits back and blinks on the cream rug, looking puzzled",
+    "WIDE high angle: the whole cosy clay room, the small cat on the rug in the middle, a big empty armchair behind it",
+    "MEDIUM lateral: the cat tries again, opens its mouth wide, then settles down and licks a paw"
+   ],
+   "assets_used": [
+    "loc_rug",
+    "prop_yarn",
+    "prop_cat"
+   ],
+   "audio": "a tiny clay meow, a soft rug rustle, a little jingle",
+   "direction_note": "Only a small sound comes out. No lion in this scene. The cat stays on the rug.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "House cats\n*can't* roar",
+     "at": "your cat will never",
+     "until": "stay to the end"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "build",
+   "vo_line": "A lion and your cat are close cousins. But one roars, the other just meows and purrs.",
+   "location": "loc_savanna",
+   "through_line_state": "the cat with the red collar sits beside a big roaring lion and only meows",
+   "shots": [
+    "MEDIUM frontal: a big warm-sand clay lion with a shaggy mane and the small cat with the red collar sitting side by side on a clay savanna",
+    "CU low angle: the lion throws its head back and roars, its mane shaking",
+    "ECU macro: the small cat's red collar and its little mouth as it meows back",
+    "WIDE high angle: the whole clay savanna, warm grass and one flat-topped tree, the big lion and the small cat side by side",
+    "CU lateral: the cat curls up purring next to the lion's big paw, then everything settles"
+   ],
+   "assets_used": [
+    "loc_savanna",
+    "prop_lion",
+    "prop_cat"
+   ],
+   "audio": "a deep clay roar, a tiny meow, a soft purr",
+   "direction_note": "Only the lion roars. The cat only meows and purrs. They sit calmly side by side, no fighting.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Same family,\n*different* voice",
+     "at": "but one roars",
+     "dur": "rest"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "arc_role": "turn",
+   "vo_line": "The secret hides in the throat: two soft flaps that shake, like a guitar string, when air rushes by.",
+   "location": "loc_stand",
+   "through_line_state": "the cat with the red collar watches a cutaway throat model where two soft flaps shake as air rushes past",
+   "shots": [
+    "MEDIUM frontal: a big cutaway clay model of a throat on the stand, a sky-blue air tube with two soft cream flaps inside it, the cat with the red collar sitting beside it",
+    "ECU macro: the two cream flaps inside the tube shaking quickly as air rushes up past them",
+    "CU lateral: cream clay arrows pressed into the model pointing UP through the gap between the flaps, no letters",
+    "WIDE high angle: the cat peering into the cutaway throat model on the stand against the sky-blue backdrop",
+    "CU low angle: the two flaps buzzing like a plucked string, then everything settles"
+   ],
+   "assets_used": [
+    "loc_stand",
+    "prop_throat",
+    "prop_cat"
+   ],
+   "audio": "a soft whoosh of air, a low buzzing hum, a gentle twang",
+   "direction_note": "Air only rushes UP through the tube. The flaps shake but stay in place.",
+   "overlays": [
+    {
+     "type": "chain",
+     "steps": [
+      "Air *rushes*",
+      "Flaps shake",
+      "*Sound*"
+     ],
+     "at": "two soft flaps",
+     "dur": "rest",
+     "gap": 0.8
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "arc_role": "payoff",
+   "vo_line": "A lion's flaps are flat and square, so they boom out deep and easy. Your cat's pointed flaps can't roar.",
+   "delivers_promise": "two cutaway throat models side by side: the lion's big flat square flaps booming with deep slow waves, and the cat's small pointed flaps making only a little buzz, with the cat beside them",
+   "comment_question": "Is your cat a loud purrer or a quiet one?",
+   "location": "loc_stand",
+   "through_line_state": "the cat with the red collar curls up purring beside the two throat models",
+   "shots": [
+    "CU frontal: two cutaway throat models side by side on the stand, the LEFT one with big flat square cream flaps, the RIGHT one with small pointed cream flaps",
+    "ECU macro: the big flat square flaps on the LEFT shaking slowly and heavily, deep sound waves rolling out above them",
+    "MEDIUM lateral: the small pointed flaps on the RIGHT shaking fast with only a little buzz",
+    "WIDE low angle: the lion's head beside the LEFT model and the cat with the red collar beside the RIGHT model, both models on the stand",
+    "CU high angle: the cat curls up purring beside its small model, then everything settles"
+   ],
+   "assets_used": [
+    "loc_stand",
+    "prop_compare",
+    "prop_lion",
+    "prop_cat"
+   ],
+   "audio": "a deep slow boom, a light buzz, a contented purr",
+   "direction_note": "The lion's model is always on the LEFT with square flaps, the cat's on the RIGHT with pointed flaps. They never swap.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Square flaps\n= big *roar*",
+     "at": "a lion's flaps",
+     "until": "your cat's pointed"
+    },
+    {
+     "type": "card",
+     "text": "Is your cat a loud purrer\nor a *quiet* one?",
+     "at": "your cat's pointed",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.sciencedaily.com/releases/2011/11/111102190012.htm",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3206895",
+  "https://www.scientificamerican.com/podcast/episode/lions-and-tigers-bear-vocal-cords-f-11-11-02/",
+  "https://www.livescience.com/why-house-cats-cannot-roar",
+  "https://physicstoday.aip.org/quick-study/what-makes-a-big-cat-roar"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, grass green, warm sand, cream; signal red ONLY on the cat's collar"
+}

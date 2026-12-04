@@ -610,6 +610,56 @@
    },
    "topic_source": "seeds/topics.json refresh of 2026-11-02 (inspired by Steve Mould, 'Optic Fibres Are Weird...', about 2.6x its channel's median)",
    "publish_at": null
+  },
+  {
+   "number": 13,
+   "slug": "why-your-cat-cant-roar",
+   "title": "Why Your House Cat Can't Roar",
+   "thumbnail_hook": "SQUARE BEATS POINTY",
+   "produced_on": "2026-12-04",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/ab2e85ec-c18c-4868-adb8-aa1f89c4ef11.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261204_070833_275cc610-f058-4833-af8a-3a7311245cf8.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/68a5590f-c54b-4f2d-a788-8226f924bd6c.jpg",
+   "credits_spent": 103.75,
+   "sources": [
+    "https://www.sciencedaily.com/releases/2011/11/111102190012.htm",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3206895",
+    "https://www.scientificamerican.com/podcast/episode/lions-and-tigers-bear-vocal-cords-f-11-11-02/",
+    "https://www.livescience.com/why-house-cats-cannot-roar",
+    "https://physicstoday.aip.org/quick-study/what-makes-a-big-cat-roar"
+   ],
+   "known_issues": [
+    "Simplified on purpose: the 2011 study (Klemuk et al., PLoS ONE) found lion and tiger vocal folds are square where they meet the airway, not triangular, which lets them roar louder with less lung pressure; the throat bone (an elastic, not fully bony hyoid) and a lower larynx also play a part, and the study looked at only three lions and three tigers",
+    "'Close cousins' is loose: lions and house cats are in the same family (Felidae), not closely related within it",
+    "Line 1 reads a little fast (3.02 words/s against the 2.9 target) after the three allowed takes (3.38, 3.10, 3.02, the last two with new wording); the last take was used",
+    "The first 16:9 thumbnail drew extra 'LION' and 'CAT' labels on two throat panels; it was re-rendered without the panels",
+    "One gap between lines (scene 3 to 4) is about 1.06 s of quiet, a little over the recipe's 'about 1 s' target and under the 1.5 s the Mac holds"
+   ],
+   "credits_note": "Balance 492.45 at the start of the run (505.2 after episode 12; 12.75 spent between runs, not by the production session) -> 388.7 after (2026-12-04): 7 narration takes (line 1 three times, lines 2 and 4 twice), 7 set/prop images (the display stand reused from episode 12), 4 scenes, two 16:9 thumbnails and a cover. No scene regenerations.",
+   "category": "everyday_mysteries",
+   "description": "Is your cat a loud purrer or a quiet one? Your cat will never roar like a lion, even though they're in the same family. The secret is in the throat: two soft flaps, the vocal folds, shake when air rushes past. A lion's are flat and square, so they boom out deep and loud with little push. A house cat's are pointed, so it meows and purrs instead.",
+   "caption": "Is your cat a loud purrer or a quiet one? Your cat will never roar like a lion. Here's what's in its throat, in clay.",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#cats",
+    "#animals",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "5 cards and diagrams drawn by channel/tools/overlays.py: hook card from the first words, a same-family-different-voice card, an air rushes / flaps shake / sound chain, and the two payoff cards ending on the comment question",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json refresh of 2026-11-02 (inspired by SciShow, 'Why can't your house cat roar?', about 2.3x its channel's median)",
+   "publish_at": null
   }
  ]
 }

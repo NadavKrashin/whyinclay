@@ -1,0 +1,34 @@
+{
+ "loc_rug": {
+  "id": "80e87d30-166b-44de-b131-5defb1d5c21b",
+  "desc": "LOCATION (a cosy clay living room: a round cream clay rug on a warm-sand wooden floor, a grass-green clay armchair, a potted plant, a window with sky-blue sky and cotton-wool clouds)"
+ },
+ "loc_savanna": {
+  "id": "a9941712-182e-4edf-b33d-ca98d6d0061f",
+  "desc": "LOCATION (a warm-sand clay savanna with tufts of green and golden clay grass, one flat-topped clay acacia tree, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "loc_stand": {
+  "id": "f4b78293-139a-4693-ae7e-fca56ac1a86a",
+  "desc": "LOCATION (a low warm-sand clay display stand on a cream clay floor, its flat top empty, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "prop_cat": {
+  "id": "42659213-1d64-4a46-83d8-94a6bd1d3112",
+  "desc": "PROP (a small chunky cream and warm-sand striped clay house cat wearing a bright signal-red collar)"
+ },
+ "prop_lion": {
+  "id": "1d03611c-9adf-4893-8524-ca39f333355f",
+  "desc": "PROP (a big friendly warm-sand clay lion with a shaggy sand-brown clay mane)"
+ },
+ "prop_yarn": {
+  "id": "0463f430-df14-4a08-824f-1d3c2c6f4b24",
+  "desc": "PROP (a small ball of warm-sand clay yarn with a loose strand)"
+ },
+ "prop_throat": {
+  "id": "d7d9d23f-09a4-4aa7-926d-5373142113fe",
+  "desc": "PROP (a big cutaway clay throat model: a sky-blue air tube sliced open, two soft cream flaps sticking in from the walls with a narrow gap between them)"
+ },
+ "prop_compare": {
+  "id": "a171da4e-49fe-443f-a36c-c41af2fd9942",
+  "desc": "PROP (two cutaway throat models side by side: the LEFT bigger one with thick flat square cream flaps, the RIGHT smaller one with thin pointed cream flaps)"
+ }
+}

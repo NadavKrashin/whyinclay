@@ -1,12 +1,25 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-02.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-04.
 
 ## State right now
 
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.
+- **Episode 13 is finished (Fri 2026-12-04):** "Why Your House Cat Can't Roar" (slug
+  `why-your-cat-cant-roar`, `produced_not_published`, no `publish_at`). 103.75 credits, 32.8 s, 75 words.
+  `scripts/qc_episode.py 13` on the hosted file: "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-12 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/ab2e85ec-c18c-4868-adb8-aa1f89c4ef11.mp4
+  - Thumbnail ("SQUARE BEATS POINTY"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261204_070833_275cc610-f058-4833-af8a-3a7311245cf8.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/68a5590f-c54b-4f2d-a788-8226f924bd6c.jpg
+  - Line 1 never got under 2.9 w/s in three takes (3.38, 3.10, 3.02); the last is used and logged. Line 4's
+    first take read SLOW (2.06, 9.7 s, too long for its clip) and was retaken; line 2 was re-recorded one word
+    shorter to keep the episode at 75 words. Recipe step 3 now says how to write the hook line.
+  - The first thumbnail drew 'LION' and 'CAT' labels on two panels; re-rendered without them.
+  - **Unexplained spend again:** 505.2 after episode 12, 492.45 at the start of this run (12.75 between runs).
+  - Credits: 388.7 left, about two runs before the 200 floor.
+  - Files: `channel/episodes/013-cat-roar/`. Sandbox working files: `~/ep13/`.
 - **Episode 12 is finished (Wed 2026-12-02):** "How Light Gets Trapped Inside Glass" (slug
   `how-light-gets-trapped-in-a-fibre`, `produced_not_published`, no `publish_at`). 160.7 credits, 29.9 s,
   71 words. `scripts/qc_episode.py 12` on the hosted file: "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-11 pass).
@@ -208,9 +221,9 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     repo with `create_session` (permission_mode auto), confirm Higgsfield `balance` and a sandbox
     command run there without a prompt, then point a new task at it with `create_trigger` and
     `persistent_session_id`, reusing the prompt (`list_triggers`), and disable the old task.
-- **Credits: 505.2** on the Higgsfield Plus plan after episode 12 (2026-12-02; the plan refilled to 1000 on
-  2026-11-21). About 100 an episode, so this covers about three runs before the 200 floor. Outside
-  spend seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06, 32 between 11-27 and 11-30.
+- **Credits: 388.7** on the Higgsfield Plus plan after episode 13 (2026-12-04; the plan refilled to 1000 on
+  2026-11-21). About 100 an episode, so this covers about two runs before the 200 floor. Outside
+  spend seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06, 32 between 11-27 and 11-30, 12.75 between 12-02 and 12-04.
 - **App: running on the owner's Mac mini** (reported by the owner 2026-10-16; this cloud session can't
   reach the Mac, so those details are as reported, not checked from here).
   - Dashboard: https://atlass-mac-mini-2.tailf9f0e7.ts.net. Reachable only on the owner's tailnet
