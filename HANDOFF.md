@@ -1,12 +1,29 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-04.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-07.
 
 ## State right now
 
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.
+- **Episode 14 is finished (Mon 2026-12-07):** "Why Mirrors Seem to Swap Left and Right" (slug
+  `why-mirrors-flip-left-and-right-but-not-up-and-down`, `produced_not_published`, no `publish_at`).
+  114.65 credits, 32.1 s, 74 words. `scripts/qc_episode.py 14` on the hosted file: "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-13 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/d6d3bd21-8eef-4397-bc98-9856cd8d0247.mp4
+  - Thumbnail ("IT'S FRONT TO BACK"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261207_070608_9f9ca12a-cfb6-420a-a4ac-06fd1e0e5ec3.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/598e45df-8e43-4904-9ec8-fd60f03a65ff.jpg
+  - Monday topic refresh: the same 6 channels showed only four new Shorts since 11-30 and none beat its
+    channel median by 2x, so no topics were added (recipe step 1). 40 unused unflagged topics remain.
+  - All four narration takes passed first time (the hook line at 2.77 w/s, written with the step-3 note).
+  - Scene 4's first take showed a left arrow and two up arrows with wrong reflections, not the arrow aimed
+    into the glass that line 4 talks about; it was regenerated once with simpler shots.
+  - **Unexplained spend again:** 388.7 after episode 13, 375.95 at the start of this run (12.75, the same
+    amount as last time, so likely something recurring on the account).
+  - **Credits: 261.3 left.** The next run (Wed 12-09) starts above the 200 floor only if no
+    more outside spend happens, and will end below it; after that, production pauses until the plan
+    refills or credits are added (the owner's call).
+  - Files: `channel/episodes/014-mirror-flip/`. Sandbox working files: `~/ep14/`.
 - **Episode 13 is finished (Fri 2026-12-04):** "Why Your House Cat Can't Roar" (slug
   `why-your-cat-cant-roar`, `produced_not_published`, no `publish_at`). 103.75 credits, 32.8 s, 75 words.
   `scripts/qc_episode.py 13` on the hosted file: "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing held (episodes 3-12 pass).
@@ -221,9 +238,10 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     repo with `create_session` (permission_mode auto), confirm Higgsfield `balance` and a sandbox
     command run there without a prompt, then point a new task at it with `create_trigger` and
     `persistent_session_id`, reusing the prompt (`list_triggers`), and disable the old task.
-- **Credits: 388.7** on the Higgsfield Plus plan after episode 13 (2026-12-04; the plan refilled to 1000 on
-  2026-11-21). About 100 an episode, so this covers about two runs before the 200 floor. Outside
-  spend seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06, 32 between 11-27 and 11-30, 12.75 between 12-02 and 12-04.
+- **Credits: 261.3** on the Higgsfield Plus plan after episode 14 (2026-12-07; the plan refilled to 1000 on
+  2026-11-21). About 100 an episode: the next run can start only if the balance is still 200+, and it will
+  end below the floor. Outside
+  spend seen so far: 168 on 2026-10-19, 400 on 2026-11-02, 13 on 2026-11-06, 32 between 11-27 and 11-30, 12.75 between 12-02 and 12-04, 12.75 between 12-04 and 12-07.
 - **App: running on the owner's Mac mini** (reported by the owner 2026-10-16; this cloud session can't
   reach the Mac, so those details are as reported, not checked from here).
   - Dashboard: https://atlass-mac-mini-2.tailf9f0e7.ts.net. Reachable only on the owner's tailnet

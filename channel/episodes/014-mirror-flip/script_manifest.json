@@ -1,0 +1,161 @@
+{
+ "topic": "Why mirrors seem to flip left and right but not up and down",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "the red arrow",
+  "asset": "prop_arrow",
+  "progression": "the red arrow points sideways in front of the mirror and its reflection points the same way, the teddy bear holds it up in its right paw, it points straight into the glass in the cutaway, then two arrows show sideways staying put and into-the-glass flipping back",
+  "resolution": "the red arrow aimed into the glass has a reflection pointing straight back out, while a sideways arrow's reflection points the same way"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [
+   2
+  ],
+  "turn": 3,
+  "payoff": 4
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "Your mirror never swaps left and right. Stay to the end, and three arrows will prove it.",
+   "promise": "Stay to the end, and three arrows will prove it.",
+   "location": "loc_mirror",
+   "through_line_state": "a red clay arrow already slides in front of the tall mirror pointing to the LEFT, and its reflection points to the LEFT too",
+   "shots": [
+    "CU frontal: a chunky signal-red clay arrow already sliding along in front of a tall standing mirror, pointing to the LEFT, its reflection in the glass also pointing to the LEFT",
+    "ECU macro: the arrow's red tip and the tip of its reflection, both pointing the same way",
+    "MEDIUM low angle: the red arrow turns to point UP, and its reflection points UP too",
+    "WIDE high angle: the whole cosy clay room with the tall mirror in its warm-sand frame, the red arrow standing in front of it",
+    "MEDIUM lateral: the red arrow slides to the RIGHT and its reflection slides to the RIGHT with it, then everything settles"
+   ],
+   "assets_used": [
+    "loc_mirror",
+    "prop_arrow"
+   ],
+   "audio": "a soft clay slide, a gentle glassy ring, a light tap",
+   "direction_note": "The reflection always points the SAME way as the arrow for left, right, up and down. Nothing else in the room moves.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Mirrors *don't*\nreally swap sides",
+     "at": "your mirror never",
+     "until": "stay to the end"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "build",
+   "vo_line": "Wave your right hand, and your reflection seems to wave its left. Its head stays up, so why only sideways?",
+   "location": "loc_mirror",
+   "through_line_state": "a cream clay teddy bear holds the red arrow up in its right paw in front of the mirror",
+   "shots": [
+    "MEDIUM frontal: a chunky cream clay teddy bear standing facing the tall mirror, holding the red arrow up in its RIGHT paw, its reflection facing it",
+    "CU lateral: the bear waves its RIGHT paw with the red arrow, and the reflection waves the paw on the same side of the glass",
+    "ECU macro: the bear's round ears and the reflection's ears, both on top",
+    "WIDE high angle: the bear and its reflection face to face across the glass in the cosy room",
+    "CU low angle: the bear tilts its head, puzzled, the red arrow still raised, then everything settles"
+   ],
+   "assets_used": [
+    "loc_mirror",
+    "prop_bear",
+    "prop_arrow"
+   ],
+   "audio": "a soft paw wave, a gentle glassy ring, a puzzled hum",
+   "direction_note": "The bear faces the mirror. Its head is on top in both the bear and the reflection. The reflection's raised paw is directly opposite the bear's raised paw.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "So why only\n*sideways*?",
+     "at": "its head stays",
+     "dur": "rest"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "arc_role": "turn",
+   "vo_line": "Here's the trick. A mirror only flips front to back, the direction pointing straight into the glass.",
+   "location": "loc_stand",
+   "through_line_state": "the red arrow points straight into a small mirror on the stand and its reflection points straight back out",
+   "shots": [
+    "MEDIUM frontal: a small clay-framed mirror standing on the stand, the red arrow in front of it pointing straight INTO the glass",
+    "ECU macro: the red arrow's tip almost touching the glass, and the reflection's tip pointing straight back at it",
+    "CU lateral: seen from the side, the arrow and its reflection nose to nose, pointing at each other through the glass",
+    "WIDE high angle: cream clay arrows pressed into the stand, one pointing into the mirror and one pointing back out, no letters",
+    "CU low angle: the red arrow and its reflection meeting tip to tip at the glass, then everything settles"
+   ],
+   "assets_used": [
+    "loc_stand",
+    "prop_smallmirror",
+    "prop_arrow"
+   ],
+   "audio": "a soft glassy tap, a low hum, a gentle click",
+   "direction_note": "The arrow points INTO the glass; its reflection points OUT of the glass, back toward the arrow.",
+   "overlays": [
+    {
+     "type": "chain",
+     "steps": [
+      "Into glass",
+      "*Flipped*",
+      "Points back"
+     ],
+     "at": "a mirror only",
+     "dur": "rest",
+     "gap": 0.8
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "arc_role": "payoff",
+   "vo_line": "An arrow pointing sideways stays put, but one aimed into the glass flips back out. Left and right never swapped.",
+   "delivers_promise": "a sideways red arrow keeps pointing the same way in the mirror, while a red arrow pushed into the glass meets its reflection nose to nose, pointing straight back out",
+   "comment_question": "Which hand did you just raise to check?",
+   "location": "loc_stand",
+   "through_line_state": "the sideways red arrow stays the same in the mirror while the arrow pushed into the glass meets its reflection nose to nose",
+   "shots": [
+    "CU frontal: one red clay arrow lying beside the small mirror aimed to the LEFT, the mirrored copy in the glass aimed LEFT as well",
+    "ECU macro: a second red arrow pushed nose-first toward the glass, its reflection's nose coming straight back out to meet it",
+    "MEDIUM lateral: side view of that arrow and its reflection, two red noses touching at the glass from opposite sides",
+    "WIDE low angle: the cream teddy bear standing beside the mirror on the stand, watching the red noses touch at the glass",
+    "CU high angle: the cream teddy bear nods happily beside the mirror, then everything settles"
+   ],
+   "assets_used": [
+    "loc_stand",
+    "prop_smallmirror",
+    "prop_bear",
+    "prop_arrow"
+   ],
+   "audio": "three soft clay clicks, a glassy ring, a happy hum",
+   "direction_note": "The sideways arrow and its reflection both point LEFT. The arrow pushed into the glass and its reflection point at each other. Only one bear, beside the mirror.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Sideways stays,\n*front-back* flips",
+     "at": "an arrow pointing",
+     "until": "left and right"
+    },
+    {
+     "type": "card",
+     "text": "Which hand did you just\nraise to *check*?",
+     "at": "left and right",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://wtamu.edu/~cbaird/sq/2013/01/05/why-do-mirrors-flip-left-to-right-and-not-up-to-down/",
+  "https://math.ucr.edu/home/baez/physics/General/Mirrors/mirrors.html",
+  "https://www.sciencefocus.com/science/why-do-mirrors-reverse-left-and-right-not-up-and-down/",
+  "https://en.wikipedia.org/wiki/Mirror_image",
+  "https://www.americanscientist.org/node/4477"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, grass green, warm sand, cream, silvery mirror glass; signal red ONLY on the arrow"
+}

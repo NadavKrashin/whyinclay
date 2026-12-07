@@ -1,0 +1,22 @@
+{
+ "loc_mirror": {
+  "id": "ac1f083e-cec7-45e8-a81c-aeeb48e17532",
+  "desc": "LOCATION (a cosy clay room corner with a tall standing mirror in a chunky warm-sand clay frame, a cream rug, a potted plant, a window with sky-blue sky and cotton-wool clouds)"
+ },
+ "loc_stand": {
+  "id": "f4b78293-139a-4693-ae7e-fca56ac1a86a",
+  "desc": "LOCATION (a low warm-sand clay display stand on a cream clay floor, its flat top empty, sky-blue backdrop with cotton-wool clouds)"
+ },
+ "prop_arrow": {
+  "id": "8c6a15c9-25bb-4b52-a5e4-dd57941c6ca0",
+  "desc": "PROP (a chunky signal-red clay arrow, thick and rounded)"
+ },
+ "prop_bear": {
+  "id": "ffedacf4-f90c-428a-a08d-4d0ba756626a",
+  "desc": "PROP (a chunky friendly cream clay teddy bear standing upright with round ears)"
+ },
+ "prop_smallmirror": {
+  "id": "ce1a4746-91ff-4dbd-aeaa-af1ed850f775",
+  "desc": "PROP (a small upright mirror on little feet in a chunky warm-sand clay frame, silvery glass)"
+ }
+}

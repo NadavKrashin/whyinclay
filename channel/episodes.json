@@ -660,6 +660,54 @@
    },
    "topic_source": "seeds/topics.json refresh of 2026-11-02 (inspired by SciShow, 'Why can't your house cat roar?', about 2.3x its channel's median)",
    "publish_at": null
+  },
+  {
+   "number": 14,
+   "slug": "why-mirrors-flip-left-and-right-but-not-up-and-down",
+   "title": "Why Mirrors Seem to Swap Left and Right",
+   "thumbnail_hook": "IT'S FRONT TO BACK",
+   "produced_on": "2026-12-07",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/d6d3bd21-8eef-4397-bc98-9856cd8d0247.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261207_070608_9f9ca12a-cfb6-420a-a4ac-06fd1e0e5ec3.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/598e45df-8e43-4904-9ec8-fd60f03a65ff.jpg",
+   "credits_spent": 114.65,
+   "sources": [
+    "https://wtamu.edu/~cbaird/sq/2013/01/05/why-do-mirrors-flip-left-to-right-and-not-up-to-down/",
+    "https://math.ucr.edu/home/baez/physics/General/Mirrors/mirrors.html",
+    "https://www.sciencefocus.com/science/why-do-mirrors-reverse-left-and-right-not-up-and-down/",
+    "https://en.wikipedia.org/wiki/Mirror_image",
+    "https://www.americanscientist.org/node/4477"
+   ],
+   "known_issues": [
+    "Simplified on purpose: the script says the mirror only flips the direction straight into the glass; the 'left-right swap' people notice comes from imagining themselves turned around to stand where the reflection is, which the 30 seconds only hints at",
+    "Scene 4 was regenerated once: the first take showed a left arrow and two up arrows with wrong reflections and no arrow aimed into the glass, so it did not show what line 4 says",
+    "Scene 2's last shot shows the bear facing the camera holding the arrow in its left paw, while the earlier shots set it up in the right paw; the line talks about the viewer's own hand, so it was kept"
+   ],
+   "credits_note": "Balance 375.95 at the start of the run (388.7 after episode 13; 12.75 spent between runs, not by the production session) -> 261.3 after (2026-12-07): 4 narration takes (all passed first time), 4 set/prop images (the display stand reused), 5 scene generations (scene 4 regenerated once), thumbnail and cover.",
+   "category": "everyday_mysteries",
+   "description": "Which hand did you just raise to check? Your mirror never really swaps left and right. Wave your right hand and your reflection seems to wave its left, but its head stays up. A mirror only flips one direction: front to back, straight into the glass. An arrow pointing sideways stays the same in the mirror, but an arrow aimed into the glass points straight back out.",
+   "caption": "Which hand did you just raise to check? Your mirror never swaps left and right. Three arrows prove it, in clay.",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#mirrors",
+    "#optics",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "5 cards and diagrams drawn by channel/tools/overlays.py: hook card from the first words, a so-why-only-sideways card, an into glass / flipped / points back chain, and the two payoff cards ending on the comment question",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json (original seed list)",
+   "publish_at": null
   }
  ]
 }
