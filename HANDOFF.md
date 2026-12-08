@@ -4,6 +4,26 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
 
 ## State right now
 
+- **Performance review (2026-12-08, owner: "the stats are just awful"). A format change is proposed and
+  waits for the owner's go; the Channel DNA stays locked until then.** Numbers read that day:
+  - YouTube has only episodes 1-4 (2 subscribers, 2,479 views, 0 comments, 1 share). The Shorts feed
+    tested episode 1 (1,703 feed views) and episode 4 (599), all within two days, and gave episode 2 four
+    views and episode 3 none. Only 46% (ep 1) and 35% (ep 4) of views were engaged views, so most
+    viewers swiped away at once; YouTube rates episode 1's retention about 0.2 against similar Shorts.
+  - Instagram has all 14 (1 follower). Nine Reels stopped at 107-154 people reached; frog 303, nuts 315,
+    optical fibre 1,071, the three with a skip rate under 36%. Last 30 days: 2,674 reached, 3 profile
+    visits, 10 likes, 3 saves, 0 comments, 0 shares. Skip rate per Reel 27-72%.
+  - TikTok: 4 posted by hand, 10 waiting, no stats collected.
+  - Reading: the platforms did test the videos and viewers left in the first seconds; nobody commented,
+    shared or followed. The checks every episode passed (QC 95.5, hook check, narration pace) did not
+    predict any of this. Proposed: a recurring clay character in "what happens if" episodes of 15-25 s
+    at about 50 credits, 10 pilots, then a decision on measured stay and skip rates.
+  - This session ran on the Mac mini itself (`/Users/atlas/Documents/code/whyinclay`; the app is in
+    `~/daily-shorts`), so `psql -d waitwhy` and the YouTube/Instagram APIs are reachable with the app's
+    keys. The app stores only views, likes and average watch time: engaged views, traffic sources,
+    retention curves and Instagram skip rate were read by hand and are not collected yet.
+  - Instagram's bio still says "60 seconds of clay" (episodes are 30 s); only the owner can edit it.
+
 - **YouTube broken since about 2026-10-30 (found 2026-12-08):** the public channel still shows only
   episodes 1-4; episodes 5-14 never reached YouTube. The owner's screenshot on 12-08 shows the Google app
   is still in **Testing** ("Publish app" greyed out: the Branding page's App domain links are empty), so
