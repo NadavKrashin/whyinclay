@@ -19,6 +19,30 @@ clay inside the image, not typed on top (the owner rejected flat text as dated).
 `055811b0`; banner `5cda8efb`, widened with outpaint `2671d864` so the title fits the safe area; post
 `ff409eeb`, cropped to 4:5.
 
+## Profile text for the Lump format (2026-12-08): paste these in
+
+The older text below is from the explainer format and is out of date ("60 seconds of clay").
+
+**YouTube description** (Studio → Customization):
+
+> What would happen to you in a black hole? In quicksand? In space with no suit?
+> Lump, a small orange clay test dummy, finds out, in about 20 seconds.
+>
+> Every fact is checked against named sources, listed in the video description.
+> Nothing here is advice. Lump is always fine.
+>
+> Visuals are AI-generated in a clay animation style.
+>
+> New Shorts every week. Tell us what Lump should try next.
+>
+> Business enquiries: whyinclay@gmail.com
+
+**Instagram bio** (150 characters) and **TikTok bio** (80 characters):
+
+> What would happen to you? Lump, a clay test dummy, finds out. New every week. AI-made clay animation.
+
+> What would happen to you? Lump finds out, in clay.
+
 ## YouTube (Studio → Customization)
 
 **Name:** Why in Clay

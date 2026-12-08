@@ -1,124 +1,134 @@
 # Why in Clay: production recipe
 
 The channel's locked look, voice and format, and the exact steps a scheduled run follows to make
-one episode with no human in the loop. Episode 1 (`channel/episodes/001-traffic-jams/`) is the
-worked example: copy its file shapes.
+one episode with no human in the loop.
+
+**Episodes 15 onward follow the Lump format below (owner's go, 2026-12-08).** Episodes 1-14 used two
+older formats (six scenes and 55 s, then four scenes and 30 s). Their folders still show the file
+shapes (`script_manifest.json`, `assets.json`), but do not copy their wording, their topics or their
+"Stay to the end" lines.
+
+## Why the format changed (measured 2026-12-08)
+
+- YouTube's Shorts feed tested episode 1 (1,703 feed views) and episode 4 (599) and then stopped. Only
+  46% and 35% of those views were engaged views: most people swiped away at once.
+- Instagram showed all 14 Reels. Nine stopped at 107-154 people. The three that went further (frog 303,
+  nuts 315, optical fibre 1,071) all had a skip rate under 36%; the others ran up to 72%.
+- Nobody commented or shared, on any platform. YouTube had 2 subscribers and Instagram 1 follower.
+- Every one of those episodes passed the old hook check and scored 95.5 in QC. Those gates check
+  that a video is well made, not that anyone wants it.
+- What the episodes had in common: calm objects on a table in the first frame (spoons, an arrow, a
+  glass tube), mild topics already covered by bigger channels, "Stay to the end and..." as the second
+  sentence of every script, a slow narrator, and nothing to follow from one video to the next.
+- The one Reel with a living character in trouble (the frog) had the lowest skip rate (27%) and the
+  longest watch time (57% of the video).
 
 ## Channel DNA (locked; change only when the owner asks)
 
 | | |
 |---|---|
 | Name | Why in Clay (handle `@whyinclay`) |
-| Promise | One everyday mystery, explained in 30 seconds of handmade clay |
-| Format | 9:16, **4 scenes** (owner, 2026-10-24; was 6) generated as 10 s clips, five hard-cut shots per scene (cuts at 2/4/6/8 s); each clip is trimmed to its line (step 6a), so a finished episode runs **about 30 s** (25-35 s) |
+| Promise | What would happen to you? Lump, a clay test dummy, finds out in 20 seconds |
+| Star | **Lump** (made 2026-12-08): a small tangerine-orange clay figure with a big round head, big white eyes and a signal-red scarf. Reference: `channel/brand/lump.json` (job `56c438b0-149c-42cd-8482-2b262a7f0f38`, picture `channel/brand/lump.jpg`). He is in every scene and in the first frame of every episode. Things happen TO him: he is stretched, squashed, frozen, floated, puffed up. He bends like clay and is never hurt like a person: no blood, wounds, bones, screaming or crying. In the last shot of every episode he pops back into his normal shape |
+| Format | 9:16, **2 scenes** generated as 10 s clips, five hard-cut shots per scene (cuts at 2/4/6/8 s); each clip is trimmed to its line (step 6a), so a finished episode runs **15-20 s** |
+| Cost | About **50 credits**: 2 clips at 20, four to six images at 1.25, narration, thumbnail and cover. Stop and ship what passes at 100. (The 200 hard cap is only for fixing a problem the owner reported) |
 | Look | Higgsfield explainer preset **Claymotion** (`1de0f39e-c602-4b00-b54a-38440c7f63f7`). Style key image job `313e8a54-0203-4435-9f21-af07936fc570`. Style formula: `channel/style.txt`, pasted verbatim into every image and video prompt |
 | Motion token | `smooth simple handcrafted motion, subtle stop-motion feel` (dimensional style: no "3D render" in negatives) |
-| Palette | sky blue, grass green, warm sand, cream; ONE signal-red accent reserved for the episode's through-line prop and warning marks |
-| Narrator | **Bram** (owner's pick, 2026-10-16), `voice_id 549ff70a-3ee7-4f04-a4d9-89a24fab7709`, `voice_type preset`, model `text2speech_v2` variant `elevenlabs`. Episode 1 used Kevin (`f1373f24-...`), who read plain wording too fast for the 10-second scenes |
-| Prompt format (every line) | `[curious] {line}`: one plain tag, nothing else (`[excited]` made Kevin rush past the rate limit). Descriptive brackets and per-line moods can get SPOKEN aloud (episode 1: "Matter 2008", "Supposed to you, here's the surprise") |
-| Captions | large and raised clear of the Shorts UI (owner, 2026-10-16: the old ones were too small and too low), sentence case, max 3 words and 16 characters a cue: `audio_to_captions.py ... --max-words 3 --max-chars 16`, then `subtitle_paper_burn.py --style bold --no-caps --font-key montserrat --stroke-frac 0.045 --profile default --single-line --fontsize-frac 0.040 --bottom-frac 0.32 --maxw-frac 0.72`. Use `--profile default`: the `faceless` profile pins captions at 83% height whatever `--bottom-frac` says. The tool picks ONE size for the whole video that fits the longest cue, so one long word ("photoreceptors") shrinks every caption; that is why cues are capped at 16 characters |
-| On-screen text + diagrams | `channel/tools/overlays.py`: torn-paper scraps with a wobbly edge and a slight tilt (not vector boxes), sentence case, ink brown with one signal-red key word; count-up stats, cause-and-effect chains and animated diagrams, all in the upper third and timed to the spoken words. About one per scene. The clay scenes themselves stay text-free (video models garble letters) |
-| Thumbnail | 16:9, `nano_banana_pro` 4k, clay medium, people-free, hook text 3-4 words baked in and checked letter for letter |
+| Palette | sky blue, grass green, warm sand, cream; Lump's tangerine orange; signal red ONLY on Lump's scarf and on warning marks |
+| Narrator | **Bram** (owner's pick, 2026-10-16), `voice_id 549ff70a-3ee7-4f04-a4d9-89a24fab7709`, `voice_type preset`, model `text2speech_v2` variant `elevenlabs`. Any pace from 2.6 to 3.4 words/second is fine: a brisk read is no longer retaken (step 3) |
+| Prompt format (every line) | `[curious] {line}`: one plain tag, nothing else. Descriptive brackets and per-line moods can get SPOKEN aloud (episode 1: "Matter 2008", "Supposed to you, here's the surprise") |
+| Captions | large and raised clear of the Shorts UI, sentence case, max 3 words and 16 characters a cue: `audio_to_captions.py ... --max-words 3 --max-chars 16`, then `subtitle_paper_burn.py --style bold --no-caps --font-key montserrat --stroke-frac 0.045 --profile default --single-line --fontsize-frac 0.040 --bottom-frac 0.32 --maxw-frac 0.72`. Use `--profile default`: the `faceless` profile pins captions at 83% height whatever `--bottom-frac` says. The tool picks ONE size for the whole video that fits the longest cue, so one long word shrinks every caption; that is why cues are capped at 16 characters |
+| On-screen text | `channel/tools/overlays.py`: torn-paper scraps in the upper third, sentence case, ink brown with one signal-red key word. Two per episode: the hook card from the first word and the question card at the end; one more (a `stat` or a short `chain`) only if scene 2 needs it. The clay scenes themselves stay text-free (video models garble letters) |
+| Thumbnail | 16:9, `nano_banana_pro` 4k, clay medium, Lump in the middle of the scenario (use his reference), hook text 3-4 words baked in and checked letter for letter |
 
 ## Writing rules
 
-- **Plain, spoken words (owner, 2026-10-16).** Write the way you'd explain it to a friend. Never
-  reach for textbook or thesaurus words ("photoreceptors", "compensates", "considerably",
-  "positioned rightward") to slow the narrator down: episode 2's first cut sounded AI-written because of them.
-  Numbers are written as words.
-- **Pace and length (owner, 2026-10-24).** 15-19 plain words per scene (Bram reads 2.6-2.8
-  words/second, so about 6-7 s a scene once trimmed) and **at most 75 words in the whole episode**.
-  Each scene says ONE thing. If a line needs a second idea, it belongs in another episode. (Kevin, the
-  episode-1 voice, ran 3.1-3.8 words/second; that is why the narrator changed.)
-- **Why 30 seconds.** Measured 2026-10-24 on episodes 1-4: on YouTube, viewers were down to 54% by
-  0:11 and 38% by 0:16 (episode 2), only 10% of episode 1's viewers reached its end, and YouTube rated
-  its retention at about 0.4 of similar Shorts through the middle. Instagram gave every Reel one test
-  batch of about 110 people, who watched 6-15 s of 55. Episodes 3 and 4 passed the hook check and did
-  no better: people leave during the explanation, not at the first line. A 30 s Short that is watched
-  to the end and replayed is what both platforms push.
-- **Show, don't lecture.** The clay does the explaining; the voice points at it. Every build line
-  names something the viewer SEES happen in that scene ("The metal spoon pulls the heat out of your
-  finger"), never a textbook step with nothing on screen ("Inside stars, small atoms get squeezed
-  into bigger ones"). No numbers or names the picture doesn't show. Something visibly changes on
-  every cut.
-- **Hook and retention (owner, 2026-10-18).** Episodes 1 and 2 kept only 43% and 46% of viewers
-  past the first seconds; Shorts that keep growing hold 60-70%. Both opened with a 22-word fact
-  ("Each of your eyes has a blind spot. There's an area...") that gave no reason to stay. Every
-  episode now follows this shape, and `python3 channel/tools/check_hook.py script_manifest.json`
-  must pass before narration (step 2):
-  - **First sentence: a punch, max 10 words, said in the first 3 seconds.** A claim that clashes
-    with what the viewer believes, said straight at them, about them or their world right now:
-    "You're blind in one spot right now." / "This traffic jam has no cause." Never a textbook
-    fact, a definition, a date or a name. A first-time viewer must get it on one listen (episode
-    2's "wider than ten moons" confused the owner).
-  - **Second sentence: the promise of the ending**, recorded as the block's `promise` and said word
-    for word: "Stay to the end and you'll find yours in five seconds." / "Stay to the end and you'll
-    see how one driver can stop it." It names a concrete thing the viewer gets at the end: a test
-    they can do on themselves, a reveal they can see, the one move that fixes it. Never vague bait
-    ("wait for it", "you won't believe"). Breaking a promise teaches viewers to swipe, so only
-    promise what scene 4 really shows. Keep the promise short (about 8-10 words) so scene 1 stays
-    under 20 words.
-  - **Hold the promised thing back until scene 4.** Scene 2 makes the question sharper, it doesn't
-    answer it: no history or names unless they are the surprise (episode 2's "Edme Mariotte found
-    it" was a detour), and no "Try it" before the payoff (episode 2 handed over its blind-spot test
-    in scene 4 of 6, so nobody needed the ending).
-  - **Twist in scene 3:** one line that turns the question around before the answer ("But that's
-    not the weird part." / "So why don't you see a black hole?").
-  - **Payoff (scene 4) delivers the promise on screen** (record how in the block's
-    `delivers_promise`), and its last sentence comes back to the hook's words so the end flows into
-    the start and rewatches loop.
-  - **End on a question people want to answer**, recorded as the payoff block's
-    `comment_question` and shown as its last card (on screen, not spoken, so it costs no time):
-    a quick guess or a personal check, never "like and subscribe" ("Did yours vanish too?" / "Which
-    one did you think was colder?"). It is also the first line of the `caption` and `description`
-    (step 8). Episodes 1-4 got zero comments, shares or saves on every platform.
-  - **Text from frame one:** scene 1's first card starts on the first words (its `at` is in the
-    first four words), in different words from the voice, so muted viewers get the hook at once.
-    Shot 1 opens on the most striking image already moving: no establishing shot, no slow push-in.
-  - Write five candidate hook pairs (punch + promise), read them out loud, and pick the clearest.
-    `python3 .claude/skills/yt-script/hookscore.py hooks.txt` is a second opinion only: it rewards
-    words like "never" and "lose" and rated every hook above WEAK, including the good ones.
-- **Through-line:** one signal-red element that changes state in every scene and resolves in the
-  payoff. It must be something the viewer already understands (brake lights, a warning sign, a
-  thermometer) or something the narration names. Abstract symbols the voice never explains read as
-  random (episode 1's lone red clay dot at 0:17 confused the owner).
-  The script validator requires `through_line.asset` in every block's `assets_used`, so make it a
-  prop that is naturally in every scene (episode 1's final through-line is the brake lights on the
-  sand car).
+- **The episode is a question about the viewer: "What happens if you...?"** The title is that
+  question ("What Happens If You Fall Into a Black Hole?"). The answer is shown on Lump.
+- **Frame one: Lump is already in the middle of it.** Shot 1 of scene 1 is the most extreme picture
+  in the episode and it is already moving: Lump pulled as thin as a noodle above the black hole, Lump
+  waist-deep in quicksand, Lump puffed up like a balloon outside a spaceship. No set-up shot, no "this is Lump", no empty
+  set, no object on a table.
+- **First sentence: the outcome, said to the viewer, in at most 8 words.** It says "you" or "your"
+  and gives the answer straight away: "A black hole would turn you into spaghetti." Never a question
+  ("Have you ever wondered..."), a definition, a date or a name. (Eight words is also the
+  Higgsfield validator's limit for a cold open.)
+- **Never ask the viewer to keep watching.** No "stay to the end", "wait for it", "watch till the
+  end", "keep watching". Episodes 3-14 all said it in their second sentence. The reason to stay is
+  the next thing that happens to Lump.
+- **Two scenes, two sentences each, 20-23 plain words a scene, 40-46 in all.** (The validator
+  allows at most two sentences a block.)
+  - Scene 1 (`arc_role: hook`): the outcome (the first sentence), then how it starts: one step of
+    the real mechanism, which the viewer sees happen to Lump ("Gravity pulls far harder on your feet
+    than on your head, so your feet race ahead and you stretch").
+  - Scene 2 (`arc_role: payoff`): one sentence in which it gets worse or flips ("The odd part is
+    that at a giant black hole, the pull is so even you'd drift in without feeling a thing"), then
+    the sign-off, **"Lump's fine."**, as the last sentence. Those two words end every episode, said
+    while Lump pops back into shape. The catchphrase is the series' signature, so write it exactly.
+- **Worked example** (also the passing case in `tests/test_check_hook.py`, where the shots, cards
+  and fields are written out):
+  - Scene 1: "A black hole would turn you into spaghetti. Gravity pulls far harder on your feet than
+    on your head, so you stretch." Shot 1: Lump already pulled as thin as a noodle, feet first.
+  - Scene 2: "The odd part is that at a giant black hole, the pull is so even you'd drift in feeling
+    nothing. Lump's fine." Last shot: Lump pops back to his normal shape and smiles.
+  - Hook card: "You'd be *spaghetti*". End card: "What should Lump try *next*?"
+- **Plain, spoken words (owner, 2026-10-16).** Write the way you'd tell a friend. No textbook or
+  thesaurus words. Numbers are written as words, at most one number a scene, "roughly" over false
+  precision.
+- **Show, don't lecture.** Every sentence names something the viewer SEES happen to Lump in that
+  scene. No fact without a picture. Something visibly changes on every cut.
+- **Funny because he's clay, never because he's hurt.** The narrator is deadpan; Lump looks
+  surprised, puzzled or pleased, never in pain. No blood, no wounds, no bones, no screaming, no
+  crying, no lasting damage: he bends, flattens, stretches, puffs up, and pops back. Skip any
+  scenario that can't be shown that way.
+- **Facts, never advice.** Every claim traces to a primary or reputable source found this run, at
+  least two, URLs in the manifest's `sources`. Say what happens; never say what to do, what is safe,
+  how much, or how to treat anything. Never invent a figure, study or quote. Where the honest answer
+  is "it depends" (a small black hole and a giant one differ), that difference is usually the twist.
+- **Topics children could copy are out.** Skip anything flagged `imitable` in `seeds/topics.json`,
+  and anything a child could try at home and be hurt by (holding your breath, eating things that
+  aren't food, mixing chemicals, touching very hot or very cold things). `medical` and `safety`
+  flags are allowed in this format, as facts only. Skip `legal`, `financial` and `breaking_news`.
+- **End on a question card**, recorded as the payoff block's `comment_question` and shown as its
+  last card from the words "Lump's fine" (on screen, not spoken). Default: "What should Lump try
+  next?". Use a sharper one when the episode has it ("Sink or float: what did you guess?"). It is
+  also the first line of the `caption` and `description` (step 8).
+- **Text from frame one:** scene 1's first card starts on the first words (its `at` is within the
+  first four words), in different words from the voice, so a muted viewer gets the hook at once.
+- **Through-line:** `through_line.asset` is `char_lump`. The script validator requires it in every
+  block's `assets_used`, and he is in every scene anyway.
 - **Direction of travel:** for anything that moves, state which way it faces and moves in the shot
   text, and put the reverse motion in the negatives (episode 1 had a car reversing at 0:37).
-- **Arc (4 scenes):** hook + promise (1), build (2), twist (3), payoff (4). The payoff answers the
-  hook, keeps the promise, loops back to the first line and ends on the `comment_question` card.
-  Use `arc_role` values `hook`, `build`, `turn`, `payoff`.
-- **On-screen text and diagrams (owner request, every episode):** give every block an `overlays`
-  list (format in the `overlays.py` docstring; episode 2 is the worked example). About ONE per
-  scene; a card has to earn its place (owner, 2026-10-16: two or three echo cards per scene looked
-  templated and AI-made):
-  - the hook names the mystery in plain words (`card`);
-  - a number the voice says gets a `stat`;
-  - a mechanism gets a diagram or a `chain`, at least once per episode;
-  - the payoff restates the answer, then the `comment_question` card closes the episode.
-  Keep each `chain` step to about 12 characters ("Heat *leaves*", "+ neutrons"): the three boxes share
-  one row and shrink to fit, so a longer step comes out too small to read on a phone (episodes 3 and 4
-  both had to be cut down after the preview).
-  Skip cards that only echo the voice ("HERE'S WHY", "HERE'S THE SURPRISE"). Write cards in sentence
-  case, in words a person would say ("No light sensors, so it's blind", not "ZERO LIGHT
-  DETECTORS"), at most 2 short lines, one red key word. Text never adds a new claim.
-  `ring` and `wave` are traffic-specific; for another topic, add a diagram type to `overlays.py` that
-  is drawn from a real model or real numbers, or use cards and chains.
-- **Explanatory clay shots:** in build and turn blocks, use at least one diagram-like clay shot
-  (a clay chart board, a cutaway, arrows stamped in clay) as in episode 1's scene 5, with no letters.
-- **Facts:** every claim traces to a primary or reputable source found this run. Put the URLs in
-  the manifest's `sources`. Prefer "roughly" over a false-precise number. Never invent a figure,
-  study or quote. Skip topics with any `risk_flags`.
+- **Shots:** five per scene, a different size and angle on every cut, Lump in at least four of the
+  five. Scene 1 shot 1 is the frame-one picture above. Scene 2's last shot is the pop-back: Lump
+  springs back to his normal shape, whole, and smiles at the camera. Use at least one cutaway or
+  diagram-like clay shot (arrows stamped in clay, a cross-section) when the mechanism needs it, with
+  no letters.
+- **On-screen text.** Give the blocks an `overlays` list (format in the `overlays.py` docstring).
+  The hook card names what is happening in plain words ("You'd be *spaghetti*"); the end card is the
+  `comment_question`, with `"at": "Lump's fine"` and `"dur": "rest"` so it stays up to the last frame. Sentence case, at most 2 short lines, one red key word, never a new claim, never
+  a card that only echoes the voice. Keep each `chain` step to about 12 characters.
 - **Title and thumbnail:** run `python3 .claude/skills/yt-package/title.py --title "..." --thumb "..."`
-  and fix every `x` it reports when you can. The thumbnail must not repeat the title's words.
+  and fix every `x` it reports when you can. The thumbnail text must not repeat the title's words.
 - Use the yt-* skills' rules and tools, but skip their closing "ship it, or change it?" question.
   Scheduled runs never stop to ask.
 
+## The ten pilots (episodes 15-24)
+
+The format is on trial. The bar, from `pilot_targets` in `config/company.yaml`: on YouTube at least
+60% of views are engaged views (was 35-46%); on Instagram the skip rate is at most 30% (was 27-72%);
+at least one new follower per 1,000 views. The app's Analytics page shows these per episode under
+"Did people stay?". Record each pilot in `channel/episodes.json` with `"format": "lump"` and
+`"pilot": N`. After pilot 10 has been live for three days the numbers decide: keep and scale this
+format, or test a serial clay story with a fixed cast next. A production run in the cloud cannot read
+those numbers (they live on the owner's Mac), so it never judges the pilots itself and never changes
+the format on its own.
+
 ## Run steps
 
-Each step names the Higgsfield workflow script to use. Load `get_workflow_instructions` for
+The step-by-step notes below were learned on episodes 1-14 and still apply to the tools; where a
+note mentions four scenes, a 30-second line or a promise, the Lump format's numbers (two scenes,
+20-23 words a scene, no promise) win. Each step names the Higgsfield workflow script to use. Load `get_workflow_instructions` for
 `faceless-video`, `narration`, `video-montage` and `thumbnail-generation` at the start of a run and
 follow them, except where this file says otherwise.
 
@@ -127,44 +137,59 @@ follow them, except where this file says otherwise.
    was never posted: fix that one first (re-edit in the sandbox where possible, which costs no
    credits), check it again, update its `video_url`, and push, before starting a new episode.
    **Credit guard.** Call `balance`. If below 200 credits, stop: make nothing new and report
-   "paused: N credits left". A 4-scene episode should cost about 100 credits (6-scene episodes cost
-   about 150); record the real figure. Never buy credits or change the plan.
-1. **Topic.** Take the highest-scoring topic in `seeds/topics.json` whose slug is not in
-   `channel/episodes.json` and has no `risk_flags`. Score = the weighted sum of its `scores` using
-   `topic_scoring_weights` in `config/company.yaml`.
+   "paused: N credits left". A 2-scene episode should cost about 50 credits (the old 4-scene ones
+   cost about 100); record the real figure. Never buy credits or change the plan.
+1. **Topic.** Take the highest-scoring topic in `seeds/topics.json` that has `"format": "lump"`,
+   whose slug is not in `channel/episodes.json`, and whose `risk_flags` hold nothing but `medical`
+   or `safety` (skip `imitable`, `legal`, `financial`, `breaking_news`). Score = the weighted sum of
+   its `scores` using `topic_scoring_weights` in `config/company.yaml`. The topics without a
+   `format` are the old explainer list: leave them unused. Don't make two episodes in a row from the
+   same `category`.
    **Topic refresh first, on Monday runs or when fewer than 10 unused unflagged topics remain:** find
    what is working right now and add 5-8 new topics to `seeds/topics.json` before picking.
-   - Use the yt-viral skill: collect the latest 15-30 Shorts from 4-6 public science/explainer Shorts
-     channels (`yt-dlp --flat-playlist -J <channel>/shorts`, public listings only; if yt-dlp can't
-     reach YouTube, use web search for recent popular explainer Shorts), run `swipe.py --min 2.0`,
-     and note which ideas beat their own channel's median by 2x or more.
-   - Turn those into topics in our format and voice (one surprising mechanism, showable in clay, no
-     people, settled science). Never copy a video: take the question, find our own angle.
-   - Same shape as the existing entries (slug, title, category from `content_categories`, angle,
-     summary, keywords, risk_flags, the seven scores, reasoning), plus `added_on` (YYYY-MM-DD) and
+   - Use the yt-viral skill: collect the latest 15-30 Shorts from 4-6 public "what happens if" and
+     body-or-danger explainer Shorts channels (Zack D. Films and channels like it;
+     `yt-dlp --flat-playlist -J <channel>/shorts`, public listings only; if yt-dlp can't reach
+     YouTube, use web search for recent popular "what happens if" Shorts), run `swipe.py --min 2.0`,
+     and note which questions beat their own channel's median by 2x or more.
+   - Turn those into topics in our format (a "what happens if you..." question with a settled,
+     sourced answer that can be shown on Lump without hurting him). Never copy a video: take the
+     question, find our own angle and our own sources.
+   - Same shape as the existing `"format": "lump"` entries (slug, title, category from
+     `content_categories`, angle, `first_frame`, summary, keywords, risk_flags, the seven scores,
+     reasoning), plus `"format": "lump"`, `added_on` (YYYY-MM-DD) and
      `inspired_by` (the video URL and its multiple, or the search that led to it). Skip near-duplicates
      of existing topics. Scores stay editorial judgements; say so in `reasoning`.
    - Commit the list change with the episode. If nothing beat 2x, add nothing and say so in the report.
 2. **Research + script.** Search the web, fact-check, and write `channel/episodes/NNN-slug/script_manifest.json`
-   in episode 1's shape: blocks with `vo_line`, five `shots` (vary size and angle on every cut, no
-   OTS, no people), `assets_used` (max 7: location first), `through_line_state` and `audio`
-   (2-4 diegetic clay SFX cues). Validate with
-   `validate_motion_script.py --script script_manifest.json --duration-seconds 40 --duration-retry-blocks 1,2,3,4`
-   until `valid: true`. The Higgsfield validator is built for 10-second lines of 20-23 words; its
-   `--duration-retry-blocks` allowance is what accepts 17-19 words, and every other check still runs
-   (episode 5, 2026-10-26). Write 17-19 words a scene: it rejects 15-16.
+   in the shape of episode 13's (`channel/episodes/013-cat-roar/`), with **two blocks**: `vo_line`,
+   five `shots` (vary size and angle on every cut, no OTS, no humans: Lump is the only character),
+   `assets_used` (max 7: location first, `char_lump` always), `through_line_state` (what state Lump is
+   in) and `audio` (2-4 diegetic clay SFX cues: stretches, squelches, a pop for the pop-back). No
+   `promise` and no `delivers_promise`. Set `through_line.asset` to `char_lump`.
+   Validate with `validate_motion_script.py --script script_manifest.json --duration-seconds 20`
+   until `valid: true`. The Higgsfield validator is built for 10-second lines of 20-23 words, which
+   is exactly this format's scene length, so `--duration-retry-blocks` should not be needed. Its
+   other rules still apply (at most two sentences a block, a cold open of at most 8 words), and the
+   writing rules above are built to fit them. **Pilot 1 is the
+   first two-block script this validator has seen.** If it rejects the script only for having two
+   blocks or for its arc roles, write the exact message into `HANDOFF.md`, fix everything else it
+   reports, and carry on: `check_hook.py` is the gate for the shape.
    Then run `python3 channel/tools/check_hook.py channel/episodes/NNN-slug/script_manifest.json`
-   until it prints "hook check passed" (no credits; see "Hook and retention"). It also checks the
-   30-second shape: 4 scenes, at most 20 words a scene and 75 in all. Scene 1 needs `promise`, the
-   payoff scene `delivers_promise` and `comment_question` (shown as its last card).
-3. **Narration first** (cheap; it proves the script fits before the roughly 80-credit video spend). One
-   `generate_audio_batch` with all four lines in the format
+   until it prints "hook check passed" (no credits). It checks the Lump shape: 2 scenes, 17-24 words
+   a scene and at most 48 in all, a first sentence of at most 8 words that says "you", no request to
+   keep watching anywhere, Lump in every block and in the first and last shot, the "Lump's fine."
+   sign-off, a card on the first words, the `comment_question` card, and no advice wording.
+3. **Narration first** (cheap; it proves the script fits before the 40-credit video spend). One
+   `generate_audio_batch` with both lines in the format
    `[curious] {line}` (this overrides the narration workflow's timecode format, which leaked words).
    Convert with the narration workflow's reverse-trim recipe, then measure each take with
    `bash $HF_WORKFLOWS/narration/scripts/speech_metrics.sh work/voices/voiceNN.wav --text '<line>'`:
-   it must show `rate=ok` (at most 2.9 words/s) and `pauses=0`, and 17-19 words come out at about
-   6-7.5 s. (`measure_narration_takes.py` still gates on the old 7.8-9.5 s window for 10-second lines,
-   so it calls every 30-second take too short; don't use it.) Then run `python3 check_takes.py script_manifest.json work/voices`
+   it must show `pauses=0`, a pace of at most 3.4 words/s, and a take no longer than 9.3 s so it
+   fits its 10 s clip; 20-23 words come out at about 6.5-8.8 s. **A take the tool calls RUSHED
+   (over 2.9 words/s) is fine up to 3.4: do not retake it for speed.** The notes below on slowing
+   Bram down were written for the old format and now only matter above 3.4 words/s. Retake only for
+   wrong words, a pause inside the line, or a take over 9.3 s. Then run `python3 check_takes.py script_manifest.json work/voices`
    (upload `channel/tools/check_takes.py` to the sandbox). It fails any take containing words that are
    not in the script. The workflow's own `verify_takes.py` is NOT enough: it passed all three bad
    takes in episode 1. The captions show script words, so they hide spoken mistakes. Regenerate only
@@ -185,18 +210,27 @@ follow them, except where this file says otherwise.
    Count words with `check_hook.py` before generating a retake: its count is the one that gates (it
    counted 20 where a hand count said 19), and a retake that pushes the episode past 75 forces a second
    retake elsewhere.
-4. **Assets.** `generate_image_batch`, `seedream_v5_pro`, `1k`, style key `313e8a54-...` as
-   `image_references`. Locations 9:16, empty sets, dark clay asphalt where there is a road. Props 1:1
-   on a plain pale sky-blue background. Look at every image before using it and regenerate any set
+4. **Assets.** Lump first: copy `id` and `desc` from `channel/brand/lump.json` into `assets.json` as
+   `char_lump`. Never regenerate him. Then `generate_image_batch`, `seedream_v5_pro`, `1k`, style key
+   `313e8a54-...` as `image_references`: one or two locations (9:16, empty sets) and up to three props
+   (1:1 on a plain pale sky-blue background). Keep it to four to six images. If the scenario needs
+   Lump in a state the video model has to hold (pulled as thin as a noodle, flat as a pancake, puffed
+   up like a balloon), make one extra reference of him in that state, with his job id AND the style
+   key as `image_references`, and name it `char_lump_<state>`; without it the model tends to keep
+   him normal. Sets must contrast with tangerine orange: no orange, sand-orange or terracotta floor
+   behind him. Look at every image before using it and regenerate any set
    that clashes with the props (episode 1's first highway came out sand-coloured and hid the sand cars).
    Write `assets.json` (`{name: {id, desc}}`).
 5. **Scenes.** `python3 channel/tools/build_blocks.py channel/episodes/NNN-slug > block_reqs.json`,
-   then one `generate_video_batch` with that array. Wait with `jobs_wait`. Check each clip: audio
-   stream present, about 4 cuts near 2/4/6/8 s, frames match the sets and props, no people or text.
+   then one `generate_video_batch` with that array (two clips, 20 credits each). Wait with
+   `jobs_wait`. Check each clip: audio stream present, about 4 cuts near 2/4/6/8 s, frames match the
+   sets and props, no humans or text, and **Lump looks like his reference in every shot** (orange,
+   big head, big white eyes, red scarf; one of him, never two). Scene 1 must open on him already in
+   the scenario, and scene 2 must end with him back in his normal shape.
    Look at a strip of frames every 0.5 s for each shot, not one frame per shot: reversing cars and
    stray objects only show up as motion.
-   Regenerate a scene only for a named failure (wrong style, missing audio, person or text on
-   screen), at most twice.
+   Regenerate a scene only for a named failure (wrong style, missing audio, a human or text on
+   screen, Lump off-model or missing, a shot that shows him hurt rather than bent), at most twice.
    A through-line that should sit INSIDE something (light in a fibre, a bubble in a pipe) needs a
    reference image that shows it inside that thing, not a loose prop: episode 12's first pulse image
    was a red ball on a plain background, and the video model rolled that ball along OUTSIDE the glass
@@ -206,7 +240,8 @@ follow them, except where this file says otherwise.
    final scene 4 is spliced from the good shots of both takes (ffmpeg trim + concat, no credits).
 6. **Assemble + captions + upload** in background `sandbox_exec` calls: `media_upload` first, then
    the assembly in 6a (NOT `finish_video.sh`: its gate rejects any take under 7.2 s of speech, and
-   30-second lines are 6-7.5 s), the caption fragment, the overlays (6b), then the PUT. Gotchas:
+   it centres each line, which would cut the frame-one picture), the caption fragment, the overlays
+   (6b), then the PUT. Gotchas:
    - The sandbox refuses pasted base64 files. Upload the manifest with `media_upload` and curl it.
    - Presigned PUTs need the header `If-None-Match: *`.
    - Call `media_upload` for the video right before its PUT, not at the start of the run: the URL
@@ -222,12 +257,17 @@ follow them, except where this file says otherwise.
      When polling a background job, save its pid (`echo $! > job.pid`) and test `kill -0 $(cat job.pid)`;
      `pgrep -f name` matches the polling command itself and reports "running" forever (episode 6).
    Inspect frames at a few cue midpoints before `media_confirm`.
-6a. **Assemble with the dead-air trim** (no credits; every run). Download the four clips as
-   `work/blocks/block01.mp4`... and write a small sidecar `sidecar_in.json`:
+6a. **Assemble with the dead-air trim** (no credits; every run). Download the two clips as
+   `work/blocks/block01.mp4`, `block02.mp4` and write a small sidecar `sidecar_in.json`:
    `{"clip_seconds": 10, "sfx_vol": 0.12, "per_block": [{"n": 1, "clip": "block01.mp4", "voice": "v_000.wav"}, ...]}`.
    Run `python3 trim_dead_air.py --sidecar sidecar_in.json --blocks-dir work/blocks --voice-dir vdir
-   --out-dir trimmed` (upload `channel/tools/trim_dead_air.py`). It cuts each clip to its line plus
-   0.45 s each side, mixes the clip's own sound under the voice, joins the scenes and normalises to
+   --out-dir trimmed --pad 0.3 --first-lead 0.15 --last-tail 1.2` (upload
+   `channel/tools/trim_dead_air.py`). The short lead puts the first word on the first frames; the
+   1.2 s tail keeps the pop-back and the question card on screen (the Mac holds any silence of 1.5 s
+   or more, so never go past 1.3). **Scene 1 keeps its start** (`trim_start_s: 0`, so the frame-one
+   picture is the first frame of the episode) **and scene 2 keeps its end** (set `trim_start_s` so
+   the cut runs to the end of the clip, where the pop-back is). It cuts each clip to its line plus
+   the pad each side, mixes the clip's own sound under the voice, joins the scenes and normalises to
    -16 LUFS, so no gap between lines reaches the 1.5 s the Mac holds (episode 2 v2), and writes a new
    sidecar. A 6.5-8 s line keeps only 7-8.5 s of the 10 s clip, and centring the cut would shave
    about 1.4 s off both ends, leaving the first and last shots as sub-second flashes and possibly
@@ -242,7 +282,8 @@ follow them, except where this file says otherwise.
    (episode 10, scene 4). Never `pkill -f` in the sandbox: it matches and kills its own shell.
    `final_clean.mp4` with `audio_to_captions.py ... --per-block <new sidecar> --voice-dir vdir`, and pass
    `--assembly <new sidecar>` to `overlays.py` in 6b so the scraps follow the shorter scenes. Episodes
-   come out about 30 s long (25-35 s).
+   come out 15-20 s long. Look at the first frame of the finished file: it must show Lump, in the
+   scenario, with the hook card on screen.
 6b. **Overlays** (no credits): upload `channel/tools/overlays.py` and the manifest, then
    `python3 overlays.py script_manifest.json work/output/final.words.json work/output/final.mp4 final_v.mp4 --still T ...`
    writes overlay previews: composite and look at one per overlay, fix overlaps or wrong timing, then run
@@ -252,7 +293,9 @@ follow them, except where this file says otherwise.
    it with `overlay=0:0` on the full frame. Don't use `scale2ref`, which squashes the video into that
    band and makes cards look as if they cover the subject (episode 6 nearly moved good cards because of it).
 7. **Thumbnail and cover.** Follow `thumbnail-generation` with the faceless Phase-8b handoff
-   (non-photoreal clay medium, people-free, one variant). Verify the baked text. Upload it.
+   (non-photoreal clay medium, no humans, one variant), with Lump's job id as a reference so he is
+   in the picture, in the middle of the scenario and looking at the camera. Verify the baked text.
+   Upload it.
    Also make a **9:16 cover** for TikTok and Reels: same scene and hook text, composed for portrait
    (text in the upper-middle third, clear of the bottom 20% where the app's buttons sit). Export it as a
    1080x1920 JPEG under 2 MB, verify the text letter for letter, upload it, and record it as `cover_url`.
@@ -268,10 +311,12 @@ follow them, except where this file says otherwise.
    approved and posted automatically" (exit code 0). Anything else means the Mac would hold the episode
    and it would never be posted: fix the named check and run it again. Episode 2 was held for 1.6 s of
    silence between scenes (the limit is 1.5 s); keep every gap between lines under about 1 s (step 6a).
-8. **Record.** Append the episode to `channel/episodes.json` in episode 1's shape: urls, credits spent
+8. **Record.** Append the episode to `channel/episodes.json` in episode 14's shape, plus
+   `"format": "lump"` and `"pilot": N` (episode 15 is pilot 1): urls, credits spent
    (balance before minus after), sources, known issues, `category`, `description` and `hashtags`
    (yt-seo rules; at most 5, as TikTok allows no more; the app keeps `#shorts` for YouTube only and
-   drops it elsewhere), `caption` and `description` that both open with the `comment_question`,
+   drops it elsewhere; use `#shorts`, `#whatif`, `#science`, one topic tag and `#claymation`),
+   `caption` and `description` that both open with the `comment_question` and name Lump once,
    `cover_url`, and `checks` with `narration_strict`, `captions` and `visual_review`
    set to `passed` only if that check really ran and passed. Use status `produced_not_published` (once an episode is
    confirmed live, a session sets it to `published` with a `posted` map of links: the importer never
@@ -288,8 +333,10 @@ follow them, except where this file says otherwise.
 
 - Never publish anywhere from a scheduled run until the publishing app is deployed with platform
   accounts connected. Until then a run ends with links, not posts.
-- Never spend more than 200 credits on one episode. If retries would cross that, ship what passes
-  and report the gap. The one exception: fixing a problem the owner reported may go past 200 (the
+- A pilot should cost about 50 credits; at 100, stop regenerating, ship what passes and report the
+  gap. Never spend more than 200 credits on one episode. The one exception: fixing a problem the owner reported may go past 200 (the
   200-credit balance floor still applies).
 - Never fabricate analytics, facts, sources or test results. If a check could not run, say so.
 - Never use a real person's likeness or voice, and never use copyrighted characters or music.
+- Never show Lump bleeding, wounded, screaming or crying, never give advice, and never make an
+  `imitable` topic. Never change the format or drop Lump from a scheduled run.

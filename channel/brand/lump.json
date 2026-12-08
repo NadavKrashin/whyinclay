@@ -1,0 +1,15 @@
+{
+  "name": "Lump",
+  "asset_key": "char_lump",
+  "id": "56c438b0-149c-42cd-8482-2b262a7f0f38",
+  "desc": "CHARACTER (Lump, the only character: a small chunky tangerine-orange plasticine figure with a big round head wider than his body, two very large round white clay eyes with small black bead pupils, a tiny curved smile, no nose, no hair, stubby arms and legs with mitten hands, and a small signal-red clay scarf)",
+  "image": "channel/brand/lump.jpg",
+  "image_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261208_194636_56c438b0-149c-42cd-8482-2b262a7f0f38.png",
+  "made_on": "2026-12-08",
+  "model": "seedream_v5_pro, 1k, 1:1, style key 313e8a54-0203-4435-9f21-af07936fc570 as image reference",
+  "rules": [
+    "Copy the `id` and `desc` into every episode's assets.json under the key char_lump, and list char_lump in every block's assets_used.",
+    "Never regenerate this image for an episode: the same job id keeps him the same from episode to episode.",
+    "A scenario that needs him in a special state (stretched thin, frozen, orange all over) gets its own extra reference image, made with this job id and the style key as image references."
+  ]
+}

@@ -4,7 +4,7 @@
 # keys listed under `protected_keys` require an explicit typed confirmation and are audit-logged.
 
 business_name: "Why in Clay"         # @whyinclay free on YouTube 2026-10-15; owner must claim handles (docs/decisions.md)
-tagline: "Everyday mysteries, explained in clay."
+tagline: "What would happen to you? Lump finds out, in clay."
 language: en
 timezone: Asia/Jerusalem              # owner timezone: drives the daily operations schedule
 dashboard_url: https://atlass-mac-mini-2.tailf9f0e7.ts.net   # tailnet-only; used for links in alerts
@@ -16,7 +16,7 @@ video:
   height: 1920
   fps: 30
   default_duration_seconds: 60
-  min_duration_seconds: 20             # 4-scene episodes run about 30 s (owner, 2026-10-24)
+  min_duration_seconds: 12             # 2-scene episodes run 15-25 s (owner, 2026-12-08); older ones 30-55 s
   max_duration_seconds: 75             # FB Reels API accepts 3-90 s; keep headroom
   video_codec: h264
   audio_codec: aac
@@ -110,6 +110,7 @@ content_categories:
   - engineering_infrastructure
   - math_probability
   - surprising_history
+  - human_body                        # added 2026-12-08 for the Lump format's body topics
 
 topic_scoring_weights:               # editorial heuristics, NOT validated virality predictions
   hook_strength: 0.25
@@ -215,3 +216,9 @@ notifications:
   channels: [log, telegram]  # log | email | telegram | webhook. Telegram keys: scripts/telegram_setup.py
   daily_digest: true
   min_severity_push: high    # low-severity items are batched into the daily report
+
+# --- Pilot targets (owner, 2026-12-08): the bar a new-format episode has to clear ----
+pilot_targets:
+  youtube_stayed_pct_min: 60        # share of views that kept watching (engaged views / views)
+  instagram_skip_rate_max: 30       # percent who skipped at the start
+  follows_per_1000_views_min: 1

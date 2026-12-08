@@ -1,4 +1,4 @@
-"""Build the six minimax_h3 block requests for a Why in Clay episode.
+"""Build the minimax_h3 block requests for a Why in Clay episode (two blocks in the Lump format).
 
 Usage: python3 channel/tools/build_blocks.py EPISODE_DIR > block_reqs.json
 
@@ -6,6 +6,9 @@ EPISODE_DIR holds script_manifest.json (blocks with shots, assets_used, audio) a
 ({asset_name: {"id": generation_job_id, "desc": "LOCATION (...)" | "PROP ..."}}). The style
 formula comes from channel/style.txt and is pasted verbatim, so every episode shares one look.
 The output is the `requests` array for generate_video_batch.
+
+Lump format (episode 15 on): when a block's assets_used includes `char_lump`, the prompt locks the
+character to his reference image and allows him as the only figure on screen.
 """
 import json
 import os
@@ -17,6 +20,13 @@ MOTION = "smooth simple handcrafted motion, subtle stop-motion feel"
 # Higgsfield sometimes answers a minimax_h3 request with a preset suggestion instead of a job;
 # declining it up front avoids a wasted round trip.
 DECLINED_PRESET = "24bae836-2c4a-48e0-89b6-49fcc0b21612"
+MASCOT = "char_lump"
+NO_PEOPLE = "No people appear: no humans, no hands, no animator's fingers."
+MASCOT_LOCK = ("The ONLY character is Lump, the small orange clay figure in his reference image: keep his shape, "
+               "tangerine-orange colour, big round head, big white eyes with black bead pupils and red scarf exactly "
+               "as in the reference in every shot, one of him, never a second copy. He bends, stretches and "
+               "squashes like soft clay and is never hurt: no blood, no wounds, no crying. No real humans appear: "
+               "no people, no human hands, no animator's fingers.")
 CUTS = [0.0, 2.0, 4.0, 6.0, 8.0, 10.0]
 
 
@@ -26,6 +36,9 @@ def build(episode_dir: str) -> list[dict]:
     palette = manifest.get("palette_lock", "painted sky-blue backdrop with cotton-wool clouds, green and "
                            "sandy clay ground, dark clay asphalt; signal red ONLY on warning marks and the "
                            "through-line prop")
+    if any(MASCOT in b.get("assets_used", []) for b in manifest["blocks"]) and "palette_lock" not in manifest:
+        palette = ("painted sky-blue backdrop with cotton-wool clouds, green and sandy clay ground; Lump's "
+                   "tangerine orange; signal red ONLY on Lump's scarf and on warning marks")
     reqs = []
     for b in manifest["blocks"]:
         refs = b["assets_used"]
@@ -47,7 +60,7 @@ def build(episode_dir: str) -> list[dict]:
             "references, no recoloring of the props.\n"
             "A single 10-second scene of FIVE hard-cut shots. Do NOT open the video on any reference image or show "
             "a sheet/swatch — stage everything fresh, matching props, sets, colors and background to their "
-            "references. No people appear: no humans, no hands, no animator's fingers. Motion starts on frame 1 "
+            f"references. {MASCOT_LOCK if MASCOT in refs else NO_PEOPLE} Motion starts on frame 1 "
             "(no opening freeze).\n"
             f"REFERENCES (look, identity, palette): {refline}\n"
             f"{shots}\n"
@@ -57,7 +70,9 @@ def build(episode_dir: str) -> list[dict]:
             "NEGATIVE: opening on a reference image, a sheet/swatch or a static first frame, leading freeze, "
             "dissolves or fades, NEW or foreign colors, colored/gradient/painted background not in the references, "
             "recolored props, style drift, people, hands, fingers, on-screen text, captions, letters, numbers, "
-            "photorealism, live-action footage, watermark.")
+            "photorealism, live-action footage, watermark."
+            + (" Also NEGATIVE: a second Lump, Lump with a nose, hair or clothes, Lump in a different colour, "
+               "a missing scarf, blood, wounds, bones, tears, a face on any other object." if MASCOT in refs else ""))
         reqs.append({"index": b["n"], "params": {
             "model": "minimax_h3", "duration": 10, "resolution": "2K", "aspect_ratio": "9:16",
             "prompt": prompt, "declined_preset_id": DECLINED_PRESET,

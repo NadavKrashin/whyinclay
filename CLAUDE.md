@@ -4,15 +4,17 @@
 the end of any session that changes the state.
 
 An automated YouTube Shorts studio. Videos are produced by scheduled Claude runs with the
-Higgsfield connector, following `channel/why-in-clay.md`. The `waitwhy` app (FastAPI + Postgres)
+Higgsfield connector, following `channel/why-in-clay.md`. Since 2026-12-08 every episode is a
+"what happens if you...?" Short starring Lump, a recurring orange clay test dummy (the owner
+approved the change after episodes 1-14 got almost no views; ten pilots, then a decision on numbers). The `waitwhy` app (FastAPI + Postgres)
 handles approvals, publishing, analytics and reports.
 
 ## Standing instructions from the owner
 
 The owner wants this to run automatically. Do not stop to ask for approval inside these limits:
 
-- Produce episodes and spend Higgsfield credits per `channel/why-in-clay.md` (about 100 credits per
-  4-scene episode since 2026-10-24, hard cap 200 per episode, pause when the balance is under 200).
+- Produce episodes and spend Higgsfield credits per `channel/why-in-clay.md` (about 50 credits per
+  2-scene episode since 2026-12-08, hard cap 200 per episode, pause when the balance is under 200).
 - Pick topics, write scripts, retry failed takes and scenes, and choose titles and thumbnails.
 - Commit and push work to the working branch.
 - Fix any problem the owner reports, in that episode and in the recipe, even if the fix takes the
@@ -22,6 +24,7 @@ The owner wants this to run automatically. Do not stop to ask for approval insid
 
 Still the owner's call (say so once, plainly, and carry on with everything else):
 
+- The format itself: keeping, dropping or replacing the Lump format, or Lump. A run never changes it.
 - Anything that costs real money outside the existing Higgsfield credits (hosting, a plan upgrade,
   buying credits, paid APIs).
 - Creating or connecting accounts (YouTube, Instagram, Facebook, TikTok, hosting). Only the owner can

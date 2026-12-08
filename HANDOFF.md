@@ -4,39 +4,44 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
 
 ## State right now
 
-- **Performance review (2026-12-08, owner: "the stats are just awful"). A format change is proposed and
-  waits for the owner's go; the Channel DNA stays locked until then.** Numbers read that day:
-  - YouTube has only episodes 1-4 (2 subscribers, 2,479 views, 0 comments, 1 share). The Shorts feed
-    tested episode 1 (1,703 feed views) and episode 4 (599), all within two days, and gave episode 2 four
-    views and episode 3 none. Only 46% (ep 1) and 35% (ep 4) of views were engaged views, so most
-    viewers swiped away at once; YouTube rates episode 1's retention about 0.2 against similar Shorts.
-  - Instagram has all 14 (1 follower). Nine Reels stopped at 107-154 people reached; frog 303, nuts 315,
-    optical fibre 1,071, the three with a skip rate under 36%. Last 30 days: 2,674 reached, 3 profile
-    visits, 10 likes, 3 saves, 0 comments, 0 shares. Skip rate per Reel 27-72%.
-  - TikTok: 4 posted by hand, 10 waiting, no stats collected.
-  - Reading: the platforms did test the videos and viewers left in the first seconds; nobody commented,
-    shared or followed. The checks every episode passed (QC 95.5, hook check, narration pace) did not
-    predict any of this. Proposed: a recurring clay character in "what happens if" episodes of 15-25 s
-    at about 50 credits, 10 pilots, then a decision on measured stay and skip rates.
-  - This session ran on the Mac mini itself (`/Users/atlas/Documents/code/whyinclay`; the app is in
+- **New format since 2026-12-08: the Lump format (owner: "Lets go").** Episode 15 is pilot 1 of 10.
+  - What it is: every episode is a "What happens if you...?" Short shown on **Lump**, a recurring orange
+    clay test dummy (`channel/brand/lump.json`, job `56c438b0-149c-42cd-8482-2b262a7f0f38`). Two 10 s
+    clips, 40-46 words, 15-20 s, about 50 credits (clips are 20 each, images 1.25). Lump is in frame one
+    already in the scenario, nothing asks the viewer to stay, the last words are "Lump's fine." and the
+    end card asks "What should Lump try next?". Full rules: `channel/why-in-clay.md`.
+  - Changed for it: the recipe (identity, writing rules, run steps), `channel/voice.md`,
+    `channel/tools/check_hook.py` (new shape; every old episode now fails it, as intended) and its
+    tests, `channel/tools/build_blocks.py` (locks Lump to his reference when `char_lump` is in a
+    block), 24 topics with `"format": "lump"` in `seeds/topics.json` (the 60 older ones are retired),
+    `config/company.yaml` (`min_duration_seconds` 12, category `human_body`, tagline), `CLAUDE.md`,
+    and new profile text in `channel/brand/profiles.md` for the owner to paste.
+  - **Not yet proven in a real run.** Pilot 1 is the first time the Higgsfield validator sees a two-block
+    script, the first clips with a character reference, and the first run of `trim_dead_air.py` with
+    `--pad 0.3 --first-lead 0.15 --last-tail 1.2`. The recipe says what to do if the validator objects
+    (step 2). Whoever runs pilot 1 writes what had to be adapted here and into the recipe.
+  - Why: numbers read on 2026-12-08. YouTube had only episodes 1-4 (2 subscribers, 2,479 views, 0
+    comments, 1 share); its Shorts feed tested episode 1 (1,703 feed views) and episode 4 (599) within
+    two days and then stopped; only 46% and 35% of those views were engaged views, and YouTube rates
+    episode 1's retention about 0.2 against similar Shorts. Instagram had all 14 (1 follower): nine Reels
+    stopped at 107-154 people; frog 303, nuts 315 and optical fibre 1,071 were the three with a skip
+    rate under 36% (range 27-72%). Thirty days on Instagram: 2,674 reached, 3 profile visits, 10 likes,
+    3 saves, 0 comments, 0 shares. TikTok: 4 posted by hand, 10 waiting, nothing collected.
+  - The bar for the pilots (`pilot_targets` in `config/company.yaml`): YouTube engaged views at least
+    60% of views, Instagram skip rate at most 30%, at least one follower per 1,000 views. Decide after
+    pilot 10 has been live three days. If the pilots miss, the next test is a serial clay story with a
+    fixed cast. A cloud production run cannot read these numbers and never judges the pilots itself.
+  - Credits: 256.3 after the four character candidates (5 credits). Two pilots fit before the 200
+    floor stops production; the plan refilled on 11-21, so the next refill should be about 12-21.
+  - This session ran on the Mac mini itself (`/Users/atlas/Documents/code/whyinclay`; the live app is in
     `~/daily-shorts`), so `psql -d waitwhy` and the YouTube/Instagram APIs are reachable with the app's
-    keys. The app stores only views, likes and average watch time: engaged views, traffic sources,
-    retention curves and Instagram skip rate were read by hand and are not collected yet.
-  - Instagram's bio still says "60 seconds of clay" (episodes are 30 s); only the owner can edit it.
-  - **Owner said go on the format change (2026-12-08). Not built yet: the session ran out of usage.**
-    The scheduled task `trig_01CEgLKfbqhP4NayT7eajnhN` is **disabled** so no more old-format episodes
-    spend credits (261.3 left). Re-enable it (`update_trigger`, enabled true) only after the new recipe
-    is in `channel/why-in-clay.md`. Still to do, in order: (1) design the recurring clay character and
-    record its reference image; (2) rewrite the recipe, `voice.md` and `check_hook.py` for 2 clips,
-    15-25 s, about 50 credits, no "stay to the end" line, faster narration, character in frame one;
-    (3) new "what happens if" topics in `seeds/topics.json`; (4) lower `video.min_duration_seconds`
-    (20 today, so the Mac would hold a 15 s episode); (5) collect engaged views, traffic sources,
-    retention curve and Instagram `reels_skip_rate` in `fetch_metrics` (they fit in the snapshot's
-    `raw` column, no migration) and show them on the Analytics page; (6) re-enable the task.
+    keys. Never run tests against database `waitwhy`.
   - The YouTube outage was not silent: the app sent "youtube integration disconnected" and "Job publish
     failed permanently" to Telegram about 40 times from 11-11 to 12-07 (notifications table, status
-    sent). The wording never said how many episodes were stuck or for how long; fix that rather than
-    adding a new alert. The Mac has no pytest in `~/daily-shorts/.venv` and no `waitwhy_test` database.
+    sent). The wording never said how many episodes were stuck or for how long.
+  - For the owner: paste the new profile text (`channel/brand/profiles.md`; Instagram's bio still says
+    "60 seconds of clay"), and check Instagram's Account Status page in the app (the account was
+    suspended and restored in October; only the app shows whether it is eligible for recommendations).
 
 - **YouTube broken since about 2026-10-30 (found 2026-12-08):** the public channel still shows only
   episodes 1-4; episodes 5-14 never reached YouTube. The owner's screenshot on 12-08 shows the Google app

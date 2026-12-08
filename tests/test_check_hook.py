@@ -1,4 +1,4 @@
-"""channel/tools/check_hook.py: the hook and retention gate a production run passes before narration."""
+"""channel/tools/check_hook.py: the shape gate a production run passes before narration (Lump format)."""
 import copy
 import importlib.util
 import json
@@ -9,19 +9,24 @@ spec = importlib.util.spec_from_file_location("check_hook", ROOT / "channel" / "
 check_hook = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_hook)
 
-GOOD = {"blocks": [
+GOOD = {"through_line": {"asset": "char_lump"}, "blocks": [
     {"n": 1, "arc_role": "hook",
-     "vo_line": "You're blind in one spot right now. Stay to the end and you'll find yours.",
-     "promise": "Stay to the end and you'll find yours.",
-     "overlays": [{"type": "card", "text": "A hole in your *vision*", "at": "You're blind"}]},
-    {"n": 2, "arc_role": "build", "vo_line": "Where the nerve leaves your eye, there are no light sensors, so that patch sees nothing."},
-    {"n": 3, "arc_role": "turn", "vo_line": "So why don't you see a black hole? Your brain paints over it."},
-    {"n": 4, "arc_role": "payoff",
-     "vo_line": "Cover your left eye, stare at the cross, lean in, and the red dot vanishes. That's your blind spot.",
-     "delivers_promise": "the viewer runs the cross-and-dot test and watches the dot vanish",
-     "comment_question": "Did yours vanish too?",
-     "overlays": [{"type": "card", "text": "Your *blind* spot", "at": "That's your"},
-                  {"type": "card", "text": "Did yours *vanish* too?", "at": "blind spot"}]},
+     "vo_line": "A black hole would turn you into spaghetti. Gravity pulls far harder on your feet than on "
+                "your head, so you stretch.",
+     "assets_used": ["loc_space", "char_lump", "prop_black_hole"],
+     "shots": ["WIDE: Lump already pulled as thin as a noodle, feet first, towards the black hole",
+               "CU: Lump's surprised face", "MEDIUM: his feet racing ahead", "ECU: clay arrows on his legs",
+               "WIDE lateral: the long orange noodle"],
+     "overlays": [{"type": "card", "text": "You'd be *spaghetti*", "at": "A black hole"}]},
+    {"n": 2, "arc_role": "payoff",
+     "vo_line": "The odd part is that at a giant black hole, the pull is so even you'd drift in feeling "
+                "nothing. Lump's fine.",
+     "assets_used": ["loc_space", "char_lump", "prop_giant_hole"],
+     "shots": ["WIDE: a far bigger black hole", "MEDIUM: Lump drifting in, unstretched", "CU: Lump shrugs",
+               "WIDE high angle: Lump crossing the edge",
+               "MEDIUM frontal: Lump pops back to his normal shape and smiles"],
+     "comment_question": "What should Lump try next?",
+     "overlays": [{"type": "card", "text": "What should Lump try *next*?", "at": "Lump's fine"}]},
 ]}
 
 
@@ -29,56 +34,88 @@ def failures(manifest):
     return [msg for ok, msg in check_hook.check(manifest) if not ok]
 
 
-def test_good_hook_passes():
+def test_good_script_passes():
     assert failures(GOOD) == []
 
 
-def test_episode_2_as_shipped_fails_for_the_reasons_it_lost_viewers():
-    ep2 = json.loads((ROOT / "channel/episodes/002-blind-spot/script_manifest.json").read_text())
-    msgs = " | ".join(failures(ep2))
-    assert "promise" in msgs
-    assert "first four words" in msgs
-    assert "scene 4 gives the viewer the demo" in msgs
+def test_every_old_format_episode_fails():
+    for folder in ("002-blind-spot", "004-gold-ring", "013-cat-roar", "014-mirror-flip"):
+        ep = json.loads((ROOT / "channel/episodes" / folder / "script_manifest.json").read_text())
+        msgs = " | ".join(failures(ep))
+        assert "exactly 2" in msgs and "char_lump" in msgs, folder
 
 
-def test_long_first_sentence_fails():
+def test_asking_the_viewer_to_stay_fails():
+    for line in ("A black hole would turn you into spaghetti. Stay to the end and you'll see how it stretches "
+                 "you out, feet first, bit by bit.",
+                 "A black hole would turn you into spaghetti. Wait for it, because your feet go first and then "
+                 "the rest of you follows."):
+        m = copy.deepcopy(GOOD)
+        m["blocks"][0]["vo_line"] = line
+        assert any("keep watching" in f for f in failures(m)), line
+
+
+def test_first_sentence_must_be_short_and_about_the_viewer():
     m = copy.deepcopy(GOOD)
-    m["blocks"][0]["vo_line"] = ("Each eye has a small area where you see nothing at all. "
-                                 + m["blocks"][0]["promise"])
-    assert any("first sentence" in f for f in failures(m))
-
-
-def test_vague_promise_fails():
-    m = copy.deepcopy(GOOD)
-    m["blocks"][0]["vo_line"] = "You're blind in one spot right now. Wait for it, stay to the end."
-    m["blocks"][0]["promise"] = "Wait for it, stay to the end."
-    assert any("never \"wait for it\"" in f for f in failures(m))
-
-
-def test_promise_must_be_spoken():
-    m = copy.deepcopy(GOOD)
-    m["blocks"][0]["promise"] = "Stay to the end and you'll see something nobody tells you."
-    assert any("word for word" in f for f in failures(m))
-
-
-def test_payoff_must_loop_back_and_deliver():
-    m = copy.deepcopy(GOOD)
-    m["blocks"][3]["vo_line"] = "And that is how it works."
-    del m["blocks"][3]["delivers_promise"]
+    m["blocks"][0]["vo_line"] = ("Black holes are regions of space where gravity is extremely strong indeed. "
+                                 "Feet stretch first, then legs, then all.")
     msgs = " | ".join(failures(m))
-    assert "delivers_promise" in msgs and "loops into the start" in msgs
-
-
-def test_six_scene_55_second_scripts_fail_the_30_second_shape():
-    ep4 = json.loads((ROOT / "channel/episodes/004-gold-ring/script_manifest.json").read_text())
-    msgs = " | ".join(failures(ep4))
-    assert "6 scenes" in msgs and "max 75" in msgs and "max 20 a scene" in msgs
-
-
-def test_payoff_must_end_on_the_comment_question_card():
+    assert "first sentence is" in msgs and "must say \"you\"" in msgs
     m = copy.deepcopy(GOOD)
-    m["blocks"][3]["overlays"].pop()
+    m["blocks"][0]["vo_line"] = ("What would a black hole do to you? Gravity pulls far harder on your feet than "
+                                 "on your head, so you stretch.")
+    assert any("not ask a question" in f for f in failures(m))
+
+
+def test_scene_count_and_length():
+    m = copy.deepcopy(GOOD)
+    m["blocks"].insert(1, copy.deepcopy(m["blocks"][0]))
+    assert any("exactly 2" in f for f in failures(m))
+    m = copy.deepcopy(GOOD)
+    m["blocks"][0]["vo_line"] = "A black hole would turn you into spaghetti. You stretch."
+    assert any("scene length" in f for f in failures(m))
+    m = copy.deepcopy(GOOD)
+    m["blocks"][0]["vo_line"] = ("A black hole would turn you into spaghetti. Your feet go first. Then your legs "
+                                 "follow, and then the rest of you goes.")
+    assert any("two sentences" in f for f in failures(m))
+
+
+def test_lump_must_be_in_every_scene_and_in_frame_one():
+    m = copy.deepcopy(GOOD)
+    m["blocks"][1]["assets_used"].remove("char_lump")
+    assert any("char_lump" in f for f in failures(m))
+    m = copy.deepcopy(GOOD)
+    m["through_line"]["asset"] = "prop_black_hole"
+    assert any("through_line.asset" in f for f in failures(m))
+    m = copy.deepcopy(GOOD)
+    m["blocks"][0]["shots"][0] = "WIDE: an empty starfield with a black hole in the middle"
+    assert any("first shot" in f for f in failures(m))
+
+
+def test_sign_off_and_pop_back():
+    m = copy.deepcopy(GOOD)
+    m["blocks"][1]["vo_line"] = ("The odd part is that at a giant black hole, the pull is so even you'd drift in "
+                                 "feeling nothing at all.")
+    assert any("Lump's fine" in f for f in failures(m))
+    m = copy.deepcopy(GOOD)
+    m["blocks"][1]["shots"][-1] = "WIDE: the black hole alone in space"
+    assert any("pop-back" in f for f in failures(m))
+
+
+def test_needs_first_card_and_question_card():
+    m = copy.deepcopy(GOOD)
+    m["blocks"][0]["overlays"][0]["at"] = "into spaghetti"
+    assert any("first four words" in f for f in failures(m))
+    m = copy.deepcopy(GOOD)
+    m["blocks"][1]["overlays"].pop()
     assert any("comment_question" in f for f in failures(m))
     m = copy.deepcopy(GOOD)
-    m["blocks"][3]["comment_question"] = "Like and subscribe."
+    m["blocks"][1]["comment_question"] = "Follow for more."
     assert any("comment_question" in f for f in failures(m))
+
+
+def test_advice_wording_fails():
+    m = copy.deepcopy(GOOD)
+    m["blocks"][1]["vo_line"] = ("The odd part is that you should hold your breath, because at a giant one you'd "
+                                 "feel nothing. Lump's fine.")
+    assert any("never what to do" in f for f in failures(m))

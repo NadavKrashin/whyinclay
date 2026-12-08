@@ -1,5 +1,5 @@
 {
- "generated_by": "seed backlog curated by the AI cofounder on 2026-10-15; scores are heuristics",
+ "generated_by": "seed backlog curated by the AI cofounder on 2026-10-15; scores are heuristics; 24 Lump-format topics added 2026-12-08 (entries with \"format\": \"lump\"); entries without a format are the retired explainer list",
  "topics": [
   {
    "slug": "why-traffic-jams-appear-out-of-nowhere",
@@ -1598,6 +1598,733 @@
    "reasoning": "Editorial heuristic score 82.8, judged by hand, not a virality prediction. Added from the 2026-11-30 trend scan: the idea beat its source channel's median by 2x or more; our angle is different, built for clay and for 30 seconds.",
    "added_on": "2026-11-30",
    "inspired_by": "Steve Mould, 'This Stone is Flexible?' https://www.youtube.com/shorts/XCh5XhfEg0U (about 2.2x its channel's median, scan 2026-11-30)"
+  },
+  {
+   "slug": "what-happens-if-you-fall-into-a-black-hole",
+   "title": "What Happens If You Fall Into a Black Hole?",
+   "format": "lump",
+   "category": "space_astronomy",
+   "angle": "Near a small black hole gravity pulls far harder on your feet than on your head, so you are stretched out long and thin (physicists call it spaghettification)",
+   "twist": "At a giant black hole the pull is so even across your body that you would cross the edge without being stretched",
+   "first_frame": "Lump already pulled as thin as a noodle, feet first, towards a black hole",
+   "summary": "What Happens If You Fall Into a Black Hole? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "black hole",
+    "spaghettification",
+    "gravity",
+    "tidal force",
+    "space"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 96,
+    "visual_potential": 96,
+    "audience_curiosity": 94,
+    "scientific_clarity": 84,
+    "evergreen": 95,
+    "originality": 62,
+    "feasibility": 86
+   },
+   "reasoning": "Editorial heuristic score 89.9, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-step-in-quicksand",
+   "title": "What Happens If You Step in Quicksand?",
+   "format": "lump",
+   "category": "science_physics",
+   "angle": "Quicksand is sand so full of water that it turns runny when you move; your body is lighter than it, so you sink only part of the way",
+   "twist": "You float at about waist height and cannot go under, but pulling one foot straight out takes a huge force",
+   "first_frame": "Lump stuck waist-deep in wobbling quicksand, looking down at it",
+   "summary": "What Happens If You Step in Quicksand? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "quicksand",
+    "density",
+    "float",
+    "sand",
+    "buoyancy"
+   ],
+   "risk_flags": [
+    "safety"
+   ],
+   "scores": {
+    "hook_strength": 90,
+    "visual_potential": 93,
+    "audience_curiosity": 90,
+    "scientific_clarity": 88,
+    "evergreen": 92,
+    "originality": 74,
+    "feasibility": 90
+   },
+   "reasoning": "Editorial heuristic score 88.9, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-go-to-space-without-a-suit",
+   "title": "What Happens If You Go to Space Without a Suit?",
+   "format": "lump",
+   "category": "space_astronomy",
+   "angle": "With no air pressure the water in your skin and tissues starts turning to gas and you swell up; you stay awake for only about fifteen seconds",
+   "twist": "You do not explode and you do not freeze solid at once, as films show",
+   "first_frame": "Lump floating outside a clay spaceship with no suit, puffed up like a balloon",
+   "summary": "What Happens If You Go to Space Without a Suit? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "space",
+    "vacuum",
+    "spacesuit",
+    "pressure",
+    "astronaut"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 94,
+    "visual_potential": 88,
+    "audience_curiosity": 93,
+    "scientific_clarity": 80,
+    "evergreen": 94,
+    "originality": 60,
+    "feasibility": 80
+   },
+   "reasoning": "Editorial heuristic score 86.5, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-fall-through-the-earth",
+   "title": "What Happens If You Fall Through the Earth?",
+   "format": "lump",
+   "category": "science_physics",
+   "angle": "In a tunnel straight through the planet you would speed up until the middle, then slow down the whole way up the other side",
+   "twist": "The trip takes roughly forty minutes, and with nothing to grab at the far end you would fall all the way back",
+   "first_frame": "Lump dropping feet first into a hole that runs through a cutaway clay Earth",
+   "summary": "What Happens If You Fall Through the Earth? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "earth",
+    "tunnel",
+    "gravity",
+    "fall",
+    "core"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 90,
+    "visual_potential": 90,
+    "audience_curiosity": 91,
+    "scientific_clarity": 84,
+    "evergreen": 95,
+    "originality": 66,
+    "feasibility": 84
+   },
+   "reasoning": "Editorial heuristic score 87.0, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-the-earth-stops-spinning",
+   "title": "What Happens If the Earth Stops Spinning?",
+   "format": "lump",
+   "category": "space_astronomy",
+   "angle": "The ground at the equator moves at well over a thousand kilometres an hour; stop the planet and everything not bolted down keeps going east",
+   "twist": "Stand at a pole and you would barely feel it",
+   "first_frame": "Lump flung sideways off his feet as trees and houses fly past him",
+   "summary": "What Happens If the Earth Stops Spinning? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "earth",
+    "spin",
+    "rotation",
+    "equator",
+    "speed"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 92,
+    "visual_potential": 90,
+    "audience_curiosity": 92,
+    "scientific_clarity": 82,
+    "evergreen": 94,
+    "originality": 64,
+    "feasibility": 78
+   },
+   "reasoning": "Editorial heuristic score 86.8, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-fall-into-lava",
+   "title": "What Happens If You Fall Into Lava?",
+   "format": "lump",
+   "category": "science_physics",
+   "angle": "Lava is molten rock, roughly three times as dense as water, so a body is far too light to sink into it",
+   "twist": "You would stay on the surface instead of going under the way films show",
+   "first_frame": "Lump sitting on top of glowing clay lava, not sinking, his feet starting to glow",
+   "summary": "What Happens If You Fall Into Lava? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "lava",
+    "volcano",
+    "density",
+    "float",
+    "rock"
+   ],
+   "risk_flags": [
+    "safety"
+   ],
+   "scores": {
+    "hook_strength": 93,
+    "visual_potential": 90,
+    "audience_curiosity": 92,
+    "scientific_clarity": 82,
+    "evergreen": 93,
+    "originality": 68,
+    "feasibility": 66
+   },
+   "reasoning": "Editorial heuristic score 86.7, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-jump-in-a-falling-lift",
+   "title": "What Happens If You Jump in a Falling Lift?",
+   "format": "lump",
+   "category": "science_physics",
+   "angle": "A falling lift moves far faster than anyone can jump, so jumping at the last moment takes off only a sliver of the speed",
+   "twist": "You could not time the jump anyway, because you are falling with the floor and cannot push off it properly",
+   "first_frame": "Lump in mid-air inside a clay lift that is dropping down its shaft",
+   "summary": "What Happens If You Jump in a Falling Lift? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "elevator",
+    "lift",
+    "fall",
+    "jump",
+    "speed"
+   ],
+   "risk_flags": [
+    "safety"
+   ],
+   "scores": {
+    "hook_strength": 90,
+    "visual_potential": 88,
+    "audience_curiosity": 91,
+    "scientific_clarity": 86,
+    "evergreen": 93,
+    "originality": 70,
+    "feasibility": 82
+   },
+   "reasoning": "Editorial heuristic score 87.0, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-a-whale-swallows-you",
+   "title": "What Happens If a Whale Swallows You?",
+   "format": "lump",
+   "category": "everyday_mysteries",
+   "angle": "A blue whale's mouth could hold a crowd, but its throat is only about as wide as a small ball, because it eats tiny krill",
+   "twist": "The biggest animal that ever lived could not get you down, and would spit you back out",
+   "first_frame": "Lump standing in the open mouth of an enormous clay blue whale",
+   "summary": "What Happens If a Whale Swallows You? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "whale",
+    "blue whale",
+    "throat",
+    "krill",
+    "ocean"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 92,
+    "visual_potential": 92,
+    "audience_curiosity": 92,
+    "scientific_clarity": 82,
+    "evergreen": 93,
+    "originality": 72,
+    "feasibility": 82
+   },
+   "reasoning": "Editorial heuristic score 88.1, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-walk-on-venus",
+   "title": "What Happens If You Walk on Venus?",
+   "format": "lump",
+   "category": "space_astronomy",
+   "angle": "Venus's air presses down about ninety times harder than Earth's, like being roughly nine hundred metres under the sea",
+   "twist": "It is also hot enough to melt lead, hotter than Mercury although Mercury is closer to the Sun",
+   "first_frame": "Lump squashed short and wide under thick yellow clouds, glowing with heat",
+   "summary": "What Happens If You Walk on Venus? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "venus",
+    "pressure",
+    "heat",
+    "planet",
+    "atmosphere"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 88,
+    "visual_potential": 88,
+    "audience_curiosity": 88,
+    "scientific_clarity": 84,
+    "evergreen": 93,
+    "originality": 74,
+    "feasibility": 78
+   },
+   "reasoning": "Editorial heuristic score 86.0, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-stand-on-jupiter",
+   "title": "What Happens If You Stand on Jupiter?",
+   "format": "lump",
+   "category": "space_astronomy",
+   "angle": "Jupiter is a ball of gas with no ground: you would sink through the clouds while the pressure and heat keep rising",
+   "twist": "There is nowhere to stand at all, however far down you go",
+   "first_frame": "Lump falling through striped orange and cream clouds with nothing under his feet",
+   "summary": "What Happens If You Stand on Jupiter? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "jupiter",
+    "gas giant",
+    "planet",
+    "pressure",
+    "clouds"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 88,
+    "visual_potential": 88,
+    "audience_curiosity": 88,
+    "scientific_clarity": 84,
+    "evergreen": 93,
+    "originality": 72,
+    "feasibility": 80
+   },
+   "reasoning": "Editorial heuristic score 85.9, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-to-you-at-the-bottom-of-the-ocean",
+   "title": "What Happens to You at the Bottom of the Ocean?",
+   "format": "lump",
+   "category": "science_physics",
+   "angle": "At the deepest point the water presses about a thousand times harder than air at the surface",
+   "twist": "You would not be crushed flat: the water in your body barely squashes, so it is the air spaces, like your lungs, that collapse",
+   "first_frame": "Lump on the dark sea floor in a deep trench, his middle squeezed in like a pinched tube",
+   "summary": "What Happens to You at the Bottom of the Ocean? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "ocean",
+    "pressure",
+    "mariana trench",
+    "deep sea",
+    "water"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 88,
+    "visual_potential": 90,
+    "audience_curiosity": 88,
+    "scientific_clarity": 82,
+    "evergreen": 93,
+    "originality": 72,
+    "feasibility": 80
+   },
+   "reasoning": "Editorial heuristic score 86.0, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-lightning-hits-you",
+   "title": "What Happens When Lightning Hits You?",
+   "format": "lump",
+   "category": "science_physics",
+   "angle": "Much of a lightning strike's current tends to run over the outside of the body instead of through it",
+   "twist": "Most people who are struck survive, and some are left with fern-shaped marks on the skin that fade",
+   "first_frame": "Lump lit up white with a zigzag of lightning running over his surface",
+   "summary": "What Happens When Lightning Hits You? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "lightning",
+    "electricity",
+    "storm",
+    "strike",
+    "current"
+   ],
+   "risk_flags": [
+    "safety",
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 93,
+    "visual_potential": 88,
+    "audience_curiosity": 92,
+    "scientific_clarity": 78,
+    "evergreen": 93,
+    "originality": 66,
+    "feasibility": 72
+   },
+   "reasoning": "Editorial heuristic score 85.8, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-to-your-body-after-six-months-in-space",
+   "title": "What Happens to Your Body After Six Months in Space?",
+   "format": "lump",
+   "category": "space_astronomy",
+   "angle": "With no weight pressing down, the spine relaxes and lengthens, and astronauts can grow a few centimetres taller",
+   "twist": "Back on Earth they shrink to their old height within months",
+   "first_frame": "Lump floating in a clay space station, stretched taller than the doorway behind him",
+   "summary": "What Happens to Your Body After Six Months in Space? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "astronaut",
+    "space station",
+    "spine",
+    "height",
+    "gravity"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 84,
+    "visual_potential": 88,
+    "audience_curiosity": 86,
+    "scientific_clarity": 86,
+    "evergreen": 92,
+    "originality": 76,
+    "feasibility": 84
+   },
+   "reasoning": "Editorial heuristic score 85.4, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-a-coin-falls-on-you-from-a-skyscraper",
+   "title": "What Happens If a Coin Falls on You From a Skyscraper?",
+   "format": "lump",
+   "category": "science_physics",
+   "angle": "A falling coin is light and flat, so it tumbles and the air stops it speeding up after the first few floors",
+   "twist": "It would sting, not go through you: it never gets going fast enough to do real harm",
+   "first_frame": "A clay coin bouncing off the top of Lump's head beside a very tall clay tower",
+   "summary": "What Happens If a Coin Falls on You From a Skyscraper? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "coin",
+    "penny",
+    "skyscraper",
+    "terminal velocity",
+    "air resistance"
+   ],
+   "risk_flags": [
+    "safety"
+   ],
+   "scores": {
+    "hook_strength": 86,
+    "visual_potential": 84,
+    "audience_curiosity": 90,
+    "scientific_clarity": 86,
+    "evergreen": 93,
+    "originality": 72,
+    "feasibility": 84
+   },
+   "reasoning": "Editorial heuristic score 85.4, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-jump-on-the-moon",
+   "title": "What Happens If You Jump on the Moon?",
+   "format": "lump",
+   "category": "space_astronomy",
+   "angle": "The Moon pulls about one sixth as hard as Earth, so the same push sends you roughly six times as high",
+   "twist": "You also come down six times as slowly, so the landing feels as gentle as the take-off",
+   "first_frame": "Lump high above the grey clay Moon in the middle of an enormous slow jump",
+   "summary": "What Happens If You Jump on the Moon? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "moon",
+    "gravity",
+    "jump",
+    "astronaut",
+    "weight"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 82,
+    "visual_potential": 90,
+    "audience_curiosity": 84,
+    "scientific_clarity": 90,
+    "evergreen": 93,
+    "originality": 66,
+    "feasibility": 88
+   },
+   "reasoning": "Editorial heuristic score 84.9, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-swallow-gum",
+   "title": "What Happens If You Swallow Gum?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "Your stomach cannot break down the gum base, so the gum stays in one piece",
+   "twist": "It does not sit inside you for seven years: it is pushed along and leaves within days like anything else",
+   "first_frame": "A cutaway Lump with a pink blob of gum sliding down inside him",
+   "summary": "What Happens If You Swallow Gum? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "gum",
+    "chewing gum",
+    "stomach",
+    "digestion",
+    "myth"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 86,
+    "visual_potential": 82,
+    "audience_curiosity": 90,
+    "scientific_clarity": 86,
+    "evergreen": 93,
+    "originality": 66,
+    "feasibility": 80
+   },
+   "reasoning": "Editorial heuristic score 84.2, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-you-get-brain-freeze",
+   "title": "What Happens When You Get Brain Freeze?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "Something very cold on the roof of your mouth makes the blood vessels there change size quickly, and a nerve reports it as pain",
+   "twist": "The pain shows up in your forehead although nothing cold ever touched it",
+   "first_frame": "Lump with a big clay ice lolly, the top of his head turned icy blue",
+   "summary": "What Happens When You Get Brain Freeze? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "brain freeze",
+    "ice cream",
+    "nerve",
+    "headache",
+    "cold"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 84,
+    "visual_potential": 84,
+    "audience_curiosity": 88,
+    "scientific_clarity": 82,
+    "evergreen": 93,
+    "originality": 70,
+    "feasibility": 84
+   },
+   "reasoning": "Editorial heuristic score 83.8, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-you-get-goosebumps",
+   "title": "What Happens When You Get Goosebumps?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "A tiny muscle at the root of each hair tightens and pulls the hair upright, which makes a bump in the skin",
+   "twist": "It is a leftover from furrier ancestors, whose raised fur kept them warmer and made them look bigger",
+   "first_frame": "Lump shivering, his whole body covered in little clay bumps",
+   "summary": "What Happens When You Get Goosebumps? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "goosebumps",
+    "hair",
+    "skin",
+    "cold",
+    "evolution"
+   ],
+   "risk_flags": [],
+   "scores": {
+    "hook_strength": 80,
+    "visual_potential": 86,
+    "audience_curiosity": 84,
+    "scientific_clarity": 88,
+    "evergreen": 93,
+    "originality": 70,
+    "feasibility": 86
+   },
+   "reasoning": "Editorial heuristic score 83.6, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-you-hiccup",
+   "title": "What Happens When You Hiccup?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "The sheet of muscle under your lungs suddenly jerks and pulls air in",
+   "twist": "The 'hic' is your throat snapping shut on that air a split second later",
+   "first_frame": "Lump jolting upwards mid-hiccup with a startled look",
+   "summary": "What Happens When You Hiccup? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "hiccup",
+    "diaphragm",
+    "breathing",
+    "throat",
+    "body"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 80,
+    "visual_potential": 82,
+    "audience_curiosity": 86,
+    "scientific_clarity": 86,
+    "evergreen": 93,
+    "originality": 68,
+    "feasibility": 84
+   },
+   "reasoning": "Editorial heuristic score 82.5, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-your-foot-falls-asleep",
+   "title": "What Happens When Your Foot Falls Asleep?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "Sitting on a leg squeezes its nerves and the small blood vessels that feed them, so the signals stop getting through",
+   "twist": "The pins and needles come when the nerves wake up and fire all at once",
+   "first_frame": "Lump sitting cross-legged with one foot gone floppy and grey",
+   "summary": "What Happens When Your Foot Falls Asleep? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "pins and needles",
+    "nerve",
+    "foot",
+    "numb",
+    "body"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 80,
+    "visual_potential": 82,
+    "audience_curiosity": 86,
+    "scientific_clarity": 84,
+    "evergreen": 93,
+    "originality": 70,
+    "feasibility": 82
+   },
+   "reasoning": "Editorial heuristic score 82.3, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-a-mosquito-bites-you",
+   "title": "What Happens When a Mosquito Bites You?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "The mosquito first injects saliva that keeps your blood flowing while it drinks",
+   "twist": "The itchy bump is your own body reacting to that saliva, not the hole it made",
+   "first_frame": "A huge clay mosquito standing on Lump's head with its needle in",
+   "summary": "What Happens When a Mosquito Bites You? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "mosquito",
+    "bite",
+    "itch",
+    "saliva",
+    "blood"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 84,
+    "visual_potential": 86,
+    "audience_curiosity": 86,
+    "scientific_clarity": 84,
+    "evergreen": 93,
+    "originality": 66,
+    "feasibility": 78
+   },
+   "reasoning": "Editorial heuristic score 83.5, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-you-crack-your-knuckles",
+   "title": "What Happens When You Crack Your Knuckles?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "Pulling a joint apart makes a gas-filled gap open suddenly in the fluid inside it, and that makes the pop",
+   "twist": "You cannot crack the same knuckle again straight away: it needs about twenty minutes to reset",
+   "first_frame": "A cutaway of Lump's mitten hand with a bubble popping open inside the joint",
+   "summary": "What Happens When You Crack Your Knuckles? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "knuckles",
+    "joint",
+    "crack",
+    "bubble",
+    "hand"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 80,
+    "visual_potential": 80,
+    "audience_curiosity": 86,
+    "scientific_clarity": 82,
+    "evergreen": 93,
+    "originality": 68,
+    "feasibility": 78
+   },
+   "reasoning": "Editorial heuristic score 81.2, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-when-you-hit-your-funny-bone",
+   "title": "What Happens When You Hit Your Funny Bone?",
+   "format": "lump",
+   "category": "human_body",
+   "angle": "The funny bone is not a bone: it is a nerve that runs past the elbow with almost nothing covering it",
+   "twist": "Knock it and the tingle shoots to your little finger, because that is where the nerve ends",
+   "first_frame": "Lump clutching his elbow with a zigzag shooting down his arm to his hand",
+   "summary": "What Happens When You Hit Your Funny Bone? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "funny bone",
+    "elbow",
+    "nerve",
+    "tingle",
+    "arm"
+   ],
+   "risk_flags": [
+    "medical"
+   ],
+   "scores": {
+    "hook_strength": 80,
+    "visual_potential": 80,
+    "audience_curiosity": 84,
+    "scientific_clarity": 86,
+    "evergreen": 93,
+    "originality": 70,
+    "feasibility": 80
+   },
+   "reasoning": "Editorial heuristic score 81.8, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
+  },
+  {
+   "slug": "what-happens-if-you-touch-an-electric-eel",
+   "title": "What Happens If You Touch an Electric Eel?",
+   "format": "lump",
+   "category": "everyday_mysteries",
+   "angle": "An electric eel's body is packed with thousands of cells that fire together like stacked batteries",
+   "twist": "The strongest ones measured reach several hundred volts, more than a wall socket",
+   "first_frame": "Lump underwater beside a long clay eel, lit up with zigzags",
+   "summary": "What Happens If You Touch an Electric Eel? Shown on Lump, in about 20 seconds.",
+   "keywords": [
+    "electric eel",
+    "voltage",
+    "shock",
+    "fish",
+    "electricity"
+   ],
+   "risk_flags": [
+    "safety"
+   ],
+   "scores": {
+    "hook_strength": 88,
+    "visual_potential": 86,
+    "audience_curiosity": 88,
+    "scientific_clarity": 80,
+    "evergreen": 93,
+    "originality": 72,
+    "feasibility": 74
+   },
+   "reasoning": "Editorial heuristic score 84.6, judged by hand, not a virality prediction. Written 2026-12-08 for the Lump format from general knowledge: the run must confirm the angle, the twist and every number against at least two reputable sources before scripting, and reword or drop anything it cannot confirm.",
+   "added_on": "2026-12-08"
   }
  ]
 }
