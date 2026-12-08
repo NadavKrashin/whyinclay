@@ -9,6 +9,8 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
   is still in **Testing** ("Publish app" greyed out: the Branding page's App domain links are empty), so
   every sign-in lapses after 7 days. Fix: fill Branding (home page, privacy policy, terms, authorised
   domains), Publish app, rerun `scripts/youtube_auth.py`, check with `scripts/check_youtube.py`.
+  **Done 2026-12-08: the owner's screenshot shows "In production"** (project iconic-aloe-511810-a3).
+  Still needed: one `youtube_auth.py` sign-in made after that, then `check_youtube.py`.
   `publishing.service.requeue_after_reconnect` (runs with every import) then re-sends posts that failed
   with an auth error, at most one a day per platform, once the sign-in works.
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
