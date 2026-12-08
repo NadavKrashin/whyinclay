@@ -64,6 +64,13 @@ def alert(
     return n
 
 
+def open_alert(session: Session, dedupe_key: str) -> Notification | None:
+    """The newest alert with this key that nobody has acknowledged yet (whatever its age), or None."""
+    return session.execute(select(Notification).where(Notification.dedupe_key == dedupe_key,
+                                                      Notification.acknowledged_at.is_(None))
+                           .order_by(Notification.created_at.desc())).scalars().first()
+
+
 def dispatch(session: Session, n: Notification, cfg: dict | None = None) -> None:
     cfg = cfg or get_config(session)
     channels = cfg.get("notifications", {}).get("channels", ["log"])

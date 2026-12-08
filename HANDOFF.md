@@ -47,6 +47,34 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
   - The YouTube outage was not silent: the app sent "youtube integration disconnected" and "Job publish
     failed permanently" to Telegram about 40 times from 11-11 to 12-07 (notifications table, status
     sent). The wording never said how many episodes were stuck or for how long.
+  - **Production is back on, four days a week.** The task `trig_01CEgLKfbqhP4NayT7eajnhN` was disabled
+    while the recipe was rewritten and re-enabled on 2026-12-08 19:54 UTC with the schedule
+    `CRON_TZ=Asia/Jerusalem 58 8 * * 0,1,3,5` (Sun, Mon, Wed, Fri 08:58 Israel; was Mon/Wed/Fri) so ten
+    pilots take about three weeks. Pilot 1 is the run of Wed 2026-12-09. Its prompt could not be
+    changed (a task's prompt is editable only from the conversation it posts into), hence the notice
+    above.
+  - **The app now measures what the pilots are judged on (2026-12-08, on `main`).** Each analytics
+    reading stores, in the snapshot's `raw` JSON: YouTube `engaged_views`, `analytics_views`,
+    `stayed_pct` (engaged / views), `traffic_sources`, `feed_views` (Shorts feed),
+    `relative_retention_mid` and a 20-point `retention_curve` (also in its own column); Instagram
+    `skip_rate`, `stayed_pct` (100 - skip), `total_interactions`, `total_watch_time_s`. Every extra
+    request fails soft: a missing value is left out, never stored as 0. The Analytics page has a
+    "Did people stay?" table at the top that marks each post against `pilot_targets`. Read the pilots'
+    numbers there, or in `analytics_snapshots.raw`.
+  - **Disconnect alerts now say what it costs and how to fix it.** One alert per outage, titled like
+    "YouTube is disconnected: 3 videos waiting, nothing posted for 12 days", with the fix steps in the
+    body (`AUTH_FIX` in `waitwhy/publishing/service.py`; the restart command in it is the one
+    `scripts/telegram_setup.py` uses and was not run from this session). The per-video "Job publish
+    failed" and the stats alert no longer push a second and third message for the same outage. An
+    expired Instagram token (HTTP 400, code 190) now counts as a disconnect too.
+  - Tests: `TEST_DATABASE_URL=postgresql+psycopg://atlas@127.0.0.1:5432/waitwhy_test SKIP_SLOW=1
+    python -m pytest -o addopts="" -q` from a venv outside `~/daily-shorts` (database `waitwhy_test`
+    exists on the Mac). 138 pass; 8 fail the same way before and after this work and are not about it:
+    seven `test_media.py::test_every_template_renders_a_frame` cases (a BytesIO/path TypeError) and
+    `test_migrations.py` (wants a `postgres` role).
+  - Known and left alone: a publish failure that is not a sign-in problem still pushes two alerts
+    (`service.py` and `queue.py`); a new YouTube video shows 0 instead of a dash for shares and
+    followers for a day or two (YouTube Analytics returns an all-zero row).
   - For the owner: paste the new profile text (`channel/brand/profiles.md`; Instagram's bio still says
     "60 seconds of clay"), and check Instagram's Account Status page in the app (the account was
     suspended and restored in October; only the app shows whether it is eligible for recommendations).
@@ -279,7 +307,8 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     and a reversing car at 0:37.
   - v5 adds 14 on-screen text and diagram overlays (owner request: "more text and explanatory animations").
 - **Production is automatic.** The scheduled task `trig_01CEgLKfbqhP4NayT7eajnhN` ("Why in Clay
-  episode") runs Mon/Wed/Fri at 08:58 Asia/Jerusalem; first run Mon 2026-10-19.
+  episode") runs Sun/Mon/Wed/Fri at 08:58 Asia/Jerusalem since 2026-12-08 (Mon/Wed/Fri before);
+  first run Mon 2026-10-19.
   - It fires into the production session `session_01DtafAJxfTY1uP7XuuBwz3G` ("Why in Clay: episode
     production", tag `why-in-clay:production`, Auto mode, checkout `/home/user/whyinclay` on `main`).
     Created 2026-10-16 18:40 UTC. Checked then: Higgsfield `balance` and a sandbox command both ran

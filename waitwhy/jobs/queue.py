@@ -217,7 +217,21 @@ def fail(session: Session, job: WorkflowJob, exc: BaseException) -> str:
         severity = "high" if job.error_class in ("auth", "policy") else "low"
         if job.type in ("publish", "edit", "generate_assets") and job.error_class not in ("auth", "policy"):
             severity = "high"
-        alert(session, severity, f"job.{job.type}", f"Job {job.type} failed permanently", err,
+        title, body, push = f"Job {job.type} failed permanently", err, True
+        platform = _publish_platform(session, job) if job.type == "publish" and job.error_class == "auth" else None
+        if platform:
+            from waitwhy.datasources import platform_name
+            from waitwhy.publishing.service import auth_fix, outage_reported
+            name = platform_name(platform)
+            title = f"A video could not be posted: {name} is disconnected"
+            if outage_reported(session, platform):
+                # publishing.service already sent the one "<platform> is disconnected" alert with the
+                # count and the fix. A second push per video is why those got ignored: record it quietly.
+                severity, push = "low", False
+                body = f"See the alert \"{name} is disconnected\" for how to fix it.\n\n{err}"
+            else:
+                body = f"{auth_fix(platform)}\n\n{err}"
+        alert(session, severity, f"job.{job.type}", title, body, push=push,
               dedupe_key=f"job-dead:{job.type}:{job.error_class}:{job.video_id}", video_id=job.video_id)
         if job.video_id and job.type not in ("publish", "schedule_publications"):
             _fail_video(session, job, err)
@@ -227,6 +241,16 @@ def fail(session: Session, job: WorkflowJob, exc: BaseException) -> str:
         log.warning("job %s (%s) -> %s: %s", job.id, job.type, job.status, err)
     session.commit()
     return job.status
+
+
+def _publish_platform(session: Session, job: WorkflowJob) -> str | None:
+    """Which platform a publish job was for (None when the job has no publication attached)."""
+    from waitwhy.models import PublicationJob
+    try:
+        pj = session.get(PublicationJob, uuid.UUID(str((job.payload or {}).get("publication_job_id"))))
+    except ValueError:
+        return None
+    return pj.platform if pj else None
 
 
 def _fail_video(session: Session, job: WorkflowJob, err: str) -> None:

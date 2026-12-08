@@ -85,8 +85,19 @@ def _raise_for(r: httpx.Response, who: str) -> None:
         raise AuthError(f"{who} auth/permission error {r.status_code}: {body}")
     if r.status_code == 429 or r.status_code >= 500:
         raise TransientError(f"{who} {r.status_code}: {r.text[:200]}")
+    if r.status_code == 400 and _meta_token_error(r):
+        # Meta answers an expired or revoked token with HTTP 400 and error code 190, not 401.
+        raise AuthError(f"{who} access token expired or invalid: {r.text[:300]}")
     if r.status_code >= 400:
         raise PermanentError(f"{who} {r.status_code}: {r.text[:400]}")
+
+
+def _meta_token_error(r: httpx.Response) -> bool:
+    """True for Meta's "this access token no longer works" answer (error code 190)."""
+    try:
+        return (r.json().get("error") or {}).get("code") == 190
+    except (ValueError, AttributeError):
+        return False
 
 
 # ------------------------------------------------------------------------------------------ YouTube
@@ -151,6 +162,25 @@ class YouTubeAdapter:
                               detail="Uploaded as PRIVATE (unverified API project or scheduling). "
                                      "Make it public in YouTube Studio or complete the API audit.", raw=s)
 
+    ANALYTICS_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
+    BASE_METRICS = "views,shares,subscribersGained,averageViewDuration,averageViewPercentage"
+
+    def _report(self, token: str, external_id: str, **params) -> list[dict] | None:
+        """One YouTube Analytics reports.query for this video: rows as dicts keyed by column name.
+        None when the request did not work (non-200, network error, unreadable body), so the caller can
+        leave that part out; an empty list means YouTube answered with no rows (too few views yet)."""
+        try:
+            r = httpx.get(self.ANALYTICS_URL, params={
+                "ids": "channel==MINE", "startDate": "2020-01-01", "endDate": time.strftime("%Y-%m-%d"),
+                "filters": f"video=={external_id}", **params}, headers={"Authorization": f"Bearer {token}"}, timeout=30)
+            if r.status_code != 200:
+                return None
+            body = r.json()
+            cols = [c["name"] for c in body.get("columnHeaders", [])]
+            return [dict(zip(cols, row)) for row in body.get("rows") or []]
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            return None
+
     def fetch_metrics(self, external_id: str) -> dict:
         token = self._token()
         r = httpx.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "statistics", "id": external_id},
@@ -160,23 +190,58 @@ class YouTubeAdapter:
         stats = items[0]["statistics"] if items else {}
         out = {"views": _int(stats.get("viewCount")), "likes": _int(stats.get("likeCount")),
                "comments": _int(stats.get("commentCount"))}
-        # Retention / watch time / subscribers come from the YouTube Analytics API (yt-analytics.readonly scope).
-        try:
-            a = httpx.get("https://youtubeanalytics.googleapis.com/v2/reports", params={
-                "ids": "channel==MINE", "startDate": "2020-01-01", "endDate": time.strftime("%Y-%m-%d"),
-                "metrics": "views,shares,subscribersGained,averageViewDuration,averageViewPercentage",
-                "filters": f"video=={external_id}"}, headers={"Authorization": f"Bearer {token}"}, timeout=30)
-            if a.status_code == 200 and a.json().get("rows"):
-                row = a.json()["rows"][0]
-                out.update({"shares": _int(row[1]), "followers_gained": _int(row[2]),
-                            "avg_view_duration_s": float(row[3]), "avg_pct_viewed": float(row[4])})
-        except httpx.HTTPError:
-            pass
+        # Everything below comes from the YouTube Analytics API (yt-analytics.readonly scope) and is
+        # optional: a part that fails or has no rows is left out, never stored as zero.
+        rows = self._report(token, external_id, metrics=self.BASE_METRICS + ",engagedViews")
+        if rows is None:   # engagedViews refused: fall back to the request that has always worked
+            rows = self._report(token, external_id, metrics=self.BASE_METRICS)
+        if rows:
+            row = rows[0]
+            out.update({"shares": _int(row.get("shares")), "followers_gained": _int(row.get("subscribersGained")),
+                        "avg_view_duration_s": _float(row.get("averageViewDuration")),
+                        "avg_pct_viewed": _float(row.get("averageViewPercentage"))})
+            if row.get("engagedViews") is not None:
+                # Since 2025 "views" counts every play start; engagedViews is who kept watching. Both
+                # come from this one row (Analytics lags the live view count by a day or two).
+                starts, engaged = _int(row.get("views")), _int(row["engagedViews"])
+                out.update({"analytics_views": starts, "engaged_views": engaged,
+                            "stayed_pct": round(100 * engaged / starts, 1) if starts else None})
+        traffic = self._report(token, external_id, metrics="views", dimensions="insightTrafficSourceType",
+                               sort="-views")
+        if traffic:
+            out["traffic_sources"] = {t["insightTrafficSourceType"]: _int(t.get("views")) for t in traffic
+                                      if t.get("insightTrafficSourceType")}
+            out["feed_views"] = out["traffic_sources"].get("SHORTS")   # the Shorts feed
+        curve = self._report(token, external_id, metrics="audienceWatchRatio,relativeRetentionPerformance",
+                             dimensions="elapsedVideoTimeRatio")
+        if curve:   # zero rows for videos with very few views
+            out.update(_retention(curve))
         return out
+
+
+def _retention(rows: list[dict]) -> dict:
+    """Compact retention curve: about 20 [position, watch_ratio, relative] points from YouTube's 100,
+    plus the mean of ``relative`` over the middle half (0.5 = average for similar videos)."""
+    pts = sorted(((r["elapsedVideoTimeRatio"], r.get("audienceWatchRatio"), r.get("relativeRetentionPerformance"))
+                  for r in rows if r.get("elapsedVideoTimeRatio") is not None), key=lambda t: t[0])
+    if not pts:
+        return {}
+    step = max(1, round(len(pts) / 20))
+    mid = [rel for pos, _, rel in pts if 0.25 <= pos <= 0.75 and rel is not None]
+    return {"retention_curve": [[_r3(a), _r3(b), _r3(c)] for a, b, c in pts[::step]],
+            "relative_retention_mid": round(sum(mid) / len(mid), 3) if mid else None}
+
+
+def _r3(v):
+    return round(v, 3) if v is not None else None
 
 
 def _int(v):
     return int(v) if v not in (None, "") else None
+
+
+def _float(v):
+    return float(v) if v not in (None, "") else None
 
 
 # ------------------------------------------------------------------------------------------ Instagram
@@ -217,16 +282,43 @@ class InstagramAdapter:
         url = info.json().get("permalink") if info.status_code == 200 else None
         return PublishOutcome("published", media_id, url, "public", True, raw={"container": container})
 
+    BASE_METRICS = "views,reach,likes,comments,shares,saved,ig_reels_avg_watch_time"
+    EXTRA_METRICS = "total_interactions,ig_reels_video_view_total_time"
+
+    def _insights(self, external_id: str, metric: str) -> httpx.Response:
+        return httpx.get(f"{self.base}/{external_id}/insights", params={"metric": metric, "access_token": self.token},
+                         timeout=30)
+
     def fetch_metrics(self, external_id: str) -> dict:
-        r = httpx.get(f"{self.base}/{external_id}/insights", params={
-            "metric": "views,reach,likes,comments,shares,saved,ig_reels_avg_watch_time", "access_token": self.token},
-            timeout=30)
+        # One unsupported metric makes Instagram refuse the whole request, so if the longer list is
+        # refused, ask again for the metrics that have always worked.
+        r = self._insights(external_id, f"{self.BASE_METRICS},{self.EXTRA_METRICS}")
+        if r.status_code == 400:
+            r = self._insights(external_id, self.BASE_METRICS)
         _raise_for(r, "instagram-insights")
-        vals = {d["name"]: (d.get("values") or [{}])[0].get("value") for d in r.json().get("data", [])}
-        awt = vals.get("ig_reels_avg_watch_time")
-        return {"views": vals.get("views"), "reach": vals.get("reach"), "likes": vals.get("likes"),
-                "comments": vals.get("comments"), "shares": vals.get("shares"), "saves": vals.get("saved"),
-                "avg_view_duration_s": awt / 1000.0 if awt is not None else None}
+        vals = _insight_values(r)
+        awt, total = vals.get("ig_reels_avg_watch_time"), vals.get("ig_reels_video_view_total_time")
+        out = {"views": vals.get("views"), "reach": vals.get("reach"), "likes": vals.get("likes"),
+               "comments": vals.get("comments"), "shares": vals.get("shares"), "saves": vals.get("saved"),
+               "avg_view_duration_s": awt / 1000.0 if awt is not None else None}
+        if vals.get("total_interactions") is not None:
+            out["total_interactions"] = vals["total_interactions"]
+        if total is not None:
+            out["total_watch_time_s"] = round(total / 1000.0, 1)
+        # Skip rate (percent who swiped away at the start) is its own request and optional: if Instagram
+        # refuses it, it is left out, never stored as zero.
+        try:
+            sk = self._insights(external_id, "reels_skip_rate")
+            skip = _insight_values(sk).get("reels_skip_rate") if sk.status_code == 200 else None
+        except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+            skip = None
+        if isinstance(skip, (int, float)) and not isinstance(skip, bool):
+            out.update({"skip_rate": round(float(skip), 1), "stayed_pct": round(100 - float(skip), 1)})
+        return out
+
+
+def _insight_values(r: httpx.Response) -> dict:
+    return {d["name"]: (d.get("values") or [{}])[0].get("value") for d in r.json().get("data", [])}
 
 
 # ------------------------------------------------------------------------------------------ Facebook

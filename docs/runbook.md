@@ -17,7 +17,7 @@
 |---|---|---|
 | "Scheduler heartbeat missing" | scheduler container down | `docker compose up -d scheduler`; missed daily jobs run once automatically (6 h catch-up) |
 | "No live workers" | worker crashed / OOM | `docker compose logs worker`; `docker compose up -d worker`; stalled jobs are re-queued automatically |
-| "<platform> integration disconnected" | token expired/revoked | regenerate token, update `.env`, `docker compose up -d`; Agents → retry the dead `publish` job |
+| "<Platform> is disconnected: N videos waiting, nothing posted for D days" | sign-in expired/revoked | follow the steps in the alert (YouTube: `scripts/youtube_auth.py` then `scripts/check_youtube.py`; Instagram: `scripts/check_instagram.py` and a new token in `.env`), restart the services; the waiting posts are rescheduled automatically, one a day |
 | "Verify <platform> upload" | worker died mid-upload | check the platform: if the post exists, use "Mark as posted"; if not, retry the job |
 | "Spending approval needed" | monthly cap or per-video ceiling reached | Approvals → approve or reject; approving resumes parked jobs without regenerating finished work |
 | Video in NEEDS_REVISION | a QC gate failed | open the video → QC panel lists blocking issues → "Request changes" from the right stage (Re-edit reuses all assets) |

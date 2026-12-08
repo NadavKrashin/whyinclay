@@ -8,6 +8,27 @@
  <div class="card kpi"><div class="l">{{ label }}</div><div class="v">{{ totals[k]|num }}</div></div>{% endfor %}
 </div>
 
+<h2 id="stayed">Did people stay?</h2>
+<p class="sub">"Stayed" is the share of people who kept watching instead of swiping away in the first seconds.
+{% set yt, ig, fl = targets.stayed_min.youtube, targets.stayed_min.instagram, targets.follows_per_1k_min %}
+{% if yt is not none or ig is not none or fl is not none %}Targets:
+{%- if yt is not none %} at least {{ yt|pct }} on YouTube{% endif %}
+{%- if ig is not none %}{{ ',' if yt is not none }} at least {{ ig|pct }} on Instagram (no more than {{ targets.skip_max|pct }} skipping){% endif %}
+{%- if fl is not none %}{{ ',' if yt is not none or ig is not none }} {{ '%g'|format(fl) }} new follower{{ 's' if fl != 1 }} per 1,000 views{% endif %}.{% endif %}
+"—" means not collected yet.</p>
+<div class="card scroll"><table>
+<tr><th>Video</th><th class="n">Views</th><th>Stayed</th><th class="n">Average watched</th><th class="n">Shares</th><th>New followers</th><th class="n">Views from Shorts feed</th></tr>
+{% for r in scorecard %}<tr>
+ <td><a href="/videos/{{ r.video_id }}">{{ r.title }}</a><div class="small muted"><span class="dot {{ r.platform }}"></span>{{ r.platform|pname }}{% if r.published_at %} · posted {{ r.published_at|local(cfg.timezone, '%d %b') }}{% endif %}</div></td>
+ <td class="n">{{ r.views|num }}</td>
+ <td><b>{{ r.stayed_pct|pct }}</b>{% if r.stayed_met is true %} <span class="chip ok">✓ on target</span>{% elif r.stayed_met is false %} <span class="chip bad">✗ below {{ r.stayed_target|pct }}</span>{% endif %}</td>
+ <td class="n">{{ (r.watched_pct|round)|pct if r.watched_pct is not none else "—" }}</td>
+ <td class="n">{{ r.shares|num }}</td>
+ <td>{{ r.followers|num }}{% if r.followers_met is true %} <span class="chip ok">✓ on target</span>{% elif r.followers_met is false %} <span class="chip bad">✗ below target</span>{% endif %}</td>
+ <td class="n">{{ r.feed_views|num }}</td>
+</tr>{% else %}<tr><td colspan="7" class="muted" data-label="">No posts yet.</td></tr>{% endfor %}
+</table></div>
+
 <div class="cols" style="margin-top:12px">
  <div class="card"><h3>Views over time</h3>
   {% if timeline.days %}{{ platform_legend(timeline.series.keys()) }}<div class="chart"><canvas id="views" aria-label="Total views per platform per day"></canvas></div>

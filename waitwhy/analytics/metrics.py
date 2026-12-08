@@ -3,7 +3,8 @@ month-old one: window metrics are only reported once a post is old enough, else 
 from __future__ import annotations
 
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -46,6 +47,8 @@ class PostMetrics:
     latest: dict
     rates: dict
     is_mock: bool
+    raw: dict = field(default_factory=dict)   # everything the platform returned at the latest reading
+    published_at: datetime | None = None
 
 
 def post_metrics(session: Session, post: PlatformPost) -> PostMetrics:
@@ -63,7 +66,8 @@ def post_metrics(session: Session, post: PlatformPost) -> PostMetrics:
     from waitwhy.models import VideoVersion
     vv = session.get(VideoVersion, video.current_version_id) if video.current_version_id else None
     return PostMetrics(str(post.id), post.platform, str(video.id), video.title, video.category, video.hook_style,
-                       video.animation_technique, vv.duration_s if vv else None, windows, lt, rates, post.is_mock)
+                       video.animation_technique, vv.duration_s if vv else None, windows, lt, rates, post.is_mock,
+                       dict(last.raw or {}) if last else {}, post.published_at)
 
 
 def all_post_metrics(session: Session, include_mock: bool = False) -> list[PostMetrics]:
@@ -179,3 +183,49 @@ def per_video_chart(rows: list[PostMetrics], section: str, key: str) -> dict | N
     return {"labels": [t if len(t) <= 34 else t[:33] + "…" for t in titles], "platforms": platforms,
             "series": [{"label": platform_name(p), "color": f"--c-{p}", "data": [value.get((t, p)) for t in titles]}
                        for p in platforms]}
+
+
+def _number(v) -> float | None:
+    """A number from a snapshot's raw JSON, or None for anything else (missing, null, text)."""
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def pilot_targets(cfg: dict) -> dict:
+    """The owner's pilot bar from config (``pilot_targets``). Instagram's is given as a highest skip rate;
+    "stayed" is the other side of it (100 - skip). A missing value means "no target": nothing is marked."""
+    t = cfg.get("pilot_targets") or {}
+    skip_max = _number(t.get("instagram_skip_rate_max"))
+    return {"stayed_min": {"youtube": _number(t.get("youtube_stayed_pct_min")),
+                           "instagram": 100 - skip_max if skip_max is not None else None},
+            "skip_max": skip_max, "follows_per_1k_min": _number(t.get("follows_per_1000_views_min"))}
+
+
+def scorecard(rows: list[PostMetrics], targets: dict) -> list[dict]:
+    """"Did people stay?": one line per video and platform, newest first, from each post's latest reading.
+
+    Anything the platform did not report stays None (shown as a dash), never zero. Platforms that report
+    neither views nor "stayed" for a post (TikTok posted by hand) are left out."""
+    out = []
+    for r in rows:
+        raw, lt = r.raw or {}, r.latest or {}
+        views, stayed = lt.get("views"), _number(raw.get("stayed_pct"))
+        if views is None and r.platform not in ("youtube", "instagram"):
+            continue
+        watched = lt.get("avg_pct_viewed")
+        if watched is None and r.platform == "instagram" and lt.get("avg_view_duration_s") is not None and r.duration_s:
+            watched = lt["avg_view_duration_s"] / r.duration_s * 100
+        target = targets["stayed_min"].get(r.platform)
+        followers = lt.get("followers_gained") if r.platform == "youtube" else None
+        per_1k = per_thousand(followers, views)
+        f_min = targets.get("follows_per_1k_min")
+        out.append({
+            "video_id": r.video_id, "title": r.title, "platform": r.platform, "published_at": r.published_at,
+            "views": views, "stayed_pct": stayed, "stayed_target": target,
+            "stayed_met": stayed >= target if stayed is not None and target is not None else None,
+            "watched_pct": watched, "shares": lt.get("shares"),
+            "followers": followers, "followers_per_1k": per_1k,
+            "followers_met": per_1k >= f_min if per_1k is not None and f_min is not None else None,
+            "feed_views": _number(raw.get("feed_views")) if r.platform == "youtube" else None,
+        })
+    return sorted(out, key=lambda x: (x["published_at"] is not None, x["published_at"] or 0, x["platform"]),
+                  reverse=True)

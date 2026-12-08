@@ -53,6 +53,7 @@ templates.env.filters["ago"] = datasources.ago
 templates.env.filters["ts"] = datasources.parse_ts
 templates.env.filters["pname"] = datasources.platform_name
 templates.env.filters["usd"] = lambda v: "—" if v is None else f"{'-' if v < 0 else ''}${abs(v):,.2f}"
+templates.env.filters["pct"] = lambda v: "—" if v is None else f"{v:.1f}".removesuffix(".0") + "%"
 templates.env.filters["num"] = lambda v: "—" if v is None else (f"{v / 1000:.1f}k" if abs(v) >= 10000 else f"{v:,.0f}")
 basic = HTTPBasic()
 Sessions = session_factory()
@@ -392,7 +393,9 @@ def manual_done(request: Request, pid: uuid.UUID, url: str = Form(...), csrf: st
 def analytics(request: Request, u: str = Depends(user), s: Session = Depends(db)):
     rows = am.all_post_metrics(s)
     baselines = am.platform_baselines(rows)
-    sources = datasources.all_sources(s, get_config(s))
+    cfg = get_config(s)
+    sources = datasources.all_sources(s, cfg)
+    targets = am.pilot_targets(cfg)
     experiments = s.execute(select(Experiment).order_by(Experiment.created_at.desc())).scalars().all()
     strategy = s.execute(select(AgentRun).where(AgentRun.task == "strategy_analysis")
                          .order_by(AgentRun.created_at.desc())).scalars().first()
@@ -403,6 +406,7 @@ def analytics(request: Request, u: str = Depends(user), s: Session = Depends(db)
         "likes_chart": am.per_video_chart(rows, "rates", "likes_per_1k"),
         "watched_chart": am.per_video_chart(rows, "latest", "avg_pct_viewed"),
         "sources": sources, "fresh": datasources.views_freshness(sources),
+        "scorecard": am.scorecard(rows, targets), "targets": targets,
         "experiments": experiments, "strategy": strategy}, u, s)
 
 

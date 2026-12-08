@@ -17,10 +17,11 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from waitwhy.audit import audit
+from waitwhy.datasources import platform_name
 from waitwhy.errors import AuthError, AutomationPaused, PermanentError, PolicyError, TransientError
 from waitwhy.jobs import queue
 from waitwhy.models import Approval, PlatformPost, PublicationJob, SystemSetting, Video, VideoVersion
-from waitwhy.notify import alert
+from waitwhy.notify import alert, open_alert
 from waitwhy.providers import registry
 from waitwhy.publishing import adapters as ad
 from waitwhy.settings import secrets
@@ -190,8 +191,10 @@ def publish(session: Session, cfg: dict, pj: PublicationJob, actor: str = "agent
         raise
     except AuthError as e:
         pj.status, pj.last_error, pj.error_class = "failed", str(e), "auth"
-        alert(session, "high", "integration", f"{pj.platform} integration disconnected", str(e),
-              dedupe_key=f"auth:{pj.platform}")
+        session.flush()   # so this post is counted among the waiting ones
+        title, body = disconnected_alert(session, pj.platform, str(e), include_mock=pj.dry_run)
+        # One alert per platform outage: the key has no counts in it, so repeats collapse into it.
+        alert(session, "high", "integration", title, body, dedupe_key=f"auth:{pj.platform}")
         _evaluate(session, video, actor)
         session.commit()
         raise
@@ -219,6 +222,84 @@ def publish(session: Session, cfg: dict, pj: PublicationJob, actor: str = "agent
               dedupe_key=f"manual:{pj.id}", video_id=video.id)
     _evaluate(session, video, actor)
     return pj.status
+
+
+RESTART = "for s in api worker scheduler; do launchctl kill SIGTERM gui/$(id -u)/co.whyinclay.$s; done"
+AUTH_FIX = {
+    "youtube": ("Fix, on the Mac (in Terminal):\n"
+                "1. cd ~/daily-shorts && .venv/bin/python scripts/youtube_auth.py ~/Downloads/client_secret_*.json\n"
+                "2. Sign in and pick the Why In Clay channel.\n"
+                "3. .venv/bin/python scripts/check_youtube.py\n"
+                "   It should say \"YouTube connection works\".\n"
+                f"4. Restart the app so it uses the new sign-in:\n   {RESTART}"),
+    "instagram": ("Fix, on the Mac (in Terminal):\n"
+                  "1. cd ~/daily-shorts && .venv/bin/python scripts/check_instagram.py\n"
+                  "   It says what is wrong.\n"
+                  "2. If the token does not work: Meta developer dashboard -> your app -> Instagram -> API setup with "
+                  "Instagram login -> Generate token for @whyinclay. Put it in ~/daily-shorts/.env as "
+                  "INSTAGRAM_ACCESS_TOKEN and delete data/state/instagram_token.json if it exists.\n"
+                  f"3. Restart the app so it uses the new token:\n   {RESTART}\n"
+                  "4. Run the check from step 1 again. It should say \"All good\"."),
+}
+
+
+def auth_fix(platform: str) -> str:
+    """The exact steps that reconnect a platform, in the owner's words."""
+    return AUTH_FIX.get(platform) or (f"Fix: put a new {platform_name(platform)} token in ~/daily-shorts/.env "
+                                      f"on the Mac, then restart the app:\n   {RESTART}")
+
+
+def outage_reported(session: Session, platform: str) -> bool:
+    """Has the owner already been sent the "<platform> is disconnected" alert for the outage going on now?
+
+    True when that alert is still unacknowledged and no video has reached the platform since it was
+    raised. Old unacknowledged alerts from an outage that has since been fixed do not count (in Dec 2026
+    nine of the ten from the last outage were never acknowledged), so they cannot silence a new one."""
+    n = open_alert(session, f"auth:{platform}")
+    if n is None:
+        return False
+    last = session.execute(select(func.max(PlatformPost.published_at))
+                           .where(PlatformPost.platform == platform)).scalar()
+    return last is None or n.created_at > last
+
+
+def _n_videos(n: int) -> str:
+    return f"{n} video{'' if n == 1 else 's'}"
+
+
+def disconnected_alert(session: Session, platform: str, error: str, include_mock: bool = False) -> tuple[str, str]:
+    """Title and body for "a platform's sign-in stopped working", written so the owner can see what it
+    costs and what to do: how many videos are stuck, how long since one got through, and the fix.
+
+    In Nov 2026 the old wording ("youtube integration disconnected" / "refresh token expired") went out
+    about 40 times and was not acted on, because nothing said episodes were piling up."""
+    name = platform_name(platform)
+    stuck = session.execute(select(func.count()).select_from(PublicationJob).where(
+        PublicationJob.platform == platform, PublicationJob.status == "failed",
+        PublicationJob.error_class == "auth")).scalar() or 0
+    queued = session.execute(select(func.count()).select_from(PublicationJob).where(
+        PublicationJob.platform == platform, PublicationJob.status == "scheduled")).scalar() or 0
+    q = select(func.max(PlatformPost.published_at)).where(PlatformPost.platform == platform)
+    if not include_mock:
+        q = q.where(PlatformPost.is_mock.is_(False))
+    last = session.execute(q).scalar()
+    if last is None:
+        since, last_line = "none posted yet", f"No video has reached {name} yet."
+    else:
+        days = (datetime.now(timezone.utc) - last).days
+        since = "last post was today" if days == 0 else f"nothing posted for {days} day{'' if days == 1 else 's'}"
+        ago = "today" if days == 0 else f"{days} day{'' if days == 1 else 's'} ago"
+        last_line = f"The last video reached {name} {ago} ({last.day} {last:%b})."
+    title = f"{name} is disconnected: {_n_videos(stuck)} waiting, {since}"
+    more = (f" {queued} more video{' is' if queued == 1 else 's are'} scheduled and will fail too."
+            if queued else "")
+    body = (f"{name} no longer accepts the app's sign-in, so nothing can be posted there until you reconnect it.\n\n"
+            f"{_n_videos(stuck)} could not be posted and {'is' if stuck == 1 else 'are'} waiting.{more}\n"
+            f"{last_line}\n\n"
+            f"{auth_fix(platform)}\n\n"
+            "After that the waiting videos are scheduled again by themselves, one a day.\n\n"
+            f"What {name} said: {error}")
+    return title, body
 
 
 def mark_manually_published(session: Session, pj: PublicationJob, url: str, external_id: str | None, actor: str) -> None:

@@ -23,8 +23,9 @@ from waitwhy.models import (
 )
 
 PLATFORM_ORIGIN = {
-    "youtube": "YouTube Data API (views, likes, comments) + YouTube Analytics API (shares, watch time, subscribers)",
-    "instagram": "Instagram Graph API, Reel insights",
+    "youtube": "YouTube Data API (views, likes, comments) + YouTube Analytics API (shares, watch time, subscribers, "
+               "who stayed, where views came from)",
+    "instagram": "Instagram Graph API, Reel insights (including skip rate)",
     "facebook": "Facebook Graph API, Reel insights",
     "tiktok": "TikTok API",
 }
