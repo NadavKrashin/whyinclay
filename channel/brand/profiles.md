@@ -10,7 +10,7 @@ different one).
 
 | File | Use | Size |
 |---|---|---|
-| `avatar.png` | profile photo on YouTube, Instagram and TikTok (crops to a circle) | 1024×1024 |
+| `avatar.png` | profile photo on YouTube, Instagram and TikTok (crops to a circle): Lump's face and scarf on sky blue, since 2026-12-08 | 1024×1024 |
 | `youtube-banner.jpg` | YouTube banner. The title sits inside the 1546×423 area every device shows | 2560×1440 |
 | `intro-post.jpg` | Instagram has no banner: post this once and pin it, so the grid opens with the name | 1080×1350 |
 
@@ -18,6 +18,14 @@ Made 2026-10-16 with Higgsfield `seedream_v5_pro` and the channel style key. The
 clay inside the image, not typed on top (the owner rejected flat text as dated). Jobs: avatar
 `055811b0`; banner `5cda8efb`, widened with outpaint `2671d864` so the title fits the safe area; post
 `ff409eeb`, cropped to 4:5.
+
+The avatar was replaced on 2026-12-08 (owner: "a new profile pic with the character"): a close-up of
+Lump made with `seedream_v5_pro`, 1k, 1:1, with Lump's job id (`channel/brand/lump.json`) as the image
+reference. Chosen: job `8a77e9f5` (face and scarf, sky blue; it reads best at the 32-48 px size feeds
+show). Not used: `4712dea5` (waving; the hand is cut by the circle), `795b07a4` (peeking up at a red
+clay question mark; Lump is small in the circle), `566e03b3` (navy backdrop; off the channel's look).
+The old avatar (a red clay question mark, job `055811b0`) is in git history. The banner and the intro
+post still show the old title art without Lump.
 
 ## Profile text for the Lump format (2026-12-08): paste these in
 
