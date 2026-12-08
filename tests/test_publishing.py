@@ -367,3 +367,36 @@ def test_failed_post_has_a_retry_button_that_reposts(session, cfg):
     assert yt.status == "scheduled" and yt.last_error is None
     _publish_all(session)
     assert session.get(PublicationJob, yt.id).status == "published"
+
+
+def test_signed_out_failures_go_out_again_one_a_day_after_reconnect(session, cfg):
+    """Nov-Dec 2026: the YouTube sign-in lapsed and ten posts failed with an auth error."""
+    set_setting(session, "dry_run_mode", False)
+    jobs = []
+    for _ in range(3):
+        v = f.ready_video(session, cfg)
+        pub.schedule_video(session, get_config(session), v, "test")
+        yt = session.query(PublicationJob).filter_by(video_id=v.id, platform="youtube").one()
+        yt.status, yt.last_error, yt.error_class = "failed", "YouTube refresh token expired or revoked", "auth"
+        jobs.append(yt)
+    session.commit()
+    c = get_config(session)
+    assert pub.requeue_after_reconnect(session, c, check=lambda cfg, p: False) == []   # still signed out
+    assert {j.status for j in jobs} == {"failed"}
+    asked = []
+    out = pub.requeue_after_reconnect(session, c, check=lambda cfg, p: asked.append(p) or True)
+    assert len(out) == 3 and asked == ["youtube"]          # one sign-in check per platform
+    times = sorted(j.scheduled_at for j in jobs)
+    assert {j.status for j in jobs} == {"scheduled"}
+    assert all((b - a).total_seconds() >= 20 * 3600 for a, b in zip(times, times[1:]))   # a day apart
+    assert pub.requeue_after_reconnect(session, c, check=lambda cfg, p: True) == []   # nothing left
+
+
+def test_other_failures_are_not_requeued(session, cfg):
+    set_setting(session, "dry_run_mode", False)
+    v = f.ready_video(session, cfg)
+    pub.schedule_video(session, get_config(session), v, "test")
+    yt = session.query(PublicationJob).filter_by(platform="youtube").one()
+    yt.status, yt.last_error, yt.error_class = "failed", "video rejected", "permanent"
+    session.commit()
+    assert pub.requeue_after_reconnect(session, get_config(session), check=lambda cfg, p: True) == []

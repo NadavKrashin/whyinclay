@@ -4,6 +4,13 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
 
 ## State right now
 
+- **YouTube broken since about 2026-10-30 (found 2026-12-08):** the public channel still shows only
+  episodes 1-4; episodes 5-14 never reached YouTube. The owner's screenshot on 12-08 shows the Google app
+  is still in **Testing** ("Publish app" greyed out: the Branding page's App domain links are empty), so
+  every sign-in lapses after 7 days. Fix: fill Branding (home page, privacy policy, terms, authorised
+  domains), Publish app, rerun `scripts/youtube_auth.py`, check with `scripts/check_youtube.py`.
+  `publishing.service.requeue_after_reconnect` (runs with every import) then re-sends posts that failed
+  with an auth error, at most one a day per platform, once the sign-in works.
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.

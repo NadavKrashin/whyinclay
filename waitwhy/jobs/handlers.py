@@ -112,7 +112,7 @@ def h_import(session: Session, job: WorkflowJob):
         importer.git_pull()
     from waitwhy.publishing import service as pub
     out = importer.import_all(session, cfg)
-    caught_up = pub.catch_up_platforms(session, cfg)
+    caught_up = pub.catch_up_platforms(session, cfg) + pub.requeue_after_reconnect(session, cfg)
     return {**out, "caught_up": caught_up} if caught_up else out
 
 

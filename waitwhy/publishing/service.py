@@ -13,7 +13,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from waitwhy.audit import audit
@@ -329,6 +329,60 @@ def retry_publication(session: Session, pj: PublicationJob, actor: str) -> bool:
                   idempotency_key=f"publish:{pj.id}:retry:{now.isoformat()}")
     audit(session, actor, "publication.retried", "publication_job", pj.id, platform=pj.platform)
     return True
+
+
+def credentials_work(cfg: dict, platform: str) -> bool:
+    """Cheap, read-only sign-in check: does the platform accept our stored credentials right now?"""
+    try:
+        if platform == "youtube":
+            s = secrets()
+            ad.YouTubeAdapter(s.youtube_client_id, s.youtube_client_secret, s.youtube_refresh_token, "")._token()
+            return True
+        if platform == "instagram":
+            import httpx
+
+            from waitwhy.publishing.tokens import current_token
+            s = secrets()
+            r = httpx.get(f"https://{s.instagram_graph_host}/{cfg.get('meta_graph_version', 'v25.0')}/me",
+                          params={"fields": "user_id", "access_token": current_token()}, timeout=30)
+            return r.status_code == 200
+    except Exception:  # noqa: BLE001 - any failure means "not yet"
+        return False
+    return False
+
+
+def requeue_after_reconnect(session: Session, cfg: dict, actor: str = "agent:publisher",
+                            check=credentials_work) -> list[str]:
+    """Posts that failed because a platform's sign-in had lapsed go out again once it works.
+
+    Without this, every post that failed while signed out (ten YouTube posts in Nov 2026) needs its own
+    Retry. Each gets its own slot, at most one a day per platform, so a backlog doesn't land at once and
+    stays inside YouTube's daily upload quota. Checks the sign-in only when such posts exist."""
+    if cfg.get("dry_run_mode"):
+        return []
+    failed = session.execute(select(PublicationJob).where(PublicationJob.status == "failed",
+                                                          PublicationJob.error_class == "auth")
+                             .order_by(PublicationJob.created_at)).scalars().all()
+    done, ok = [], {}
+    for pj in failed:
+        if not cfg["platforms"].get(pj.platform, {}).get("enabled"):
+            continue
+        if pj.platform not in ok:
+            ok[pj.platform] = check(cfg, pj.platform)
+        if not ok[pj.platform]:
+            continue
+        latest = session.execute(select(func.max(PublicationJob.scheduled_at)).where(
+            PublicationJob.platform == pj.platform, PublicationJob.status == "scheduled")).scalar()
+        after = max(datetime.now(timezone.utc), latest + timedelta(hours=20)) if latest else None
+        when = next_slot(session, cfg, after=after)
+        pj.status, pj.last_error, pj.error_class, pj.scheduled_at = "scheduled", None, None, when
+        session.flush()
+        queue.enqueue(session, "publish", {"publication_job_id": str(pj.id)}, run_at=when, video_id=pj.video_id,
+                      idempotency_key=f"publish:{pj.id}:reconnect:{when.isoformat()}")
+        audit(session, actor, "publication.requeued_after_reconnect", "publication_job", pj.id,
+              platform=pj.platform, scheduled_at=when.isoformat())
+        done.append(f"{pj.platform}@{when.isoformat()}")
+    return done
 
 
 def cancel_video_publications(session: Session, video_id: uuid.UUID, actor: str) -> int:
