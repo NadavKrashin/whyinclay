@@ -23,6 +23,20 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     keys. The app stores only views, likes and average watch time: engaged views, traffic sources,
     retention curves and Instagram skip rate were read by hand and are not collected yet.
   - Instagram's bio still says "60 seconds of clay" (episodes are 30 s); only the owner can edit it.
+  - **Owner said go on the format change (2026-12-08). Not built yet: the session ran out of usage.**
+    The scheduled task `trig_01CEgLKfbqhP4NayT7eajnhN` is **disabled** so no more old-format episodes
+    spend credits (261.3 left). Re-enable it (`update_trigger`, enabled true) only after the new recipe
+    is in `channel/why-in-clay.md`. Still to do, in order: (1) design the recurring clay character and
+    record its reference image; (2) rewrite the recipe, `voice.md` and `check_hook.py` for 2 clips,
+    15-25 s, about 50 credits, no "stay to the end" line, faster narration, character in frame one;
+    (3) new "what happens if" topics in `seeds/topics.json`; (4) lower `video.min_duration_seconds`
+    (20 today, so the Mac would hold a 15 s episode); (5) collect engaged views, traffic sources,
+    retention curve and Instagram `reels_skip_rate` in `fetch_metrics` (they fit in the snapshot's
+    `raw` column, no migration) and show them on the Analytics page; (6) re-enable the task.
+  - The YouTube outage was not silent: the app sent "youtube integration disconnected" and "Job publish
+    failed permanently" to Telegram about 40 times from 11-11 to 12-07 (notifications table, status
+    sent). The wording never said how many episodes were stuck or for how long; fix that rather than
+    adding a new alert. The Mac has no pytest in `~/daily-shorts/.venv` and no `waitwhy_test` database.
 
 - **YouTube broken since about 2026-10-30 (found 2026-12-08):** the public channel still shows only
   episodes 1-4; episodes 5-14 never reached YouTube. The owner's screenshot on 12-08 shows the Google app
