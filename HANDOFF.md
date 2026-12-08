@@ -39,8 +39,9 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
     60% of views, Instagram skip rate at most 30%, at least one follower per 1,000 views. Decide after
     pilot 10 has been live three days. If the pilots miss, the next test is a serial clay story with a
     fixed cast. A cloud production run cannot read these numbers and never judges the pilots itself.
-  - Credits: 256.3 after the four character candidates (5 credits). Two pilots fit before the 200
-    floor stops production; the plan refilled on 11-21, so the next refill should be about 12-21.
+  - Credits: 251.3 after the four character candidates and four profile-picture candidates (5 credits
+    each set). Pilot 1 fits; pilot 2 runs only if pilot 1 costs under 51.3, because of the 200
+    floor; the plan refilled on 11-21, so the next refill should be about 12-21.
   - This session ran on the Mac mini itself (`/Users/atlas/Documents/code/whyinclay`; the live app is in
     `~/daily-shorts`), so `psql -d waitwhy` and the YouTube/Instagram APIs are reachable with the app's
     keys. Never run tests against database `waitwhy`.
@@ -75,6 +76,9 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
   - Known and left alone: a publish failure that is not a sign-in problem still pushes two alerts
     (`service.py` and `queue.py`); a new YouTube video shows 0 instead of a dash for shares and
     followers for a day or two (YouTube Analytics returns an all-zero row).
+  - New profile picture with Lump: `channel/brand/avatar.png` (job `8a77e9f5`, 2026-12-08). The owner
+    uploads it to YouTube, Instagram and TikTok by hand. The banner and intro post still show the old
+    title art.
   - For the owner: paste the new profile text (`channel/brand/profiles.md`; Instagram's bio still says
     "60 seconds of clay"), and check Instagram's Account Status page in the app (the account was
     suspended and restored in October; only the app shows whether it is eligible for recommendations).
