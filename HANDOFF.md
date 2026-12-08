@@ -4,6 +4,14 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
 
 ## State right now
 
+- **To the scheduled production run: the format changed on 2026-12-08. Read this before you start.**
+  Episodes 1-14, which you made in earlier runs, got almost no views. From episode 15 you make the
+  Lump format, with the owner's approval. Follow `channel/why-in-clay.md` as it is written NOW, not the
+  habits of earlier runs in your conversation: two scenes (not four), 15-20 s, about 50 credits, Lump
+  in every scene, no "Stay to the end" line and no `promise`, topics only from entries marked
+  `"format": "lump"`. The task's own step list still says "six scenes" and "at most 200 credits":
+  it could not be edited from outside your conversation, and the recipe wins wherever they differ.
+
 - **New format since 2026-12-08: the Lump format (owner: "Lets go").** Episode 15 is pilot 1 of 10.
   - What it is: every episode is a "What happens if you...?" Short shown on **Lump**, a recurring orange
     clay test dummy (`channel/brand/lump.json`, job `56c438b0-149c-42cd-8482-2b262a7f0f38`). Two 10 s
