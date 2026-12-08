@@ -1,6 +1,6 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-07.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-08.
 
 ## State right now
 
@@ -10,9 +10,10 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
   every sign-in lapses after 7 days. Fix: fill Branding (home page, privacy policy, terms, authorised
   domains), Publish app, rerun `scripts/youtube_auth.py`, check with `scripts/check_youtube.py`.
   **Done 2026-12-08: the owner's screenshot shows "In production"** (project iconic-aloe-511810-a3).
-  Still needed: one `youtube_auth.py` sign-in made after that, then `check_youtube.py`.
-  `publishing.service.requeue_after_reconnect` (runs with every import) then re-sends posts that failed
-  with an auth error, at most one a day per platform, once the sign-in works.
+  **Fixed 2026-12-08 ~15:45 UTC:** the owner re-signed in; `check_youtube.py` says "YouTube connection
+  works: channel Why In Clay". Services restarted, and `requeue_after_reconnect` was run by hand at once:
+  the 10 failed YouTube posts (episodes 5-14) are scheduled one a day at 19:00 Israel, 12-08 to 12-17,
+  oldest first. Verify on the public channel; new episodes' YouTube slots come after 12-17.
 - **Mac back online (owner, 2026-11-11):** YouTube showed only episodes 1-4 at 15:48 UTC, so episodes 5-8
   (made 10-26 to 11-02) never posted while the Mac was down. To avoid a burst, 6-8 got `publish_at` one per
   day at 19:00 Israel (Nov 12, 13, 14); 5 takes the next free slot (tonight). Verify on the public channel.
