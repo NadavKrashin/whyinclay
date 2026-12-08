@@ -79,6 +79,10 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
   - New profile picture with Lump: `channel/brand/avatar.png` (job `8a77e9f5`, 2026-12-08). The owner
     uploads it to YouTube, Instagram and TikTok by hand. The banner and intro post still show the old
     title art.
+  - Instagram Account Status, owner's screenshot 2026-12-09 10:25: **Recommendation eligibility,
+    Features, Content and message removals, Availability to people under 18 are all green.** The only
+    flag is Monetization -> "Established presence" (too few followers for monetization tools; it does
+    not limit reach). So October's suspension is not what holds the Reels back.
   - For the owner: paste the new profile text (`channel/brand/profiles.md`; Instagram's bio still says
     "60 seconds of clay"), and check Instagram's Account Status page in the app (the account was
     suspended and restored in October; only the app shows whether it is eligible for recommendations).
