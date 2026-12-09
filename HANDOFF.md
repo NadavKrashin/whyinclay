@@ -1,8 +1,38 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-08.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-09.
 
 ## State right now
+
+- **Pilot 1 (episode 15) is finished (Wed 2026-12-09):** "What Happens If You Fall Into a Black Hole?"
+  (slug `what-happens-if-you-fall-into-a-black-hole`, `format: lump`, `pilot: 1`, `produced_not_published`,
+  no `publish_at`). **50.65 credits**, 17.96 s, 45 words. `scripts/qc_episode.py 15` on the hosted file:
+  "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found nothing
+  held (episodes 3-14 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/202c6e48-40c1-4b21-877a-222de06ab3a7.mp4
+  - Thumbnail ("YOU'D BE SPAGHETTI"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261209_071104_2ee3b915-64fa-4ef2-ba98-1d9f18797576.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/0485669e-e3c6-4f31-a9de-5098108ef763.jpg
+  - **What the first real run of the new format needed** (now in the recipe, steps 2 and 6b):
+    - The Higgsfield validator took the two-block script once the arc was `{"hook": 1, "build": [],
+      "payoff": 2}`. Its first messages were "arc.build must be an array of build block numbers" and
+      "vo_line must contain 20-23 words" (it counted line 1 as 24; `check_hook.py` said 23). Fixed by
+      dropping one word; nothing else objected.
+    - Lump's reference worked: he is on model in all ten shots, one of him, no humans or text. The extra
+      `char_lump_stretched` reference made scene 1 show him as a noodle from the first half second.
+    - `trim_dead_air.py --pad 0.3 --first-lead 0.15 --last-tail 1.2` worked: 8.46 s + 9.50 s = 17.96 s.
+      Scene 1 keeps its start and ends on about 0.6 s of its last shot (logged in known_issues).
+    - The hook card first covered Lump's face (his head sits at the top of a WIDE shot and fills the top of
+      the CU). A card at `y` 0.55 silently disappeared (outside the overlay band). Final: hook card at
+      `y` 0.37 from frame one to the first cut, plus a "Feet go first" card over shots 3-4.
+    - The first thumbnail request (three references, "pulled as long and thin as a noodle") came back
+      `nsfw` from the image filter (no credits charged as far as the balance shows); re-made from the
+      finished cover as the only reference, text verified.
+  - Both narration takes passed first time (2.80 and 2.58 w/s, 8.21 s and 8.13 s); check_takes passed.
+  - No outside spend between runs this time (251.3 at the end of 12-08 and at the start of this run).
+  - **Credits: 200.65 left.** The next run (Fri 12-11) starts just above the 200 floor, so pilot 2 runs
+    if nothing else is spent before then, and will end at about 150; production then pauses until the
+    plan refills (about 12-21) or credits are added (the owner's call).
+  - Files: `channel/episodes/015-black-hole/`. Sandbox working files: `~/ep15/`.
 
 - **To the scheduled production run: the format changed on 2026-12-08. Read this before you start.**
   Episodes 1-14, which you made in earlier runs, got almost no views. From episode 15 you make the
@@ -12,7 +42,7 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
   `"format": "lump"`. The task's own step list still says "six scenes" and "at most 200 credits":
   it could not be edited from outside your conversation, and the recipe wins wherever they differ.
 
-- **New format since 2026-12-08: the Lump format (owner: "Lets go").** Episode 15 is pilot 1 of 10.
+- **New format since 2026-12-08: the Lump format (owner: "Lets go").** Episode 15 is pilot 1 of 10 (made 2026-12-09, see above).
   - What it is: every episode is a "What happens if you...?" Short shown on **Lump**, a recurring orange
     clay test dummy (`channel/brand/lump.json`, job `56c438b0-149c-42cd-8482-2b262a7f0f38`). Two 10 s
     clips, 40-46 words, 15-20 s, about 50 credits (clips are 20 each, images 1.25). Lump is in frame one

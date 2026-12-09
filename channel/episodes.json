@@ -708,6 +708,57 @@
    },
    "topic_source": "seeds/topics.json (original seed list)",
    "publish_at": null
+  },
+  {
+   "number": 15,
+   "slug": "what-happens-if-you-fall-into-a-black-hole",
+   "title": "What Happens If You Fall Into a Black Hole?",
+   "format": "lump",
+   "pilot": 1,
+   "thumbnail_hook": "YOU'D BE SPAGHETTI",
+   "produced_on": "2026-12-09",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/202c6e48-40c1-4b21-877a-222de06ab3a7.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261209_071104_2ee3b915-64fa-4ef2-ba98-1d9f18797576.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/0485669e-e3c6-4f31-a9de-5098108ef763.jpg",
+   "credits_spent": 50.65,
+   "sources": [
+    "https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/",
+    "https://en.wikipedia.org/wiki/Spaghettification",
+    "https://www.ipm.org/show/amomentofscience/2021-01-28/spaghettification-by-black-hole",
+    "https://bigthink.com/hard-science/spaghettification-black-holes/"
+   ],
+   "known_issues": [
+    "Simplified on purpose: 'without feeling a stretch' is true at the edge (event horizon) of a giant black hole; much deeper inside, the stretching would still come. The script only claims the edge",
+    "'A black hole would turn you into spaghetti' is the general claim; the second sentence narrows it to a small one, and scene 2 gives the giant-hole exception",
+    "Scene 1's first frame shows Lump only slightly stretched; he is pulled to full noodle length within the first half second",
+    "Scene 1 ends on about 0.6 s of its last shot (the long orange noodle curving toward the hole): the line needs 8.5 s of the 10 s clip and the scene must keep its start",
+    "Scene 2 has no squashed or stretched state to pop back from (the point is that he isn't stretched); its last shot is Lump whole and smiling at the camera"
+   ],
+   "credits_note": "Balance 251.3 at the start of the run (no spend between runs this time) -> 200.65 after (2026-12-09): 2 narration takes (both passed first time), 3 images (two sets, one stretched-Lump reference), 2 scenes (no regenerations), thumbnail (the first attempt was rejected by the image filter and re-made from the cover) and cover.",
+   "category": "space_astronomy",
+   "description": "What should Lump try next? A black hole would turn you into spaghetti. Near a small one, gravity pulls on your feet far harder than on your head, so you get stretched out long and thin (physicists call it spaghettification). But at a giant black hole the pull is so even across your body that you'd cross the edge without feeling a stretch. Lump, our clay test dummy, tried both. Lump's fine.",
+   "caption": "What should Lump try next? A black hole would turn you into spaghetti, unless it's a giant one. Lump, our clay test dummy, found out.",
+   "hashtags": [
+    "#shorts",
+    "#whatif",
+    "#science",
+    "#blackhole",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "4 cards drawn by channel/tools/overlays.py: the hook card from frame one (\"You'd be spaghetti\"), \"Feet go first\" over the stretch, \"Giant one? No stretch\" over scene 2, and the end card \"What should Lump try next?\" from \"Lump's fine\"",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json (Lump-format list, 2026-12-08)",
+   "publish_at": null
   }
  ]
 }

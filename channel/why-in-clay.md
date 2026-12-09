@@ -175,6 +175,10 @@ follow them, except where this file says otherwise.
    first two-block script this validator has seen.** If it rejects the script only for having two
    blocks or for its arc roles, write the exact message into `HANDOFF.md`, fix everything else it
    reports, and carry on: `check_hook.py` is the gate for the shape.
+   **Pilot 1 (episode 15) result:** the validator accepts two blocks with `"arc": {"hook": 1, "build": [],
+   "payoff": 2}` and no `turn` key (it rejects a missing `build`, and a `turn` that points at a block whose
+   `arc_role` isn't `turn`). Its word count can run one higher than `check_hook.py`'s (it counted 24 where
+   check_hook counted 23), so keep each line at 22 by check_hook's count to stay inside its 20-23.
    Then run `python3 channel/tools/check_hook.py channel/episodes/NNN-slug/script_manifest.json`
    until it prints "hook check passed" (no credits). It checks the Lump shape: 2 scenes, 17-24 words
    a scene and at most 48 in all, a first sentence of at most 8 words that says "you", no request to
@@ -292,6 +296,12 @@ follow them, except where this file says otherwise.
    The `--still` PNG covers only the top ~42% of the frame (1440x1074 on a 1440x2560 video): composite
    it with `overlay=0:0` on the full frame. Don't use `scale2ref`, which squashes the video into that
    band and makes cards look as if they cover the subject (episode 6 nearly moved good cards because of it).
+   A card's `y` must stay inside that band (about 0.40 or less): at `y` 0.55 the card was silently cut
+   off and never showed (episode 15). Lump's head sits in the top fifth of a WIDE shot and fills the top
+   half of a CU, so look at each card over every shot it spans. Episode 15's fix: the hook card at `y` 0.37
+   with `"delay": -0.15` and `"dur": 1.95` (frame one to the cut, so it never covers his face in the CU
+   that follows), plus a second card at `y` 0.37 for the shots after the CU. A card pops in over about
+   0.17 s, so the hook card is fully readable before the first word.
 7. **Thumbnail and cover.** Follow `thumbnail-generation` with the faceless Phase-8b handoff
    (non-photoreal clay medium, no humans, one variant), with Lump's job id as a reference so he is
    in the picture, in the middle of the scenario and looking at the camera. Verify the baked text.

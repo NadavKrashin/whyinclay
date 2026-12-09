@@ -1,0 +1,101 @@
+{
+ "topic": "What happens if you fall into a black hole",
+ "format": "lump",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "Lump",
+  "asset": "char_lump",
+  "progression": "Lump is already pulled as thin as a noodle, feet first, above a small black hole; then he drifts toward a giant black hole in his normal shape, unstretched",
+  "resolution": "Lump slips past the giant black hole's edge without stretching and pops back to his normal round shape, smiling"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [],
+  "payoff": 2
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "A black hole would turn you into spaghetti. Near a small one, gravity tugs your feet harder than your head, so you stretch.",
+   "location": "loc_small_hole",
+   "through_line_state": "Lump is already pulled long and thin like a noodle, feet first, his feet nearest the small black hole",
+   "shots": [
+    "WIDE: Lump already pulled as thin as a noodle, feet first, his long orange body stretching DOWN toward the small black hole below him and still getting longer",
+    "CU frontal: Lump's surprised face with big white eyes at the top of his long thin orange body, his red scarf fluttering",
+    "MEDIUM low angle: Lump's stubby feet racing ahead DOWN toward the glowing swirl, his round head trailing far behind",
+    "ECU: cream clay arrows pressed along Lump's stretched body, a big fat arrow at his feet and a tiny thin arrow at his head, both pointing DOWN toward the hole",
+    "WIDE lateral: the whole long orange noodle of Lump curving DOWN toward the small black hole, stretching a little more"
+   ],
+   "assets_used": [
+    "loc_small_hole",
+    "char_lump",
+    "char_lump_stretched"
+   ],
+   "audio": "a long rubbery clay stretch, a soft squelch, a low cosmic hum",
+   "direction_note": "Lump falls DOWN toward the black hole, feet first, feet lowest. He never moves up or away from it. Only one Lump.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "You'd be *spaghetti*",
+     "at": "A black hole",
+     "dur": 1.95,
+     "y": 0.37,
+     "delay": -0.15
+    },
+    {
+     "type": "card",
+     "text": "Feet go *first*",
+     "at": "gravity",
+     "until": "so you stretch",
+     "y": 0.37
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "payoff",
+   "vo_line": "But at a giant black hole, the pull is so even you'd cross the edge without feeling a stretch. Lump's fine.",
+   "comment_question": "What should Lump try next?",
+   "location": "loc_giant_hole",
+   "through_line_state": "Lump is in his normal round shape, unstretched, drifting down past the edge of a giant black hole",
+   "shots": [
+    "WIDE high angle: a giant black hole so big its dark curved edge fills the whole bottom of the frame, with Lump a small normal-shaped orange figure drifting DOWN toward it",
+    "MEDIUM frontal: Lump in his normal round shape drifting gently downward, unstretched, looking around calmly",
+    "CU: Lump shrugs his stubby arms, his red scarf floating gently",
+    "WIDE low angle: Lump slipping DOWN past the glowing edge of the giant black hole, still in his normal round shape",
+    "MEDIUM frontal: with a happy bounce Lump pops back into his normal round shape, whole, and smiles at the camera"
+   ],
+   "assets_used": [
+    "loc_giant_hole",
+    "char_lump"
+   ],
+   "audio": "a soft floaty whoosh, a low cosmic hum, a bright clay pop",
+   "direction_note": "Lump drifts DOWN toward the giant black hole and never stretches in this scene. Only one Lump.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Giant one? *No* stretch",
+     "at": "But at a",
+     "until": "Lump's fine"
+    },
+    {
+     "type": "card",
+     "text": "What should Lump try *next*?",
+     "at": "Lump's fine",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/",
+  "https://en.wikipedia.org/wiki/Spaghettification",
+  "https://www.ipm.org/show/amomentofscience/2021-01-28/spaghettification-by-black-hole",
+  "https://bigthink.com/hard-science/spaghettification-black-holes/"
+ ],
+ "palette_lock": "deep navy clay space backdrop with tiny cream clay stars, a black hole ringed by a glowing cream and sky-blue clay swirl; Lump's tangerine orange; signal red ONLY on Lump's scarf"
+}
