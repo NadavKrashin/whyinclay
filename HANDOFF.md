@@ -1,8 +1,18 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-09.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-11.
 
 ## State right now
+
+- **Paused (Fri 2026-12-11 run): 172.9 credits, under the 200 floor.** Pilot 2 not made. Nothing was
+  generated this run (0 credits spent here). The balance was 200.65 at the end of pilot 1 on 12-09, so
+  **27.75 credits went between runs, not from the production session**, and the account's 2 free
+  `cameo` generations are also gone. The `transactions` tool has returned a schema error since 11-27, so
+  the owner should check the Higgsfield account history directly. The start-of-run `qc_episode.py --all`
+  found nothing held (episodes 3-15 pass). Production restarts by itself at the first scheduled run with
+  200+ credits: after the plan refill (about 12-21) or if the owner adds credits (the owner's call). Pilot
+  2 is the next unused `"format": "lump"` topic (quicksand, 88.9; science_physics, which may follow
+  pilot 1's space_astronomy).
 
 - **Pilot 1 (episode 15) is finished (Wed 2026-12-09):** "What Happens If You Fall Into a Black Hole?"
   (slug `what-happens-if-you-fall-into-a-black-hole`, `format: lump`, `pilot: 1`, `produced_not_published`,
