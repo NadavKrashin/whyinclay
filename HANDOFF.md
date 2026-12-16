@@ -1,10 +1,10 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-14.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-16.
 
 ## State right now
 
-- **Paused (runs of Fri 12-11, Sun 12-13 and Mon 12-14): 172.9 credits, under the 200 floor; unchanged since 12-11.** The Monday topic refresh was skipped while paused (it only feeds the next episode). Pilot 2 not made. Nothing was
+- **Paused (runs of Fri 12-11, Sun 12-13, Mon 12-14 and Wed 12-16): 172.9 credits, under the 200 floor; unchanged since 12-11.** The Monday topic refresh was skipped while paused (it only feeds the next episode). Pilot 2 not made. Nothing was
   generated this run (0 credits spent here). The balance was 200.65 at the end of pilot 1 on 12-09, so
   **27.75 credits went between runs, not from the production session**, and the account's 2 free
   `cameo` generations are also gone. The `transactions` tool has returned a schema error since 11-27, so
