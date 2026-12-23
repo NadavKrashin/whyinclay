@@ -286,7 +286,7 @@ follow them, except where this file says otherwise.
    (episode 10, scene 4). Never `pkill -f` in the sandbox: it matches and kills its own shell.
    A spliced or held clip must still be at least as long as its line plus pad and tail
    (`--last-tail 1.2` on the last scene), or the joined video ends before the audio and the Mac's
-   `frame_count` check holds the episode (episode 15 pilot 2: 396 frames against 399). Before
+   `frame_count` check holds the episode (episode 16, pilot 2: 396 frames against 399). Before
    captioning, compare the video and audio durations of `final_clean.mp4` with `ffprobe`; if the video
    is short, hold the last frame (`tpad=stop_mode=clone`) by the difference.
    `final_clean.mp4` with `audio_to_captions.py ... --per-block <new sidecar> --voice-dir vdir`, and pass
