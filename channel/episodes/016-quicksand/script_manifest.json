@@ -1,0 +1,96 @@
+{
+ "topic": "What happens if you step in quicksand",
+ "format": "lump",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "Lump",
+  "asset": "char_lump",
+  "progression": "Lump is already stuck waist-deep in wobbling grey quicksand and sinks no further; then he tugs at his stuck leg, which stretches like taffy, and finally pops free",
+  "resolution": "Lump springs out of the sand onto the green bank and pops back into his normal round shape, smiling"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [],
+  "payoff": 2
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "Quicksand would only swallow you to your waist. When you step in, the sand turns runny, so you sink until you float.",
+   "location": "loc_quicksand",
+   "through_line_state": "Lump is already stuck waist-deep in the wobbling grey quicksand, sinking a little, then floating at waist height",
+   "shots": [
+    "WIDE: Lump already stuck waist-deep in the middle of the wobbling grey quicksand pit, looking down at it in surprise, glossy ripples spreading out around him",
+    "CU frontal: Lump's surprised face and red scarf just above the shiny grey sand, his big white eyes looking down",
+    "MEDIUM low angle: the grey sand around Lump's waist turns runny and wobbles like jelly as he slides a little lower",
+    "ECU cutaway: a clay cross-section of the pit showing Lump's orange legs hanging in the grey sand, with thick heavy grey sand packed below his feet",
+    "WIDE high angle: Lump bobbing gently at waist height in the middle of the pit, sinking no further"
+   ],
+   "assets_used": [
+    "loc_quicksand",
+    "char_lump",
+    "char_lump_waist"
+   ],
+   "audio": "a wet clay squelch, a soft gloopy wobble, a gentle bubbling",
+   "direction_note": "Lump only moves DOWN a little and then stays at waist height. He never goes under the sand. Only one Lump.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Stuck at the *waist*",
+     "at": "Quicksand would only",
+     "dur": 1.95,
+     "y": 0.37
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "payoff",
+   "vo_line": "The odd part is that yanking one foot straight out takes roughly the force of lifting a car. Lump's fine.",
+   "comment_question": "Sink or float: what did you guess?",
+   "location": "loc_quicksand",
+   "through_line_state": "Lump tugs at his stuck leg, which stretches long like taffy, then pops free and back into his normal shape",
+   "shots": [
+    "MEDIUM: Lump, still waist-deep, tugs hard UP at one of his legs with both mitten hands, his orange clay leg stretching long like taffy while the foot stays stuck under the grey sand",
+    "WIDE: on the grass-green bank beside the pit, a chunky sky-blue clay car rises slowly UP off the ground on a thick cream clay rope",
+    "CU: Lump's face straining with puffed cheeks, his body stretched tall like a rubber band",
+    "ECU: the grey sand gripping Lump's stretched orange leg, wobbling but not letting go",
+    "MEDIUM frontal: with a bounce Lump pops free out of the sand onto the green bank and springs back into his normal round shape, whole, smiling at the camera"
+   ],
+   "assets_used": [
+    "loc_quicksand",
+    "char_lump",
+    "prop_car"
+   ],
+   "audio": "a long rubbery clay stretch, a deep creak, a bright clay pop",
+   "direction_note": "Lump pulls UP; the car rises UP on its rope with no one holding it. No people, no hands other than Lump's mitten hands. Only one Lump.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "The sand grips *hard*",
+     "at": "The odd part",
+     "y": 0.37,
+     "dur": 1.6
+    },
+    {
+     "type": "card",
+     "text": "Sink or float: what\ndid you *guess*?",
+     "at": "Lump's fine",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.nature.com/articles/news050926-9",
+  "https://www.nature.com/doifinder/10.1038/437635a",
+  "https://www.nationalgeographic.com/science/article/quicksand-science-why-it-traps-how-to-escape/",
+  "https://en.wikipedia.org/wiki/Quicksand",
+  "https://www.livescience.com/33350-how-quicksand-works.html"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, grass-green clay banks, shiny pale grey wet clay quicksand, a sky-blue clay car; Lump's tangerine orange; signal red ONLY on Lump's scarf"
+}

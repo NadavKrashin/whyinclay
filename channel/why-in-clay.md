@@ -284,6 +284,11 @@ follow them, except where this file says otherwise.
    shot out first and hold the last frame for the shortfall: `ffmpeg -ss <cut> -i blockNN.mp4 -vf
    "tpad=stop_mode=clone:stop_duration=0.35" -af "apad=pad_dur=0.35" ...`, then `trim_start_s` 0
    (episode 10, scene 4). Never `pkill -f` in the sandbox: it matches and kills its own shell.
+   A spliced or held clip must still be at least as long as its line plus pad and tail
+   (`--last-tail 1.2` on the last scene), or the joined video ends before the audio and the Mac's
+   `frame_count` check holds the episode (episode 15 pilot 2: 396 frames against 399). Before
+   captioning, compare the video and audio durations of `final_clean.mp4` with `ffprobe`; if the video
+   is short, hold the last frame (`tpad=stop_mode=clone`) by the difference.
    `final_clean.mp4` with `audio_to_captions.py ... --per-block <new sidecar> --voice-dir vdir`, and pass
    `--assembly <new sidecar>` to `overlays.py` in 6b so the scraps follow the shorter scenes. Episodes
    come out 15-20 s long. Look at the first frame of the finished file: it must show Lump, in the

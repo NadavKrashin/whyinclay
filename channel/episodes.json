@@ -759,6 +759,59 @@
    },
    "topic_source": "seeds/topics.json (Lump-format list, 2026-12-08)",
    "publish_at": null
+  },
+  {
+   "number": 16,
+   "slug": "what-happens-if-you-step-in-quicksand",
+   "title": "What Happens If You Step in Quicksand?",
+   "format": "lump",
+   "pilot": 2,
+   "thumbnail_hook": "STUCK AT THE WAIST",
+   "produced_on": "2026-12-23",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/3bfcda8f-29b1-44d6-92a5-b652e26b2c5f.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261223_070435_97126894-1c14-4d2a-bcb5-68383cf1a68d.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/d812c742-f938-4b00-9447-26d0d94f3f64.jpg",
+   "credits_spent": 50.65,
+   "sources": [
+    "https://www.nature.com/articles/news050926-9",
+    "https://www.nature.com/doifinder/10.1038/437635a",
+    "https://www.nationalgeographic.com/science/article/quicksand-science-why-it-traps-how-to-escape/",
+    "https://en.wikipedia.org/wiki/Quicksand",
+    "https://www.livescience.com/33350-how-quicksand-works.html"
+   ],
+   "known_issues": [
+    "'Roughly the force of lifting a car' is physicist Daniel Bonn's own estimate, reported by Nature News and National Geographic (pulling a foot out at about one centimetre a second), not a figure measured in the 2005 Nature paper",
+    "'Only to your waist' is the usual rounding: quicksand is about twice as dense as the body, so people float part-way in; sources put the stopping point at about the waist or halfway",
+    "Both scenes were spliced (no credits) so no shot shows as a sub-second flash: scene 1 keeps shots 1-3, 1 s of the cross-section and 1.4 s of the last shot; scene 2 starts on its second shot (the car) and holds its final smile for 0.25 s",
+    "Scene 2's first shot (Lump tugging his leg) was cut out; the stretched-leg idea still shows in shots 3-4",
+    "The car hangs from a rope tied in a loop knot above it",
+    "The video ends 0.125 s (3 frames) after scene 2's last generated frame: the line plus its tail ran past the clip, so the final smile is held for those frames (the first upload had 396 frames against 399 expected and the Mac check would have held it)"
+   ],
+   "credits_note": "Balance 988 at the start of the run (the plan refilled between 12-21 and 12-23; 172.9 before) -> 937.35 after (2026-12-23): 2 narration takes (both passed first time), 3 images (set, waist-deep Lump reference, car), 2 scenes (no regenerations), cover and thumbnail.",
+   "category": "science_physics",
+   "description": "Sink or float: what did you guess? Quicksand would only swallow you to your waist. When you step in, the wet sand turns runny and you sink, but it is about twice as dense as your body, so you float part-way in. The odd part: yanking one foot straight out would take roughly the force of lifting a car, by one physicist's estimate. Lump, our clay test dummy, got stuck so you don't have to. Lump's fine.",
+   "caption": "Sink or float: what did you guess? Quicksand only swallows you to the waist, but pulling a foot out is like lifting a car. Lump, our clay test dummy, found out.",
+   "hashtags": [
+    "#shorts",
+    "#whatif",
+    "#science",
+    "#quicksand",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "3 cards drawn by channel/tools/overlays.py: the hook card from frame one (\"Stuck at the waist\"), \"The sand grips hard\" over the car shot, and the end card \"Sink or float: what did you guess?\" from \"Lump's fine\"",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json (Lump-format list, 2026-12-08)",
+   "publish_at": null
   }
  ]
 }

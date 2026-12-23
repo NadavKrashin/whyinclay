@@ -1,0 +1,18 @@
+{
+ "loc_quicksand": {
+  "id": "a5fb4e54-fdc4-4874-a2fd-f162efaae498",
+  "desc": "LOCATION (a round pit of shiny wet pale grey clay quicksand with soft swirling ripples, framed by grass-green clay banks with a few clay reeds, painted sky-blue backdrop with cotton-wool clouds)"
+ },
+ "char_lump": {
+  "id": "56c438b0-149c-42cd-8482-2b262a7f0f38",
+  "desc": "CHARACTER (Lump, the only character: a small chunky tangerine-orange plasticine figure with a big round head wider than his body, two very large round white clay eyes with small black bead pupils, a tiny curved smile, no nose, no hair, stubby arms and legs with mitten hands, and a small signal-red clay scarf)"
+ },
+ "char_lump_waist": {
+  "id": "da04ce84-0294-4817-8cc6-fd2761d2b1bf",
+  "desc": "CHARACTER STATE (the same Lump stuck waist-deep in shiny wet pale grey quicksand: only his upper body, mitten hands, red scarf and head above the sand, ripples around his waist)"
+ },
+ "prop_car": {
+  "id": "332038f1-b098-4039-b7cb-48bb8985118d",
+  "desc": "PROP (a chunky rounded sky-blue clay toy car with cream clay wheels and cream windows)"
+ }
+}

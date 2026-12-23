@@ -1,10 +1,32 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-21.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-23.
 
 ## State right now
 
-- **Paused (runs of Fri 12-11, Sun 12-13, Mon 12-14, Wed 12-16, Fri 12-18, Sun 12-20 and Mon 12-21 at 06:58 UTC; last month's refill landed on 11-21 at 11:00 UTC, so it may arrive later today and the Wed 12-23 run would then make pilot 2): 172.9 credits, under the 200 floor; unchanged since 12-11.** The Monday topic refresh was skipped while paused (it only feeds the next episode). Pilot 2 not made. Nothing was
+- **Pilot 2 (episode 16) is finished (Wed 2026-12-23):** "What Happens If You Step in Quicksand?"
+  (slug `what-happens-if-you-step-in-quicksand`, `format: lump`, `pilot: 2`, `produced_not_published`,
+  no `publish_at`). **50.65 credits**, 16.62 s, 42 words. `scripts/qc_episode.py 16` on the hosted file:
+  "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found
+  nothing held (episodes 3-15 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/3bfcda8f-29b1-44d6-92a5-b652e26b2c5f.mp4
+  - Thumbnail ("STUCK AT THE WAIST"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261223_070435_97126894-1c14-4d2a-bcb5-68383cf1a68d.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/d812c742-f938-4b00-9447-26d0d94f3f64.jpg
+  - End card tried the sharper question "Sink or float: what did you guess?" instead of the default.
+  - Validator, hook check, both narration takes (2.79 and 2.89 w/s), check_takes and both scenes all
+    passed first time. The thumbnail was made from the finished cover (pilot 1's lesson), no filter trouble.
+  - Both lines were shorter than their clips, so both scenes were spliced (no credits) to avoid sub-second
+    shot flashes. Scene 2's splice left its video 0.125 s shorter than line + tail, and the first upload
+    failed the Mac's `frame_count` check (396 vs 399); fixed by holding the last frame 3 frames and
+    re-uploading. Recipe step 6a now says to compare video and audio lengths before captioning.
+  - **Credits: 937.35 left.** The plan refilled between the 12-21 and 12-23 runs (172.9 -> 988; the
+    refill amount is 1000, so about 12 went elsewhere around it, not from production). Pilots 3-10 fit
+    easily at about 50 each.
+  - Files: `channel/episodes/016-quicksand/`. Sandbox working files: `~/ep16/`.
+- **The pause is over (runs of 12-11 to 12-21 paused at 172.9; the 27.75 spent before 12-11 is still
+  unexplained, and the transactions tool still errors).**
+
+- **Was paused (runs of Fri 12-11, Sun 12-13, Mon 12-14, Wed 12-16, Fri 12-18, Sun 12-20 and Mon 12-21 at 06:58 UTC; last month's refill landed on 11-21 at 11:00 UTC, so it may arrive later today and the Wed 12-23 run would then make pilot 2): 172.9 credits, under the 200 floor; unchanged since 12-11.** The Monday topic refresh was skipped while paused (it only feeds the next episode). Pilot 2 not made. Nothing was
   generated this run (0 credits spent here). The balance was 200.65 at the end of pilot 1 on 12-09, so
   **27.75 credits went between runs, not from the production session**, and the account's 2 free
   `cameo` generations are also gone. The `transactions` tool has returned a schema error since 11-27, so
