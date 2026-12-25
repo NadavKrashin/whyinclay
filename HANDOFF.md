@@ -4,6 +4,28 @@ Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md
 
 ## State right now
 
+- **Database outage 12-15 to 12-24, fixed; two repairs installed 2026-12-25 (owner approved).**
+  - What happened: the Mac went down uncleanly on 12-15 (23:34) and Postgres left its lock file behind. After
+    the restart macOS gave that process number to an Apple program, so Postgres refused to start for eight
+    days: no posts, imports, backups or alerts (alerts are stored in the database). Why the Mac restarted
+    four times between 12-13 and 12-16 is unknown.
+  - Fixed by hand 12-24: lock file moved aside, episode 13 posted 12-24 12:10, 16 on 12-24 19:00, 14 on
+    12-25 19:00 (all public). To move a post by hand, change both `publication_jobs.scheduled_at` and
+    its queued `workflow_jobs.run_at`: the publish job does not look at the scheduled time.
+  - `scripts/db_guard.sh` now runs at the start of the 15-minute updater. It moves a lock file aside only if
+    it was written before the Mac last started and its process is not Postgres, and it reports "database is
+    down / restarted / working again" straight to Telegram, without the database.
+  - The missed-post check (`publish_due`) crashed whenever a post was over 30 minutes late (`.astext` on a
+    JSON column). Repaired; it gives up after 10 tries and says so.
+  - Double uploads: a failed status read after a YouTube upload used to upload the video again. Now the
+    video id is kept, and an unclear answer from YouTube or Instagram blocks the post with a "Verify
+    upload" alert. See `docs/runbook.md`.
+  - Tests: `test_db_guard.py` and new cases in `test_publishing.py`. Eight failures are older than this work:
+    seven `test_media.py` templates and, when slow tests run, `test_pipeline_e2e.py`.
+  - Still open: the Mac's disk was full on 12-25 from about 00:38 to 00:42 (Postgres crashed and recovered;
+    22 GB free at 20:00). What filled it is unknown. `logs/worker.log` (730 MB) and `scheduler.log` (350 MB)
+    are mostly errors from the outage and are never trimmed.
+
 - **Pilot 3 (episode 17) is finished (Fri 2026-12-25):** "What Happens If a Whale Swallows You?"
   (slug `what-happens-if-a-whale-swallows-you`, `format: lump`, `pilot: 3`, `produced_not_published`,
   no `publish_at`). **51.1 credits**, 16.21 s, 44 words. `scripts/qc_episode.py 17` on the hosted file:

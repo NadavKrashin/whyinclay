@@ -34,6 +34,13 @@ class PolicyError(PermanentError):
     error_class = "policy"
 
 
+class UploadUncertain(PermanentError):
+    """The platform may already have the post, but its answer was unclear. Never retried by itself:
+    a retry could publish the same video twice, so a human checks the platform first."""
+
+    error_class = "uncertain"
+
+
 class BudgetExceeded(WaitWhyError):
     """Spending would exceed a cap. Work is paused (not failed) until a human approves."""
 

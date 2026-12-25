@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from waitwhy.audit import audit
 from waitwhy.datasources import platform_name
-from waitwhy.errors import AuthError, AutomationPaused, PermanentError, PolicyError, TransientError
+from waitwhy.errors import AuthError, AutomationPaused, PermanentError, PolicyError, TransientError, UploadUncertain
 from waitwhy.jobs import queue
 from waitwhy.models import Approval, PlatformPost, PublicationJob, SystemSetting, Video, VideoVersion
 from waitwhy.notify import alert, open_alert
@@ -198,6 +198,14 @@ def publish(session: Session, cfg: dict, pj: PublicationJob, actor: str = "agent
         _evaluate(session, video, actor)
         session.commit()
         raise
+    except UploadUncertain as e:
+        # Same as an upload cut off half way: it may be up already, so nothing retries it by itself.
+        pj.status, pj.error_class = "blocked", e.error_class
+        pj.last_error = f"no clear answer to the upload - verify on the platform before retrying ({e})"
+        alert(session, "high", "publishing", f"Verify {pj.platform} upload for '{video.title}'", pj.last_error,
+              dedupe_key=f"verify-upload:{pj.id}", video_id=video.id)
+        _evaluate(session, video, actor)
+        return pj.status
     except (PolicyError, PermanentError) as e:
         pj.status, pj.last_error = ("blocked" if isinstance(e, PolicyError) else "failed"), str(e)
         pj.error_class = getattr(e, "error_class", "permanent")

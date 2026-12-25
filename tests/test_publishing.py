@@ -637,3 +637,162 @@ def test_dead_publish_job_does_not_push_a_second_alert_for_the_same_outage(sessi
     quiet = session.query(Notification).filter(Notification.category == "job.publish").all()
     assert len(quiet) == 2 and {(n.severity, n.status, n.is_incident) for n in quiet} == {("low", "batched", False)}
     assert all(n.title == "A video could not be posted: YouTube is disconnected" for n in quiet)
+
+
+# --- the missed-post check (coo.publish_due) and never uploading the same video twice ---------------
+def _scheduled(session, minutes_ago, *, queued=False, status="scheduled", attempts=0):
+    """One YouTube post due ``minutes_ago`` minutes ago, with or without a live queue entry."""
+    from datetime import timedelta
+    set_setting(session, "platforms", {p: {"enabled": p == "youtube"} for p in ("youtube", "instagram", "facebook", "tiktok")})
+    v = f.ready_video(session, get_config(session))
+    pub.schedule_video(session, get_config(session), v, "test", at=datetime.now(timezone.utc) - timedelta(minutes=minutes_ago))
+    pj = session.query(PublicationJob).filter_by(video_id=v.id).one()
+    pj.status, pj.attempts = status, attempts
+    if not queued:
+        for j in session.query(WorkflowJob).filter_by(type="publish", video_id=v.id):
+            j.status = "dead"
+    session.commit()
+    return pj
+
+
+def _live_publish_jobs(session):
+    return session.query(WorkflowJob).filter(WorkflowJob.type == "publish", WorkflowJob.status == "queued").all()
+
+
+def _missed_alerts(session):
+    return [n for n in session.query(Notification).all() if "Missed publishing window" in n.title]
+
+
+def test_missed_post_without_a_queue_entry_is_queued_once(session, cfg):
+    from waitwhy.agents import coo
+    pj = _scheduled(session, 45)
+    assert coo.publish_due(session, get_config(session))["missed_requeued"] == ["youtube"]
+    session.commit()
+    assert [j.payload["publication_job_id"] for j in _live_publish_jobs(session)] == [str(pj.id)]
+    assert len(_missed_alerts(session)) == 1
+    assert coo.publish_due(session, get_config(session))["missed_requeued"] == []   # five minutes later
+    session.commit()
+    assert len(_live_publish_jobs(session)) == 1 and len(_missed_alerts(session)) == 1
+    _publish_all(session)
+    assert session.get(PublicationJob, pj.id).status == "published"
+
+
+@pytest.mark.parametrize("kw", [
+    dict(minutes_ago=45, queued=True), dict(minutes_ago=10), dict(minutes_ago=-60),
+    dict(minutes_ago=45, status="published"), dict(minutes_ago=45, status="blocked"),
+    dict(minutes_ago=45, status="cancelled")])
+def test_posts_that_are_not_missed_are_left_alone(session, cfg, kw):
+    from waitwhy.agents import coo
+    pj = _scheduled(session, **kw)
+    before = len(_live_publish_jobs(session))
+    assert coo.publish_due(session, get_config(session))["missed_requeued"] == []
+    session.commit()
+    assert len(_live_publish_jobs(session)) == before and not _missed_alerts(session)
+    assert session.get(PublicationJob, pj.id).status == kw.get("status", "scheduled")
+
+
+def test_missed_post_that_keeps_failing_is_given_up_not_retried_for_ever(session, cfg):
+    from waitwhy.agents import coo
+    pj = _scheduled(session, 300, attempts=coo.MAX_PUBLISH_ATTEMPTS)
+    pj.last_error = "youtube-init 503"
+    session.commit()
+    assert coo.publish_due(session, get_config(session))["missed_requeued"] == []
+    session.commit()
+    pj = session.get(PublicationJob, pj.id)
+    assert pj.status == "failed" and "503" in pj.last_error and not _live_publish_jobs(session)
+    assert any("Gave up posting" in n.title for n in session.query(Notification).all())
+    assert pub.retry_publication(session, pj, "user:test") is True   # the owner's Retry still works
+
+
+class _Http:
+    """Stands in for httpx in the adapters: answers by URL and counts the calls that publish something."""
+    HTTPError = ad.httpx.HTTPError
+    Response = ad.httpx.Response
+
+    def __init__(self, **answers):
+        self.answers, self.published = answers, 0
+
+    @staticmethod
+    def r(code, body=None, headers=None):
+        return ad.httpx.Response(code, json=body or {}, headers=headers)
+
+    def _answer(self, name):
+        a = self.answers[name]
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    def post(self, url, **kw):
+        if "oauth2" in url:
+            return self.r(200, {"access_token": "t"})
+        if "upload/youtube" in url:
+            return self.r(200, {}, {"Location": "https://upload.example/session"})
+        if url.endswith("/media"):
+            return self.r(200, {"id": "container"})
+        self.published += 1
+        return self._answer("publish")
+
+    def put(self, url, **kw):
+        self.published += 1
+        return self._answer("upload")
+
+    def get(self, url, **kw):
+        if "graph" in url:
+            return self.r(200, {"status_code": "FINISHED"})
+        return self._answer("status")
+
+
+def _run_live(session, monkeypatch, tmp_path, platform, http):
+    """Publish one post through the real adapter with a fake network, then let everything retry."""
+    from waitwhy.agents import coo
+    adapter = (ad.YouTubeAdapter("id", "secret", "refresh", "api") if platform == "youtube"
+               else ad.InstagramAdapter("uid", "token", "graph.example", "v1"))
+    monkeypatch.setattr(ad, "httpx", http)
+    monkeypatch.setattr(ad.time, "sleep", lambda s: None)
+    monkeypatch.setattr(pub, "adapter_for", lambda *a: adapter)
+    monkeypatch.setattr(pub, "public_video_url", lambda *a: "https://cdn.example/v.mp4")
+    pj = _scheduled(session, 45, queued=True)
+    pj.platform = platform
+    set_setting(session, "platforms", {platform: {"enabled": True}})
+    for _ in range(3):
+        _publish_all(session)
+        coo.publish_due(session, get_config(session))
+        session.commit()
+    _publish_all(session)
+    return session.get(PublicationJob, pj.id)
+
+
+@pytest.mark.parametrize("status", [_Http.r(503), _Http.r(401), _Http.r(403, {"error": "quota"}),
+                                    ad.httpx.ReadTimeout("no reply")])
+def test_youtube_video_that_is_up_is_never_uploaded_again(session, cfg, monkeypatch, tmp_path, status):
+    """The upload worked but reading its status back did not: keep the video id, don't upload again."""
+    http = _Http(upload=_Http.r(200, {"id": "vid1"}), status=status)
+    pj = _run_live(session, monkeypatch, tmp_path, "youtube", http)
+    assert http.published == 1
+    assert pj.status == "private_uploaded" and "did not confirm" in pj.last_error
+    assert session.query(PlatformPost).one().external_id == "vid1"
+
+
+@pytest.mark.parametrize("platform,name", [("youtube", "upload"), ("instagram", "publish")])
+@pytest.mark.parametrize("answer", [_Http.r(503), ad.httpx.ReadTimeout("no reply")])
+def test_unclear_answer_to_the_publish_call_waits_for_a_human(session, cfg, monkeypatch, tmp_path, platform, name, answer):
+    http = _Http(**{name: answer})
+    pj = _run_live(session, monkeypatch, tmp_path, platform, http)
+    assert http.published == 1
+    assert pj.status == "blocked"
+    assert any(f"Verify {platform} upload" in n.title for n in session.query(Notification).all())
+
+
+def test_a_clear_refusal_before_anything_is_uploaded_is_still_retried(session, cfg, monkeypatch, tmp_path):
+    http = _Http(upload=_Http.r(200, {"id": "vid1"}),
+                 status=_Http.r(200, {"items": [{"status": {"uploadStatus": "processed", "privacyStatus": "public"}}]}))
+    real, fails = http.post, [2]
+
+    def post(url, **kw):
+        if "upload/youtube" in url and fails[0]:
+            fails[0] -= 1
+            return _Http.r(503)
+        return real(url, **kw)
+    http.post = post
+    pj = _run_live(session, monkeypatch, tmp_path, "youtube", http)
+    assert pj.status == "published" and http.published == 1

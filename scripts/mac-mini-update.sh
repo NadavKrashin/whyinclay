@@ -40,6 +40,9 @@ fi
 
 cd "$DIR" || { log "missing $DIR"; exit 1; }
 
+# Before anything that can fail or exit early: is the database up? Restarts it safely or says it is down.
+bash "$DIR/scripts/db_guard.sh" || true
+
 if ! out=$(git pull --ff-only -q 2>&1); then
   log "git pull failed: $out"
   exit 1

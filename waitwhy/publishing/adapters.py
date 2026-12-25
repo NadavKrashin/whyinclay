@@ -26,7 +26,7 @@ from pathlib import Path
 
 import httpx
 
-from waitwhy.errors import AuthError, PermanentError, PolicyError, TransientError
+from waitwhy.errors import AuthError, PermanentError, PolicyError, TransientError, UploadUncertain
 
 
 MAX_HASHTAGS = 5   # TikTok allows at most 5; Instagram is capped the same way
@@ -92,6 +92,12 @@ def _raise_for(r: httpx.Response, who: str) -> None:
         raise PermanentError(f"{who} {r.status_code}: {r.text[:400]}")
 
 
+def _raise_unclear(r: httpx.Response, who: str) -> None:
+    """For the one call that makes a post public: a 5xx answer doesn't say whether the post went up."""
+    if r.status_code >= 500:
+        raise UploadUncertain(f"{who} {r.status_code}: {r.text[:200]}")
+
+
 def _meta_token_error(r: httpx.Response) -> bool:
     """True for Meta's "this access token no longer works" answer (error code 190)."""
     try:
@@ -137,20 +143,32 @@ class YouTubeAdapter:
         upload_url = init.headers["Location"]
         with open(req.video_path, "rb") as fh:
             up = httpx.put(upload_url, content=fh.read(), headers={"Content-Type": "video/mp4"}, timeout=1800)
+        _raise_unclear(up, "youtube-upload")
         _raise_for(up, "youtube-upload")
         vid = up.json()["id"]
+        url = f"https://youtube.com/shorts/{vid}"
         # Read back the REAL status (unverified projects are forced private).
+        # The video is on YouTube from here on, so a failed read-back must never raise: the queue would
+        # retry the job and upload the same video a second time.
+        items = []
         for _ in range(30):
-            st = httpx.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "status,processingDetails", "id": vid},
-                           headers={"Authorization": f"Bearer {token}"}, timeout=30)
-            _raise_for(st, "youtube-status")
-            items = st.json().get("items", [])
+            try:
+                st = httpx.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "status,processingDetails", "id": vid},
+                               headers={"Authorization": f"Bearer {token}"}, timeout=30)
+                _raise_for(st, "youtube-status")
+                items = st.json().get("items", [])
+            except PermanentError:   # refused (e.g. signed out): asking again won't help
+                break
+            except (TransientError, httpx.HTTPError, ValueError):
+                pass
             if items and items[0]["status"].get("uploadStatus") in ("processed", "uploaded"):
                 break
             time.sleep(10)
-        s = items[0]["status"] if items else {}
+        if not items:
+            return PublishOutcome("private_uploaded", vid, url, "unknown", False,
+                                  detail=f"Uploaded, but YouTube did not confirm that it is public. Check {url}")
+        s = items[0]["status"]
         privacy = s.get("privacyStatus", "unknown")
-        url = f"https://youtube.com/shorts/{vid}"
         if s.get("uploadStatus") in ("failed", "rejected"):
             raise PermanentError(f"YouTube processing {s.get('uploadStatus')}: {s.get('failureReason') or s.get('rejectionReason')}")
         if privacy == "public":
@@ -276,6 +294,7 @@ class InstagramAdapter:
             raise TransientError("Instagram container still processing")
         p = httpx.post(f"{self.base}/{self.uid}/media_publish", params={"access_token": self.token},
                        data={"creation_id": container}, timeout=60)
+        _raise_unclear(p, "instagram-publish")
         _raise_for(p, "instagram-publish")
         media_id = p.json()["id"]
         info = httpx.get(f"{self.base}/{media_id}", params={"fields": "permalink", "access_token": self.token}, timeout=30)

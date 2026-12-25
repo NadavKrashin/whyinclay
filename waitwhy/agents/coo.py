@@ -185,6 +185,11 @@ def production_tick(session: Session, cfg: dict) -> dict:
     return {"requeued": requeued}
 
 
+# Two full rounds of the publish job's own retries. After that a missed post is reported as failed (with
+# a Retry button) instead of being queued again every hour for ever.
+MAX_PUBLISH_ATTEMPTS = 2 * queue.JOB_SPECS["publish"].max_attempts
+
+
 def publish_due(session: Session, cfg: dict) -> dict:
     now = _now()
     missed = []
@@ -192,8 +197,13 @@ def publish_due(session: Session, cfg: dict) -> dict:
                                                            PublicationJob.scheduled_at < now - timedelta(minutes=30))).scalars():
         has = session.execute(select(WorkflowJob.id).where(WorkflowJob.type == "publish",
                                                            WorkflowJob.status.in_(["queued", "running"]),
-                                                           WorkflowJob.payload["publication_job_id"].astext == str(pj.id))).first()
-        if not has:
+                                                           WorkflowJob.payload["publication_job_id"].as_string() == str(pj.id))).first()
+        if not has and pj.attempts >= MAX_PUBLISH_ATTEMPTS:
+            pj.status = "failed"
+            alert(session, "high", "publishing", f"Gave up posting on {pj.platform} after {pj.attempts} tries",
+                  f"Last error: {pj.last_error}\nFix the cause, then press Retry on the Calendar page.",
+                  dedupe_key=f"gave-up:{pj.id}", video_id=pj.video_id)
+        elif not has:
             queue.enqueue(session, "publish", {"publication_job_id": str(pj.id)}, video_id=pj.video_id,
                           idempotency_key=f"publish:{pj.id}:missed:{now.strftime('%Y%m%d%H')}")
             missed.append(pj.platform)

@@ -18,7 +18,9 @@
 | "Scheduler heartbeat missing" | scheduler container down | `docker compose up -d scheduler`; missed daily jobs run once automatically (6 h catch-up) |
 | "No live workers" | worker crashed / OOM | `docker compose logs worker`; `docker compose up -d worker`; stalled jobs are re-queued automatically |
 | "<Platform> is disconnected: N videos waiting, nothing posted for D days" | sign-in expired/revoked | follow the steps in the alert (YouTube: `scripts/youtube_auth.py` then `scripts/check_youtube.py`; Instagram: `scripts/check_instagram.py` and a new token in `.env`), restart the services; the waiting posts are rescheduled automatically, one a day |
-| "Verify <platform> upload" | worker died mid-upload | check the platform: if the post exists, use "Mark as posted"; if not, retry the job |
+| "The database is down" (Telegram, sent without the database) | Postgres is not running; nothing posts and no backups run | read the reason in the message; `tail /opt/homebrew/var/log/postgresql@16.log`. A lock file left from before the last restart is moved aside automatically by `scripts/db_guard.sh` (every 15 minutes, log in `logs/update.log`) and kept as `postmaster.pid.stale-*` next to the data folder. Never move a lock file by hand while Postgres runs |
+| "Gave up posting on <platform>" | a missed post failed 10 times | fix the cause in the alert, then press Retry on the Calendar page |
+| "Verify <platform> upload" | worker died mid-upload, or the platform gave no clear answer | check the platform: if the post exists, use "Mark as posted"; if not, retry the job |
 | "Spending approval needed" | monthly cap or per-video ceiling reached | Approvals → approve or reject; approving resumes parked jobs without regenerating finished work |
 | Video in NEEDS_REVISION | a QC gate failed | open the video → QC panel lists blocking issues → "Request changes" from the right stage (Re-edit reuses all assets) |
 | Video BLOCKED "no public publication yet" | only private/manual results | make it public in YouTube Studio / post manually, then "Mark as posted" |
