@@ -1,8 +1,28 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-23.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-25.
 
 ## State right now
+
+- **Pilot 3 (episode 17) is finished (Fri 2026-12-25):** "What Happens If a Whale Swallows You?"
+  (slug `what-happens-if-a-whale-swallows-you`, `format: lump`, `pilot: 3`, `produced_not_published`,
+  no `publish_at`). **51.1 credits**, 16.21 s, 44 words. `scripts/qc_episode.py 17` on the hosted file:
+  "would be approved and posted automatically (95.5)". The start-of-run `qc_episode.py --all` found
+  nothing held (episodes 3-16 pass).
+  - Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/ba920b87-5692-4325-9755-5501a76e9fbe.mp4
+  - Thumbnail ("SPAT RIGHT OUT"): https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261225_070840_a20cd1d3-be18-48d8-9ea7-8ba8b6c54a25.png
+    and cover: https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/be84b84b-3c82-4e0e-a613-e06d4d317b81.jpg
+  - Script uses the humpback (throat about 10-20 cm, the lobster diver spat out in 2021) instead of the
+    topic list's blue whale: blue whale throat figures only came from weak sites. Twist: the sperm whale is
+    the one whale that could swallow you, and it hunts squid deep down.
+  - Line 2's first take had a 0.98 s pause and was retaken once; both kept takes read at about 3.0 w/s
+    (under 3.4). Validator, hook check, check_takes and both scenes passed first time.
+  - Both scenes were spliced so no shot is a flash and scene 1 keeps its spit-out shot; video and audio
+    lengths were checked before captioning this time and matched (389 frames).
+  - **Unexplained spend again: 148 credits** between runs (937.35 at the end of 12-23, 789.35 at the start
+    of 12-25), not from the production session. The transactions tool still errors, so only the Higgsfield
+    account history can show what spent them. Credits: 738.25 left.
+  - Files: `channel/episodes/017-whale/`. Sandbox working files: `~/ep17/`.
 
 - **Pilot 2 (episode 16) is finished (Wed 2026-12-23):** "What Happens If You Step in Quicksand?"
   (slug `what-happens-if-you-step-in-quicksand`, `format: lump`, `pilot: 2`, `produced_not_published`,

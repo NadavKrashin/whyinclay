@@ -1,0 +1,18 @@
+{
+ "loc_whale_mouth": {
+  "id": "475656c7-8bd7-493e-b94e-91da30ef5914",
+  "desc": "LOCATION (the huge wide-open mouth of a friendly grey-blue clay humpback whale at the sea surface: a soft pink clay tongue, rows of cream clay baleen plates along the jaws, a small round dark throat hole at the back, sky-blue sea and sky with cotton-wool clouds behind)"
+ },
+ "loc_deep_sea": {
+  "id": "6db78685-d068-4503-af7e-af93fa3b4e28",
+  "desc": "LOCATION (a tall cut-away view of the ocean: a sunny sky-blue clay sea surface with cotton-wool clouds at the top, the water getting darker below, from sky blue to deep navy to almost black, a few tiny cream bubbles)"
+ },
+ "char_lump": {
+  "id": "56c438b0-149c-42cd-8482-2b262a7f0f38",
+  "desc": "CHARACTER (Lump, the only character: a small chunky tangerine-orange plasticine figure with a big round head wider than his body, two very large round white clay eyes with small black bead pupils, a tiny curved smile, no nose, no hair, stubby arms and legs with mitten hands, and a small signal-red clay scarf)"
+ },
+ "prop_sperm_whale": {
+  "id": "4b42ede5-a703-42c9-9b1b-7ad4d2a574ea",
+  "desc": "PROP (a friendly chunky dark grey clay sperm whale with a huge square block-shaped head and a long narrow lower jaw with small cream teeth)"
+ }
+}

@@ -812,6 +812,59 @@
    },
    "topic_source": "seeds/topics.json (Lump-format list, 2026-12-08)",
    "publish_at": null
+  },
+  {
+   "number": 17,
+   "slug": "what-happens-if-a-whale-swallows-you",
+   "title": "What Happens If a Whale Swallows You?",
+   "format": "lump",
+   "pilot": 3,
+   "thumbnail_hook": "SPAT RIGHT OUT",
+   "produced_on": "2026-12-25",
+   "status": "produced_not_published",
+   "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/ba920b87-5692-4325-9755-5501a76e9fbe.mp4",
+   "thumbnail_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/hf_20261225_070840_a20cd1d3-be18-48d8-9ea7-8ba8b6c54a25.png",
+   "cover_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GwgNHZqxuXDkDZnfXEEDAP3y0F/be84b84b-3c82-4e0e-a613-e06d4d317b81.jpg",
+   "credits_spent": 51.1,
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/most-whales-cant-really-swallow-a-human-heres-why",
+    "https://www.livescience.com/fisherman-swallowed-by-humpback.html",
+    "https://www.smithsonianmag.com/smart-news/cape-cod-lobster-diver-was-swallowed-whale-and-then-spat-back-out-180977998/",
+    "https://www.npr.org/2021/06/12/1005918788/humpback-whale-swallowed-lobster-diver-cape-cod-michael-packard",
+    "https://www.fisheries.noaa.gov/species/sperm-whale"
+   ],
+   "known_issues": [
+    "The topic list's angle was the blue whale; the script uses the humpback instead, because the humpback's throat width (about 10-20 cm, 'barely wider than a grapefruit') is the figure reputable sources give, while blue whale throat figures came only from weak sites",
+    "'Too small for you' holds for every whale but the sperm whale, which the second line names as the exception",
+    "Line 1 reads at 3.01 words a second and the kept line 2 take at 3.07 (both under the recipe's 3.4); line 2's first take had a 0.98 s pause and was retaken once",
+    "Both scenes were spliced (no credits) so every shot stays on screen at least about 1.2 s and scene 1 keeps its spit-out shot; parts of scene 1's close-up, push and cutaway shots and scene 2's first shot were cut",
+    "The humpback's cream baleen plates read a little like teeth in the clay style (real humpbacks have no teeth)",
+    "Scene 1's cutaway is a loose clay diagram (Lump beside a narrow pink slot), not a true cross-section of a whale"
+   ],
+   "credits_note": "Balance 789.35 at the start of the run (937.35 after episode 16 on 12-23; 148 spent between runs, not by the production session) -> 738.25 after (2026-12-25): 3 narration takes (line 2 retaken once for a pause), 3 images (two sets, sperm whale), 2 scenes (no regenerations), cover and thumbnail.",
+   "category": "everyday_mysteries",
+   "description": "What should Lump try next? A whale's throat is too small for you. A humpback's mouth is big enough to hold a person, but its throat is only about as wide as a grapefruit, so it spits you back out, as a lobster diver found out in 2021. The odd part: a sperm whale's throat could fit you, but it hunts squid deep down in the dark ocean. Lump, our clay test dummy, got a free ride. Lump's fine.",
+   "caption": "What should Lump try next? A humpback's mouth fits you, but its throat is grapefruit-sized. Lump, our clay test dummy, got spat right out.",
+   "hashtags": [
+    "#shorts",
+    "#whatif",
+    "#science",
+    "#whales",
+    "#claymation"
+   ],
+   "checks": {
+    "narration_strict": "passed",
+    "captions": "passed",
+    "visual_review": "passed"
+   },
+   "overlays": "2 cards drawn by channel/tools/overlays.py: the hook card from frame one (\"Too big to swallow\") and the end card \"What should Lump try next?\" from \"Lump's fine\"",
+   "narrator": {
+    "name": "Bram",
+    "voice_id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "voice_type": "preset"
+   },
+   "topic_source": "seeds/topics.json (Lump-format list, 2026-12-08)",
+   "publish_at": null
   }
  ]
 }

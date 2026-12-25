@@ -1,0 +1,88 @@
+{
+ "topic": "What happens if a whale swallows you",
+ "format": "lump",
+ "genre": "education",
+ "animation_mode": "fully_animated",
+ "channel_type": "Explainer",
+ "style": "Claymotion",
+ "through_line": {
+  "name": "Lump",
+  "asset": "char_lump",
+  "progression": "Lump is already standing in a humpback whale's open mouth, squashes against its tiny throat and gets spat out; then he floats at the sunny surface while a sperm whale dives far below after a squid",
+  "resolution": "Lump, squashed flat from the spit, pops back into his normal round shape on the surface and smiles"
+ },
+ "arc": {
+  "hook": 1,
+  "build": [],
+  "payoff": 2
+ },
+ "blocks": [
+  {
+   "n": 1,
+   "arc_role": "hook",
+   "vo_line": "A whale's throat is too small for you. A humpback's mouth fits you, but its throat is barely wider than a grapefruit.",
+   "location": "loc_whale_mouth",
+   "through_line_state": "Lump is already standing on the whale's tongue inside its huge open mouth, then squashes against the tiny throat and is spat out",
+   "shots": [
+    "WIDE: Lump already standing on the pink clay tongue inside the huge open mouth of a grey-blue clay humpback whale, tiny cream krill swirling around him, looking around in surprise",
+    "CU frontal: Lump's surprised face with big white eyes, the rows of cream baleen plates behind him",
+    "MEDIUM low angle: Lump squashing his round head against the small round dark throat hole at the back of the mouth, which is far too narrow, his clay head bulging but not going in",
+    "ECU cutaway: a clay cross-section of the whale showing its giant mouth and a throat no wider than a grapefruit, with Lump far too big beside it",
+    "WIDE lateral: the humpback whale at the sea surface spits Lump out FORWARD in a big splash of sky-blue clay water, Lump flying out squashed flat"
+   ],
+   "assets_used": [
+    "loc_whale_mouth",
+    "char_lump"
+   ],
+   "audio": "a deep whale hum, a soft clay squish, a big watery splash",
+   "direction_note": "Lump is pushed OUT of the whale's mouth, never down its throat. Only one Lump.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "Too big to *swallow*",
+     "at": "A whale's throat",
+     "dur": 1.95,
+     "y": 0.37
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "arc_role": "payoff",
+   "vo_line": "The odd part is that a sperm whale could swallow you, but it hunts squid deep down in the dark. Lump's fine.",
+   "comment_question": "What should Lump try next?",
+   "location": "loc_deep_sea",
+   "through_line_state": "Lump floats flattened at the sunny surface while a sperm whale dives far below him after a squid, then he pops back into shape",
+   "shots": [
+    "WIDE high angle: Lump floating squashed flat on the sunny sky-blue surface of the sea, small at the top of the frame, with the water getting darker and darker below him",
+    "MEDIUM: a big dark grey clay sperm whale with a huge square head swims DOWN into the dark navy depths, far below Lump",
+    "ECU: the sperm whale's long narrow jaw opening wide near a cream clay squid in the dark deep water",
+    "WIDE low angle: looking up from the dark deep sea at the tiny orange shape of Lump floating far above on the bright surface",
+    "MEDIUM frontal: on the sunny surface Lump pops back into his normal round shape with a bounce, whole, and smiles at the camera"
+   ],
+   "assets_used": [
+    "loc_deep_sea",
+    "char_lump",
+    "prop_sperm_whale"
+   ],
+   "audio": "gentle surface waves, a deep underwater hum, a bright clay pop",
+   "direction_note": "The sperm whale swims DOWN, away from Lump, and never comes up to him. Only one Lump.",
+   "overlays": [
+    {
+     "type": "card",
+     "text": "What should Lump try *next*?",
+     "at": "Lump's fine",
+     "dur": "rest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.nationalgeographic.com/animals/article/most-whales-cant-really-swallow-a-human-heres-why",
+  "https://www.livescience.com/fisherman-swallowed-by-humpback.html",
+  "https://www.smithsonianmag.com/smart-news/cape-cod-lobster-diver-was-swallowed-whale-and-then-spat-back-out-180977998/",
+  "https://www.npr.org/2021/06/12/1005918788/humpback-whale-swallowed-lobster-diver-cape-cod-michael-packard",
+  "https://www.fisheries.noaa.gov/species/sperm-whale"
+ ],
+ "palette_lock": "painted sky-blue backdrop with cotton-wool clouds, sky-blue sea getting deep navy below, grey-blue clay humpback with a soft pink tongue and cream baleen, a dark grey clay sperm whale, cream krill and squid; Lump's tangerine orange; signal red ONLY on Lump's scarf"
+}
