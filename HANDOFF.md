@@ -1,8 +1,19 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-25.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-28.
 
 ## State right now
+
+- **Paused (run of Mon 2026-12-28; Sunday's 12-27 trigger only reached the session today and was handled
+  as the same run): 100.25 credits, under the 200 floor.** Pilot 4 not made; nothing generated, 0 credits
+  spent here. **638 credits went between runs, not from the production session** (738.25 at the end of
+  pilot 3 on 12-25, 100.25 now), on top of 148 between 12-23 and 12-25, 27.75 before 12-11 and about 12
+  around the 12-21 refill. Something else on the Higgsfield account is spending heavily; only the
+  account's own history can show what (the `transactions` tool has errored since 11-27). Owner's call:
+  find it, and add credits or wait for the next refill (about 2027-01-21). Production restarts by itself at
+  the first scheduled run with 200+ credits; pilot 4 is the falling-lift topic (science_physics, 87.05).
+  The start-of-run `qc_episode.py --all` found nothing held (episodes 3-17 pass). The Monday topic refresh
+  was skipped while paused (yt-dlp could reach YouTube from the container this time).
 
 - **Database outage 12-15 to 12-24, fixed; two repairs installed 2026-12-25 (owner approved).**
   - What happened: the Mac went down uncleanly on 12-15 (23:34) and Postgres left its lock file behind. After
