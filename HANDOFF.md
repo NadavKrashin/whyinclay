@@ -1,10 +1,10 @@
 # Handoff: where to pick up
 
-Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2026-12-30.
+Read this first in any new session, then `CLAUDE.md` and `channel/why-in-clay.md`. Last updated 2027-01-01.
 
 ## State right now
 
-- **Still paused (run of Wed 2026-12-30): 32.29 credits.** Another **67.96 credits went outside the
+- **Still paused (runs of Wed 2026-12-30 and Fri 2027-01-01): 32.29 credits, unchanged on 01-01.** Another **67.96 credits went outside the
   production session** since 12-28 (100.25 then), so roughly 706 have gone elsewhere since pilot 3 on
   12-25. Nothing generated here. The start-of-run `qc_episode.py --all` found nothing held (episodes 3-17
   pass). Owner's call: find what is spending on the Higgsfield account (its own history; the
